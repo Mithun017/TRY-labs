@@ -1,4 +1,5 @@
 import re
+from typing import Annotated
 
 from pydantic import Field, TypeAdapter
 
@@ -10,7 +11,7 @@ from chronos.plugins.routes import Links, Network, Roads, Urban
 
 PLUGINS = [Physics(), Memory(), Capacity(), Links(), Roads()]
 REGISTRY = {p.model().domain: p for p in PLUGINS}
-CES = Incline | Hardware | Cloud | Network | Urban
+CES = Annotated[Incline | Hardware | Cloud | Network | Urban, Field(discriminator="domain")]
 adapter = TypeAdapter(CES)
 
 
@@ -21,6 +22,8 @@ class Prompt(Strict):
 
 def compile_question(q):
     text = q.question.lower().strip()
+    if re.search(r"(?<!\w)-\s*\d", text):
+        raise ValueError("Negative values are unsupported. Verify inputs.")
     if not q.sources and re.search(r"network|packet|link|road|rainfall|street", text):
         cls = Network if re.search("network|packet|link", text) else Urban
         names = re.findall(r"\b[a-d]-[a-d]\b", text)

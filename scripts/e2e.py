@@ -79,6 +79,12 @@ def smoke():
         views("light")
         p.click("#theme")
         p.keyboard.press("Tab")
+        assert p.evaluate("document.activeElement!==document.body")
+        p.click("#settings")
+        p.wait_for_selector("#opaque")
+        p.click("#opaque")
+        p.click("#home")
+        p.wait_for_selector("#example0")
         p.fill("#question", "Three blocks on a ramp. Halve gravity.")
         p.click("#compile")
         assert float(p.input_value("#gravity_m_s2")) == 4.905
@@ -93,7 +99,14 @@ def smoke():
         p.click("#play")
         p.wait_for_timeout(200)
         p.click("#play")
+        p.set_viewport_size({"width": 390, "height": 844})
         p.click("#metric0")
+        p.wait_for_selector("dialog[open]")
+        assert p.evaluate(
+            "document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth"
+        )
+        p.screenshot(path=dest / "mobile-inspector.png")
+        p.set_viewport_size({"width": 1440, "height": 900})
         p.click("#again")
         p.wait_for_selector("#tick")
         with p.expect_download() as download:
@@ -103,6 +116,12 @@ def smoke():
         p.click("#library")
         p.wait_for_selector("#open1")
         assert p.locator(".item").count() == 2
+        p.once("dialog", lambda d: d.accept("Long name " + "x" * 70))
+        p.click("#rename0")
+        p.wait_for_selector("#open0:has-text('Long name')")
+        p.set_viewport_size({"width": 390, "height": 844})
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        p.set_viewport_size({"width": 1440, "height": 900})
         p.click("#home")
         p.set_input_files(
             "#files",

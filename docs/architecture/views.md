@@ -7,16 +7,17 @@ Judge --> Browser --> LocalService --> Worker
 ## Deployment
 ```mermaid
 flowchart LR
-Browser --> LoopbackAPI
+Pages --> LoopbackAPI
 LoopbackAPI --> SQLite
 Worker --> SQLite
+Worker --> CPUChild
 ```
 
 ## Dependencies
 ```mermaid
 flowchart LR
 Studio --> API --> Compiler --> Contracts
-Worker --> Registry --> Plugins
+Scheduler --> CPUChild --> Registry --> Plugins
 Plugins --> Contracts
 ```
 

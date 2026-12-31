@@ -11,3 +11,4 @@
 - CHR-004 · Added a four-device estimator, local English OCR, optional Vosk speech and consent-gated NVIDIA question rewriting. Correcting Delta alone changed its decision.
 - CHR-005 · Implemented seeded DB admission, replica queues, timeouts, bounded retries and spare selection. Exact logical accounting passed for normal, overloaded and all-down cases.
 - CHR-006 · Added finite FIFO network links and static road detours with explicit closures and reopening. The sample road cost rose from 5 to 10 minutes and returned to 5.
+- CHR-007 · Codex self-review of f57abf5 found missing domain acceptance, stale fork controls, SSE read races and cancellation that left computation running. Added discriminated CES validation, snapshot reads and time-bounded worker children.

@@ -177,6 +177,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/validate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Validate Import */
+        post: operations["validate_import_api_v1_validate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health/live": {
         parameters: {
             query?: never;
@@ -229,9 +246,8 @@ export interface components {
              */
             db_rps: number;
             /**
-             * Domain
-             * @default cloud.queue
-             * @constant
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
              */
             domain: "cloud.queue";
             /**
@@ -437,9 +453,8 @@ export interface components {
             /** Devices */
             devices?: components["schemas"]["Device"][];
             /**
-             * Domain
-             * @default hardware.memory
-             * @constant
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
              */
             domain: "hardware.memory";
             /**
@@ -506,9 +521,8 @@ export interface components {
         Incline: {
             baseline?: components["schemas"]["Forces"];
             /**
-             * Domain
-             * @default physics.incline
-             * @constant
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
              */
             domain: "physics.incline";
             /**
@@ -575,9 +589,8 @@ export interface components {
              */
             destination: string;
             /**
-             * Domain
-             * @default network.links
-             * @constant
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
              */
             domain: "network.links";
             /** Edges */
@@ -667,9 +680,8 @@ export interface components {
              */
             destination: string;
             /**
-             * Domain
-             * @default urban.roads
-             * @constant
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
              */
             domain: "urban.roads";
             /** Edges */
@@ -1101,6 +1113,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    validate_import_api_v1_validate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"] | components["schemas"]["Network"] | components["schemas"]["Urban"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"] | components["schemas"]["Network"] | components["schemas"]["Urban"];
                 };
             };
             /** @description Validation Error */

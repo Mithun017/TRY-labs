@@ -8,7 +8,7 @@ REQ-HW §§09,10 | CHR-004 | A1 A3 A4 A5 A7 A8 A11 media and device rules | 003 
 REQ-CLOUD §§07–09 | CHR-005 | A1 A5 A7 A8 queue | 003 | seeded conservation and mitigation | disable plugin
 REQ-MAP §09 | CHR-006 | A1 A5 A7 A8 graph | 005 | closure and disconnect | disable plugin
 REQ-QA §§11–14 | CHR-007 | A1–A12 browser and resilience | 003–006 | visual review, recovery, benchmark | restore backup
+REQ-UI amendment | CHR-009 | A1 A2 page contract v2 | 003 | refresh, themes, deep links | previous static build
 REQ-SHIP §§15–17 | CHR-008 | A12 CI and package | 007 | clean smoke, tag, receipt | prior immutable release
 
 Evidence for each row lives under evidence-pack/tasks/{Task}.md with event and commit links in the index. See PLAN for sequencing.
-REQ-UI amendment | CHR-009 | A1 A2 page contract v2 | 003 | refresh, themes, deep links | previous static build

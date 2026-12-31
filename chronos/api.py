@@ -27,7 +27,7 @@ async def life(app):
     yield
 
 
-app = FastAPI(lifespan=life, version="1.0.0", title="CHRONOS", docs_url=None, redoc_url=None)
+app = FastAPI(lifespan=life, version="1.1.0", title="CHRONOS", docs_url=None, redoc_url=None)
 base = "/api/v1"
 
 
@@ -131,6 +131,11 @@ def compile_spec(q: Prompt) -> CES:
     return compile_question(q)
 
 
+@app.post(base + "/validate")
+def validate_import(spec: CES) -> CES:
+    return spec
+
+
 class Submit(Strict):
     name: str = Field(min_length=1, max_length=80)
     key: str = Field(min_length=8, max_length=80)
@@ -181,6 +186,7 @@ async def stream(req: Request, rid: str, after: int = 0):
     async def gen(seq):
         while not await req.is_disconnected():
             with store.transaction() as db:
+                db.execute("BEGIN")
                 rows = db.execute(
                     "select * from events where run=? and seq>? order by seq", (rid, seq)
                 ).fetchall()
@@ -192,9 +198,10 @@ async def stream(req: Request, rid: str, after: int = 0):
                 return
             await asyncio.sleep(0.25)
 
-    return StreamingResponse(
-        gen(int(req.headers.get("last-event-id", after))), media_type="text/event-stream"
-    )
+    cursor = int(req.headers.get("last-event-id", after))
+    if cursor < 0 or cursor > 2147483647:
+        raise ValueError("Invalid event cursor")
+    return StreamingResponse(gen(cursor), media_type="text/event-stream")
 
 
 class Fork(Strict):

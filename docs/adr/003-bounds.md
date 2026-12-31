@@ -1,0 +1,2 @@
+# 003 · CHR-007 process and contract review
+Use a per-job subprocess for cancellation and execution timeout instead of a thread. Keep the single durable scheduler and fence its publications. Pass a normalized CES over stdin, read a bounded result and strip credentials from child environments. This costs process startup but keeps queue acknowledgement independent. A discriminated CES requires domain on the wire. Existing saved model dumps already include domain and version, so no migration of stored results. Mark API 1.1, CES stays 1.0.

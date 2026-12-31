@@ -1,18 +1,41 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>%TITLE% · CHRONOS</title>
-<script src="/static/theme.js"></script><link rel="stylesheet" href="/static/style.css"><link rel="icon" href="/static/mark.svg">
-<script type="module" src="/build/main.js"></script>
-</head>
-<body data-page="%PAGE%">
-<header>
-<a id="brand" href="/"><img width="38" height="38" src="/static/mark.svg" alt="">CHRONOS</a>
-<nav><a id="home" href="/">Workspace</a><a id="library" href="/library">Library</a><a id="settings" href="/settings">Settings</a></nav>
-<div class="row"><small class="local"><i></i> Local CPU</small><button id="theme" aria-label="Switch theme">Theme</button></div>
-</header>
-<div id="alert" role="alert" hidden></div>
-<main id="main" tabindex="-1"><section class="wrap"><h1>%TITLE%</h1><p>Connecting to the local engine…</p></section></main>
-<dialog><form method="dialog"><button aria-label="Close" class="right">Close ×</button></form><article></article></dialog>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>%TITLE% · CHRONOS</title>
+    <script src="/static/theme.js"></script>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="icon" href="/static/mark.svg" />
+    <script type="module" src="/build/main.js"></script>
+  </head>
+  <body data-page="%PAGE%">
+    <header>
+      <a id="brand" href="/"
+        ><img width="38" height="38" src="/static/mark.svg" alt="" />CHRONOS</a
+      >
+      <nav>
+        <a id="home" href="/">Workspace</a
+        ><a id="library" href="/library">Library</a
+        ><a id="settings" href="/settings">Settings</a>
+      </nav>
+      <div class="row">
+        <small class="local"><i></i> Local CPU</small
+        ><button id="theme" title="Switch theme">Theme</button>
+      </div>
+    </header>
+    <div id="alert" role="alert" hidden></div>
+    <main id="main" tabindex="-1">
+      <section class="wrap">
+        <h1>%TITLE%</h1>
+        <p>Connecting to the local engine…</p>
+      </section>
+    </main>
+    <dialog>
+      <form method="dialog">
+        <button aria-label="Close" class="right">Close ×</button>
+      </form>
+      <article></article>
+    </dialog>
+  </body>
+</html>

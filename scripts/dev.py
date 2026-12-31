@@ -15,7 +15,14 @@ def main():
     if not Path("web/build/main.js").exists():
         raise SystemExit("Run npm run build first")
     print(f"CHRONOS http://127.0.0.1:{port}", flush=True)
-    worker = subprocess.Popen([sys.executable, "-m", "chronos.worker"])
+    worker = subprocess.Popen(
+        [sys.executable, "-m", "chronos.worker"],
+        env={
+            k: v
+            for k, v in os.environ.items()
+            if k.upper() in {"WINDIR", "SYSTEMROOT", "TEMP", "TMP", "LANG", "PATH", "CHRONOS_DB"}
+        },
+    )
     try:
         uvicorn.run("chronos.api:app", host=host, port=port, access_log=False)
     finally:

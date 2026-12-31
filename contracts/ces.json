@@ -806,7 +806,17 @@
       "type": "object"
     }
   },
-  "anyOf": [
+  "discriminator": {
+    "mapping": {
+      "cloud.queue": "#/$defs/Cloud",
+      "hardware.memory": "#/$defs/Hardware",
+      "network.links": "#/$defs/Network",
+      "physics.incline": "#/$defs/Incline",
+      "urban.roads": "#/$defs/Urban"
+    },
+    "propertyName": "domain"
+  },
+  "oneOf": [
     {
       "$ref": "#/$defs/Incline"
     },

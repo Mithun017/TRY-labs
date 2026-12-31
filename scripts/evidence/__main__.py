@@ -231,6 +231,7 @@ def generate(events):
         "# CHRONOS · Autonomous Multimodal Counterfactual Simulation Engine",
         f"[Mithun017 · public source]({URL}) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.",
         f"Manual project evidence through {events[-1]['timestamp_utc']}. Final reply and later CI may follow this cutoff. See [startup and release status]({URL}#readme).",
+        "Start the packaged source with docker compose up --build and open http://127.0.0.1:8765. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.",
         "Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.",
         "## Lifecycle",
         "Stage | Recorded actions | Latest summary\n---|---:|---",
@@ -292,7 +293,8 @@ def generate(events):
             )
             if x[k]
         )
-        lines.extend(f"[{h[:9]}]({URL}/commit/{h})" for h in x["commit_shas"])
+        label = "Starting revision" if x["kind"] in ("start", "finish") else "Related revision"
+        lines.extend(f"{label} [{h[:9]}]({URL}/commit/{h})" for h in x["commit_shas"])
         lines.extend(f"[Proof]({Path(p).relative_to(P).as_posix()})" for p in x["artifact_paths"])
     lines += [
         "",

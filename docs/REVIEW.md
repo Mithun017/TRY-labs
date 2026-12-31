@@ -1,0 +1,9 @@
+# Codex self-review · CHR-007
+Pass on f57abf5 after the five domain slices. Reviewed runtime boundaries against architecture v2, store schema, OpenAPI submissions, typed pages, inputs and rendered results. This is a self-review, no external reviewer.
+- High, registry.py and main.ts. A valid empty object can fall through a non-discriminated union. A malformed CES draft can also break rendering before validation. Require domain selection and validate imported documents before storing drafts. Add regression tests.
+- High, worker.py and dev.py. Cancellation fences writes but leaves CPU running. A stuck plugin could outlive the lease. Enforce wall time in a disposable compute subprocess, with restricted environment and active cancellation. Exercise real runs and stale attempt tests.
+- Medium, api.py. SSE can miss a terminal event between two reads in autocommit. Read the state and events in the same transaction. Reject invalid cursors.
+- Medium, registry.py. A negative gravity request can silently get the default. Reject negative values. Fix fork input selection when scrubbing before an earlier intervention.
+- Medium, web. Distinguish submitted parameters from editable drafts and prevent clipping of longer text. Check keyboard, contrast and mobile controls in Edge.
+- Medium, evidence. Automated scan mistook decorators in a diff and a Vosk filename for credentials. Scan actual staged file content and require a token boundary. Check generated sections and portable checksums. Manual redaction still required.
+Retest on Windows passed 22 cases including process cancellation, denial of empty domain, backup round trip, owner isolation and invalid version. Edge traversed the five domains, light theme persistence, mobile modal, long name and reloaded URL. See PERFORMANCE.md. No independent assistive technology audit.
