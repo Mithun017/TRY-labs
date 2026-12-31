@@ -9,3 +9,5 @@ ADR 003 reconciles §12 worker isolation and CES import. Preserve old normalized
 Read ADR 004 against the v3 process boundary and page contract. Rebuild API, package inventory, generated client and screenshots. Verify remote identity and commit reachability. Keep historical records unchanged.
 ## CHR-011
 Reviewed ADR 005 with A1, A2 and A12. Browser checks must assert the new identity on all routes. Preserve cookie and data volume for saved results.
+## CHR-012 · Windows launcher
+Architecture v3 and ADR 005 still apply. Start the existing Compose service, require its worker readiness check and use the published loopback port for Edge. Preserve the named volume and existing project identity. No schema, page, API or runtime changes. Keep errors visible when a dependency or port is unavailable.

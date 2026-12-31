@@ -29,6 +29,7 @@ def main():
         "PROJECT_PROGRESS.md",
         "Dockerfile",
         "compose.yaml",
+        "run.bat",
         ".dockerignore",
         ".gitignore",
         ".gitattributes",

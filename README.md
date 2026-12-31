@@ -5,6 +5,11 @@
 TRY labs is the new name for this simulation studio. The original brief, development evidence and earlier screenshots retain the working name CHRONOS.
 Explore possibilities before they become reality. A local, CPU-first counterfactual simulation studio by Mithun017 with OpenAI Codex.
 
+## Windows quickstart
+In the current checkout, double-click `run.bat`. It starts Docker Desktop if needed, waits for TRY labs to become healthy, then opens Microsoft Edge. The first build needs internet access. Repeat launches reuse the existing image and saved runs. After updating source code, run `docker compose up -d --build --wait` to refresh the image. Stop the service with `docker compose stop`.
+
+The original v0.1.0 ZIP predates the launcher. Use the [current checkout](https://github.com/Mithun017/TRY-labs/archive/refs/heads/main.zip) for double-click startup.
+
 ## Docker quickstart
 From the extracted source or a checkout, run `docker compose up --build` and open [TRY labs](http://127.0.0.1:8719). Stop with `docker compose down`. This is a local preview. See [submission notes](docs/SUBMISSION.md) for scope, reproducibility and limitations.
 

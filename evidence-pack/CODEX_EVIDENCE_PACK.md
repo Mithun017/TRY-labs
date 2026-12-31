@@ -1,6 +1,6 @@
 # TRY labs · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/TRY-labs) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2026-12-31T19:10:21.524635Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
+Manual project evidence through 2026-12-31T19:39:15.358679Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
 The owner renamed the project to TRY labs during release preparation. Earlier CHRONOS artifacts preserve their original identity.
 Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
@@ -9,8 +9,8 @@ Stage | Recorded actions | Latest summary
 ---|---:|---
 [Understand](stages/Understand.md) | 1 | User requested execution of all 17 sections through release. Empty public checkout confirmed. Opened manual evidence capture.
 [Plan](stages/Plan.md) | 2 | Owner supplied workshop date and personal target. Reviewed architecture before mapping eight tasks. Git fetch confirmed bootstrap on main.
-[Build](stages/Build.md) | 19 | Owner corrected the project name to TRY labs. Renamed the existing public repository to Mithun017/TRY-labs, verified the same repository ID, fetched main, updated the package, UI and release names and preserved original evidence.
-[Test](stages/Test.md) | 6 | Owner confirmed TRY labs as the exact display name. Automatic browser checks verify the title and wordmark on Workspace, Review, Studio, Library and Settings. The same GitHub repository is public under Mithun017/TRY-labs.
+[Build](stages/Build.md) | 20 | Owner corrected the project name to TRY labs. Renamed the existing public repository to Mithun017/TRY-labs, verified the same repository ID, fetched main, updated the package, UI and release names and preserved original evidence.
+[Test](stages/Test.md) | 8 | Added run.bat for Windows. It starts the local Compose service, checks readiness and opens the workspace in Microsoft Edge.
 [Review](stages/Review.md) | 4 | Codex self-review of f57abf5 found missing domain acceptance, stale fork controls, SSE read races and cancellation that left computation running. Added discriminated CES validation, snapshot reads and time-bounded worker children.
 [Document](stages/Document.md) | 1 | Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
 [Ship](stages/Ship.md) | 3 | Published TRY labs v0.1.0. All public checksums passed. The downloaded ZIP ran all five simulations and preserved their results after restart.
@@ -20,13 +20,13 @@ The five models run locally. The original and corrected mobile layouts appear in
 Stage counts include task openings and checkpoints. The event log is a partial record of visible activity. Exact per-message telemetry was unavailable. The latest tagged archive contains the authoritative revision and checksums in the companion manifest.
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 39 records
-- effort_reported · unknown · 0 keyed values across 39 records
-- input_tokens · unknown · 0 keyed values across 39 records
-- cached_input_tokens · unknown · 0 keyed values across 39 records
-- output_tokens · unknown · 0 keyed values across 39 records
-- reasoning_tokens · unknown · 0 keyed values across 39 records
-- total_tokens_reported · unknown · 0 keyed values across 39 records
+- model_reported · unknown · 0 keyed values across 42 records
+- effort_reported · unknown · 0 keyed values across 42 records
+- input_tokens · unknown · 0 keyed values across 42 records
+- cached_input_tokens · unknown · 0 keyed values across 42 records
+- output_tokens · unknown · 0 keyed values across 42 records
+- reasoning_tokens · unknown · 0 keyed values across 42 records
+- total_tokens_reported · unknown · 0 keyed values across 42 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -261,6 +261,23 @@ Checkpoint revision [ab24e9e84](https://github.com/Mithun017/TRY-labs/commit/ab2
 
 Checkpoint recorded. See associated test events for scope.
 Checkpoint revision [ab24e9e84](https://github.com/Mithun017/TRY-labs/commit/ab24e9e8411f89ea2d70ae4e5036d3782e5724d8)
+
+### [CHR-012](tasks/CHR-012.md) · Build · [2026-12-31T19:37:40.152571Z](events/6277e65590d646abafd4c42dbea22b84.json)
+
+Opened against the current architecture and task matrix.
+Checkpoint revision [f3435fbed](https://github.com/Mithun017/TRY-labs/commit/f3435fbed8f70ac45314610cf031a6da9676c7a7)
+
+### [CHR-012](tasks/CHR-012.md) · Test · [2026-12-31T19:39:14.685516Z](events/b108163228df4bb2ac380e3cb1070d75.json)
+
+Added run.bat for Windows. It starts the local Compose service, checks readiness and opens the workspace in Microsoft Edge.
+Ran the launcher from the parent directory. Rechecked saved runs and tested a stopped service on a separate port with the browser call replaced by a URL assertion.
+Edge showed the TRY labs workspace on port 8719. The original container and five saved results were unchanged. The separate service became healthy on port 8721.
+Docker Desktop was running throughout. Automatic engine startup was not exercised. The original v0.1.0 ZIP stays unchanged.
+
+### [CHR-012](tasks/CHR-012.md) · Test · [2026-12-31T19:39:15.358679Z](events/7c8719ddd1194e4187273b59468968ba.json)
+
+Checkpoint recorded. See associated test events for scope.
+Checkpoint revision [f3435fbed](https://github.com/Mithun017/TRY-labs/commit/f3435fbed8f70ac45314610cf031a6da9676c7a7)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.

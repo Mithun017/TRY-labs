@@ -12,5 +12,6 @@ REQ-UI amendment | CHR-009 | A1 A2 page contract v2 | 003 | refresh, themes, dee
 REQ-SHIP §§15–17 | CHR-008 | A12 CI and package | 007 | clean smoke, tag, receipt | prior immutable release
 REQ-NAME owner update | CHR-010 | A1–A12 identity | 007 | public slug, titles, package smoke | preserve history and prior artifacts
 REQ-BRAND owner correction | CHR-011 | A1–A12 | 010 | browser titles, headers, clean package and Git | preserve snapshots
+REQ-LAUNCH owner update | CHR-012 | A1 A2 Compose startup | 008 | start stopped service, reuse healthy service, open Edge | manual Compose quickstart
 
 Evidence for each row lives under evidence-pack/tasks/{Task}.md with event and commit links in the index. See PLAN for sequencing.

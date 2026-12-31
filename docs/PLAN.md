@@ -6,3 +6,4 @@ Prioritize CHR-009 before integrating CHR-004 media, per owner UI amendment.
 CHR-007 includes ADR 003 acceptance and restore checks before packaging.
 Rebuild release candidates for TRY labs after CHR-010. Naming supersedes the original project label.
 CHR-011 checks the final spelling for all new builds and release assets.
+CHR-012 adds a double-click Windows launch after release. Test a stopped instance and an existing session, then verify Edge and package inclusion.
