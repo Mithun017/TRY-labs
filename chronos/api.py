@@ -5,10 +5,11 @@ import re
 import secrets
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import Field
 
@@ -229,4 +230,37 @@ def delete(req: Request, rid: str):
     return {"deleted": True}
 
 
-app.mount("/", StaticFiles(directory="web", html=True))
+def document(page: str, title: str):
+    layout = Path("web/layout.html").read_text(encoding="utf8")
+    return HTMLResponse(layout.replace("%PAGE%", page).replace("%TITLE%", title))
+
+
+@app.get("/", include_in_schema=False)
+def workspace_page():
+    return document("workspace", "Experiment workspace")
+
+
+@app.get("/review", include_in_schema=False)
+def review_page():
+    return document("review", "Review experiment")
+
+
+@app.get("/library", include_in_schema=False)
+def library_page():
+    return document("library", "Experiment library")
+
+
+@app.get("/settings", include_in_schema=False)
+def settings_page():
+    return document("settings", "Settings")
+
+
+@app.get("/studio/{rid}", include_in_schema=False)
+def studio_page(req: Request, rid: str):
+    with store.transaction() as db:
+        store.owned(db, req.state.owner, rid)
+    return document("studio", "Simulation studio")
+
+
+app.mount("/build", StaticFiles(directory="web/build", check_dir=False))
+app.mount("/static", StaticFiles(directory="web/assets"))

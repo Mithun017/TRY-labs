@@ -11,3 +11,4 @@ REQ-QA §§11–14 | CHR-007 | A1–A12 browser and resilience | 003–006 | vis
 REQ-SHIP §§15–17 | CHR-008 | A12 CI and package | 007 | clean smoke, tag, receipt | prior immutable release
 
 Evidence for each row lives under evidence-pack/tasks/{Task}.md with event and commit links in the index. See PLAN for sequencing.
+REQ-UI amendment | CHR-009 | A1 A2 page contract v2 | 003 | refresh, themes, deep links | previous static build

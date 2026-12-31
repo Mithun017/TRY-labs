@@ -6,3 +6,4 @@ CHR-003 · Implemented CHRONOS local studio, typed CES, fenced SQLite queue, wor
 CHR-003 · Self-review found mobile action wrapping inside a word. Gave it a separate full-width row and reran Edge across four widths.
 CHR-003 · Local incline delivered from browser to durable worker, validated playback and export.
 CHR-003 · Fixed both mobile button wraps and restored Python 3.10 timestamp compatibility after formatter upgrade. Browser passed in Edge.
+CHR-009 · Owner requested professional light and dark themes and multiple pages. ADR 002 replaces in-memory navigation with five server page routes and persistent theme selection.

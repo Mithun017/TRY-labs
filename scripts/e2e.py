@@ -66,11 +66,19 @@ def smoke():
         p.goto(url)
         p.wait_for_selector("#example0")
         views("home")
+        p.click("#theme")
+        p.reload()
+        p.wait_for_selector("#example0")
+        assert p.locator("html").get_attribute("data-theme") == "light"
+        views("light")
+        p.click("#theme")
         p.keyboard.press("Tab")
         p.fill("#question", "Three blocks on a ramp. Halve gravity.")
         p.click("#compile")
         assert float(p.input_value("#gravity_m_s2")) == 4.905
         p.click("#run")
+        p.wait_for_url("**/studio/*")
+        p.reload()
         p.click("#rewind")
         p.click("#smooth")
         p.click("#fork")
@@ -87,6 +95,7 @@ def smoke():
         saved = download.value.path()
         p.reload()
         p.click("#library")
+        p.wait_for_selector("#open1")
         assert p.locator(".item").count() == 2
         p.click("#home")
         p.set_input_files(

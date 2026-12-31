@@ -1,3 +1,5 @@
 # Initial alignment · CHR-001
 Read all 17 sections, owner diagram sources and proposed CES. Brief SHA256 90fa3a1d0fde8b78c48da5710a4db18a3079b0964dea45568861af342ad5c151. No prior contracts, nested instructions, packages, history or infrastructure. Reviewed Architecture v1, ADR 001 and eight views. No legacy migration.
 Trace for §§06–09 and 12, proposed before implementation. A1 sends a one-second friction fork through A2. A4/A5 retain validated parent inputs, A6 stores a new job, A7 advances prior motion to the tick, A8 checks the prefix, A9/A10 preserve both results. A1 compares equal ticks. Mutating parent inputs destroys reproducibility, resetting speed violates continuity, and ignoring ownership leaks experiments. Test all three. Risks include queue races, weak OCR and CPU saturation. A12 remains separate.
+## CHR-009 · v2 alignment
+Owner amendment reviewed against ADR 002, A1 and A2. Full page requests replace in-memory view transitions. Keep workspace authorization on every run, recover drafts on refresh and stop tracks on navigation.

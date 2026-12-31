@@ -24,7 +24,7 @@ function on(id:string,f:()=>unknown){$(id).onclick=()=>{ $("alert").hidden=true;
 function modal(html:string){article.innerHTML=html;dialog.showModal()}
 function render(html:string,active=""){
 stop();stop=()=>{};generation++;dialog.close();main.innerHTML=html;main.focus();window.scrollTo(0,0)
-for(const k of ["library","home"])$(k).classList.toggle("active",k===active)
+for(const k of ["library","home","settings"])$(k).classList.toggle("active",k===active)
 }
 async function api<T>(path:string,body?:unknown,method=body?"POST":"GET"):Promise<T>{
 const res=await fetch("/api/v1/"+path,{method,headers:{"Content-Type":"application/json","X-Chronos":"1"},body:body?JSON.stringify(body):undefined})
@@ -39,7 +39,7 @@ async function refresh(){entries=await api<Entry[]>("runs")}
 async function home(){
 const g=generation
 await refresh();if(g!==generation)return
-render('<div class="wrap"><div class="hero">'+orbit+'<div class="kicker">Counterfactual simulation studio</div><h1>What if things<br><span>were different?</span></h1></div><section class="glass composer"><textarea id="question" aria-label="Experiment question" placeholder="What if I halved gravity on a ramp with three blocks?"></textarea><div class="row" id="chips"></div><div class="toolbar"><div class="row">'+button("attach",icon("M20 12 11 21a6 6 0 0 1-8-8L14 2a4 4 0 0 1 6 6L9 19a2 2 0 0 1-3-3L16 6")+" Attach")+button("voice",icon("M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M8 22h8")+" Voice")+'</div>'+button("compile","Review experiment "+arrow,"primary")+'</div><input id="files" type="file" hidden multiple accept=".json,.txt"></section><div class="toolbar section"><h2>Start with an experiment</h2>'+(localStorage.getItem(draft)?button("resume","Resume draft"):'<small>Editable examples</small>')+'</div><div class="examples">'+engines.map((m,i)=>'<button class="example" id="example'+i+'">'+cover(i)+'<div><span class="kicker">'+labels[i][1]+'</span><strong>'+labels[i][0]+' <span class="right">↗</span></strong><small>'+labels[i][2]+'</small></div></button>').join("")+'</div><div class="toolbar section"><h2>Recent runs</h2>'+button("all","View library →","plain")+'</div><section id="list"></section></div>',"home")
+render('<div class="wrap"><div class="hero">'+orbit+'<div class="kicker">Counterfactual simulation studio</div><h1>Experiment workspace</h1><p>Describe a change, verify the inputs and compare outcomes.</p></div><section class="glass composer"><textarea id="question" aria-label="Experiment question" placeholder="What if I halve gravity on a ramp with three blocks?"></textarea><div class="row" id="chips"></div><div class="toolbar"><div class="row">'+button("attach",icon("M20 12 11 21a6 6 0 0 1-8-8L14 2a4 4 0 0 1 6 6L9 19a2 2 0 0 1-3-3L16 6")+" Attach")+button("voice",icon("M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M8 22h8")+" Voice")+'</div>'+button("compile","Review experiment "+arrow,"primary")+'</div><input id="files" type="file" hidden multiple accept=".json,.txt"></section><div class="toolbar section"><h2>Reference experiments</h2>'+(localStorage.getItem(draft)?button("resume","Resume draft"):'<small>Editable examples</small>')+'</div><div class="examples">'+engines.map((m,i)=>'<button class="example" id="example'+i+'">'+cover(i)+'<div><span class="kicker">'+labels[i][1]+'</span><strong>'+labels[i][0]+' <span class="right">↗</span></strong><small>'+labels[i][2]+'</small></div></button>').join("")+'</div><div class="toolbar section"><h2>Recent runs</h2>'+button("all","View library →","plain")+'</div><section id="list"></section></div>',"home")
 const q=$<HTMLTextAreaElement>("question")
 q.value=localStorage.getItem("question")||""
 q.oninput=()=>localStorage.setItem("question",q.value)
@@ -48,7 +48,7 @@ on("attach",()=>$("files").click())
 on("voice",()=>modal("<h2>Voice input</h2><p>Speech recognition is unavailable in this build. Type your question instead.</p>"))
 $<HTMLInputElement>("files").onchange=async()=>{try{for(const f of $<HTMLInputElement>("files").files||[]){if(f.size>95000)throw Error("File exceeds 95 KB");const data=await f.text();if(f.name.endsWith(".json")){const s=JSON.parse(data);if(!engine(s)||s.schema_version!=="1.0")throw Error("Choose a CES 1.0 file");review(s)}else{q.value=data;q.dispatchEvent(new Event("input"))}}}catch(e){error(e)}}
 if($("resume"))on("resume",()=>review(JSON.parse(localStorage.getItem(draft)!)))
-on("all",library)
+on("all",()=>location.assign("/library"))
 engines.forEach((m,i)=>on("example"+i,()=>review(structuredClone(m.defaults))))
 list(entries.filter(e=>!e.archived).slice(0,3),false)
 }
@@ -75,7 +75,8 @@ const field=(key:string,label:string,value:unknown,type="number")=>'<label>'+esc
 const value=(key:string)=>$(key) as HTMLInputElement
 const forces=(f:Forces)=>field("gravity_m_s2","Gravity · m/s²",f.gravity_m_s2)+field("angle_deg","Angle · °",f.angle_deg)+field("mu_static","Static friction · μs",f.mu_static)+field("mu_kinetic","Kinetic friction · μk",f.mu_kinetic)
 function readForces():Forces{return {gravity_m_s2:+value("gravity_m_s2").value,angle_deg:+value("angle_deg").value,mu_static:+value("mu_static").value,mu_kinetic:+value("mu_kinetic").value}}
-function review(s:Spec){
+function review(s:Spec){if(!engine(s)||s.schema_version!=="1.0")throw Error("Unsupported CES");saveDraft(s);location.assign("/review")}
+function renderReview(s:Spec){
 const m=engine(s)
 let fields="",read=()=>{}
 if(s.domain==="physics.incline"){
@@ -96,7 +97,8 @@ const el=$<HTMLButtonElement>(id);el.disabled=true
 const g=generation
 try{const r=await api<{id:string}>(path,{...data,key:crypto.randomUUID()});if(g===generation)await watch(r.id)}finally{el.disabled=false}
 }
-async function watch(id:string){
+function watch(id:string){location.assign("/studio/"+encodeURIComponent(id))}
+async function loadStudio(id:string){
 render('<section class="busy"><div class="kicker">Local CPU · run history</div><h1 id="status">Opening run…</h1><div aria-live="polite" id="events"></div>'+button("cancel","Cancel run")+button("retry","Reconnect")+'</section>')
 const g=generation
 const r=await getRun(id);if(g!==generation)return
@@ -108,7 +110,7 @@ if(["failed","cancelled"].includes(r.state)){$("cancel").textContent="Review & r
 on("cancel",async()=>{await api("runs/"+id+"/cancel",{});await watch(id)})
 const stream=new EventSource("/api/v1/runs/"+id+"/events")
 stop=()=>stream.close()
-stream.onmessage=e=>{if(g!==generation)return;const x=JSON.parse(e.data);$("status").textContent=x.state;if(["succeeded","failed","cancelled"].includes(x.state)){stream.close();watch(id).catch(error)}}
+stream.onmessage=e=>{if(g!==generation)return;const x=JSON.parse(e.data);$("status").textContent=x.state;if(["succeeded","failed","cancelled"].includes(x.state)){stream.close();loadStudio(id).catch(error)}}
 stream.onerror=()=>{if(g===generation)$("status").textContent="Disconnected · retrying"}
 }
 const historyHTML=(r:Run)=>r.events.map(e=>'<p><b>'+esc(e.state)+'</b> · '+esc(e.detail)+'<br><time>'+esc(e.created)+'</time></p>').join("")
@@ -176,8 +178,22 @@ $("tick").oninput=()=>{pause();index=+value("tick").value;draw()}
 on("rewind",()=>{pause();index=Math.min(last,Math.round(1/s.step_s));draw()})
 stop=pause;graph()
 }
-on("brand",home);on("home",home);on("library",library)
-on("settings",()=>{modal('<h2>Local workspace</h2><p>Loopback only. No hosted inference. Data stays in the local database. Delete individual runs in Library.</p>'+button("clear","Clear draft")+button("opaque","Toggle transparency")+'<h3 class="section">Installed engines</h3>'+engines.map(e=>'<p>'+esc(e.domain)+' · '+esc(e.calibration)+'</p>').join(""))
-on("clear",()=>{localStorage.removeItem(draft);localStorage.removeItem("question");sources=[];home()})
-on("opaque",()=>document.body.classList.toggle("opaque"))})
-api<Manifest[]>("capabilities").then(m=>{engines=m;return home()}).catch(error)
+function settings(){
+render('<div class="wrap"><h1>Settings</h1><div class="grid"><section class="box"><h2>Local workspace</h2><p>Loopback only. The database retains your saved runs on this computer. Use Library to delete them. Clearing the draft removes browser inputs.</p>'+button("clear","Clear draft")+'<h2 class="section">Appearance</h2>'+button("opaque","Toggle transparency")+'</section><div class="box"><h2>Installed engines</h2>'+engines.map(e=>'<p>'+esc(e.domain)+' · '+esc(e.calibration)+'</p>').join("")+'</div></div></div>',"settings")
+on("clear",()=>{localStorage.removeItem(draft);localStorage.removeItem("question");sources=[];location.assign("/")})
+on("opaque",()=>localStorage.setItem("opaque",String(document.body.classList.toggle("opaque"))))}
+function themeLabel(){$("theme").textContent=document.documentElement.dataset.theme==="light"?"Dark mode":"Light mode"}
+themeLabel()
+document.body.classList.toggle("opaque",localStorage.getItem("opaque")==="true")
+on("theme",()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==="light"?"dark":"light";localStorage.setItem("theme",root.dataset.theme);themeLabel()})
+window.addEventListener("pagehide",()=>stop())
+async function boot(){
+engines=await api<Manifest[]>("capabilities")
+switch(document.body.dataset.page){
+case "workspace":return home()
+case "library":return library()
+case "settings":return settings()
+case "review":{const v=localStorage.getItem(draft);if(!v){render('<section class="wrap"><h1>No draft</h1><a href="/">Create an experiment</a></section>');return}return renderReview(JSON.parse(v))}
+case "studio":return loadStudio(location.pathname.split("/").at(-1)!)
+}}
+boot().catch(error)
