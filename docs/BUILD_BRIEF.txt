@@ -1,0 +1,424 @@
+CHRONOS | MASTER IMPLEMENTATION PROMPT FOR OPENAI CODEX
+Autonomous Multimodal Counterfactual Simulation Engine
+Explore possibilities before they become reality.
+
+Owner and solo participant: Mithun M (Mithun017)
+Challenge: GeeksforGeeks × OpenAI | Build with Codex | One-Month Challenge
+Canonical repository: https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine.git
+Delivery: public source and chronological Git history, root AGENTS.md, working tests, Codex Evidence Pack, and a live URL or a verified runnable release.
+
+01 / EXECUTION MANDATE
+
+Act as my implementation partner across product engineering, simulation science, design, testing, review, documentation and release. Start work in this session. Build, run, observe, improve, commit and push the project in verified increments. A proposal or a scaffold alone does not complete this assignment. Preserve the scope across sessions. When the plan is ready, proceed straight into the first working experiment. Do not wait for approval after each routine milestone.
+
+Use this file as the project brief. Follow applicable repository and environment instructions. Preserve my existing work and later corrections. Make routine reversible decisions autonomously, documenting meaningful trade-offs. Ask only when a decision affects authorization, cost, privacy, irreversible changes or a genuinely ambiguous requirement that blocks progress. Work on independent tasks while dependencies are unavailable. Never promise background work that is not running.
+
+All development is for my individual submission. Accurately credit Codex, third-party libraries and data. Follow the challenge rules supplied here. Build new work within one month of my workshop. Look for a confirmed workshop date and deadline in the supplied challenge materials. If missing, ask once, mark the dates and eligibility unverified, and track actual timestamps while proceeding. Do not infer dates from repository creation or backdate anything. Use the organizer's exact deadline when available. Treat the schedule below as adjustable sequencing.
+
+Success means a judge can start CHRONOS from a fresh checkout, supply an image and a spoken or typed question, inspect assumptions, run several real computations, change a condition, see the result change, inspect evidence for a number, reproduce a run, and trace the feature back to Codex-assisted work in GitHub.
+
+02 / FIRST SESSION AND EVERY RESUME
+
+1. Inspect the current directory, Git root, sanitized remote identity, active branch, status including untracked files, worktrees, existing history, open work, package manifests and available tools. Never print credentials from remote URLs. Confirm the target owner and repository. If no checkout exists and access permits, clone the canonical URL into a new directory. Handle an empty remote cleanly. If the checkout is unrelated, leave it alone. If the remote is inaccessible, use a clearly isolated CHRONOS workspace for local progress and reconcile with the real history before publishing.
+2. Read all applicable instructions, including nested AGENTS files. Read AGENTS.md, README.md, PROJECT_PROGRESS.md, CHANGELOG.md, docs/PLAN.md, docs/DECISIONS.md and evidence-pack/CODEX_EVIDENCE_PACK.md when present. Inspect existing code and tests before replacing anything. Check Git identity without disclosing personal details. Respect branch protections.
+3. Before product code, start a timestamped bootstrap evidence entry for this very request. Establish .gitignore and .dockerignore, private capture boundaries, a concise root AGENTS.md, README.md, PROJECT_PROGRESS.md, CHANGELOG.md, the evidence index and the architecture review described in section 06. Create docs/PLAN.md only after that review. Merge with existing documents. Keep a reviewed public copy of this brief in docs/BUILD_BRIEF.txt or reference an existing tracked prompt.txt without duplication. Record the initial state and any capture gaps. Apply the rules in this session even if instruction discovery only refreshes next session.
+4. Put permanent engineering rules in AGENTS.md. Include the mission, required reading order, repository map, actual setup and verification commands, UI and scientific quality bars, safe tool usage, data provenance, model configuration, evidence workflow, Git policy, definition of done, resume protocol and paths to deeper guidance. Keep this file short enough to load reliably. Validate all commands as they become available.
+5. Make the first honest bootstrap commit after checking content for secrets. Build the evidence tooling next. Record its own development and import the initial record. Then ship the smallest complete physics experiment through the real interface and backend. Continue through every milestone.
+6. On resume, reconcile the worktree, upstream, CI status and evidence log with PROJECT_PROGRESS.md. Recover unfinished records or unsynced commits. Select the highest-priority unblocked acceptance criterion. Do not reinitialize, regenerate finished scaffolds or repeat passing work unnecessarily.
+
+03 / CHALLENGE LIFECYCLE AND PROOF
+
+Use the exact eight stage names below in the evidence index. A task can contribute to multiple stages. Maintain real evidence throughout development. Revisit earlier stages whenever findings change the design.
+
+Understand | Write docs/PROBLEM.md. Describe the barriers to running experiments, target users, existing alternatives, scientific limitations, success metrics, scope and three judge journeys. Separate observed needs from hypotheses. Do not invent user interviews.
+Plan | Create a requirement-to-task matrix, ordered dependencies, domain contracts, architecture and workflow diagrams, acceptance tests, risks, time budget and decision records. Assign stable IDs such as CHR-001.
+Build | Deliver vertical slices containing UI, API, computation, persistence, tests, docs and visible outcomes. Include the actual Codex capabilities used and links to corresponding commits.
+Test | Save commands, versions, fixtures, expected versus observed results, exit status, pass/fail/skip counts and safe artifacts. Retain meaningful failures and their fixes.
+Review | Review diffs independently from implementation. Record severity, affected file, finding, correction and retest. Use a distinct Codex review pass or available review integration. Clearly label self-review. Do not claim a PR review that never ran.
+Document | Maintain the quickstart, system diagrams, experiment guides, model assumptions, plugin authoring guide, troubleshooting, API examples, limitations and judge walkthrough.
+Ship | Produce an actual tagged runnable distribution or verified live deployment. Record exact revision, reproducible startup, smoke results and public access status.
+Automate | Implement and execute GitHub Actions for checks, evidence integrity, release verification and bounded scheduled regression tests where supported. Record workflow files, real run links, outcomes and any missing permission. Recheck the release after changes.
+
+PRs, @codex review, repeatable skills, scheduled tasks and Actions can strengthen the submission. Use relevant permitted features. Do not manufacture activity to increase counts. Do not submit the challenge form or send messages on my behalf.
+
+04 / GIT HISTORY AND COMPLETION PROTOCOL
+
+Track every distinct problem, bug, design change, scientific correction and release task. Use a stable task ID from start to finish. Keep a repository-visible task ledger even if GitHub Issues are unavailable. Record problem, reproduction, acceptance criteria, dependencies, state, stages, implementation, verification, evidence paths and links. Use factual statuses such as planned, active, blocked, verified locally, pushed, CI verified and released.
+
+For each coherent unit of work:
+- Open its task record before coding. Record the starting revision, or null for an unborn branch. Capture the request and initial failing check when applicable.
+- Implement changes in focused increments. For defects add a regression test that demonstrates the issue where feasible. Validate against acceptance criteria. Inspect rendered UI whenever presentation changes.
+- Update the task evidence, progress file, changed documentation and changelog as appropriate. Run targeted tests, evidence checks and a secret scan. Inspect git diff --check, staged file names and staged patch. Stage intended paths explicitly. Never commit unrelated user edits or caches.
+- Make a meaningful commit per resolved problem or independently reviewable piece. Use Conventional Commits with a task ID. Examples only:
+  feat(physics): support friction changes at checkpoints [CHR-014]
+  fix(hardware): reject unsupported memory layouts [CHR-025]
+  test(cloud): verify conservation after replica loss [CHR-033]
+  Include Task-ID and Challenge-Stage trailers in the body. Make reviewable test, fix, docs and automation commits when they represent real changes. Never create artificial history, empty milestones or one giant end-of-month dump.
+- Push each reviewed, safe increment to the verified canonical GitHub remote using the permitted branch workflow. Prefer short-lived feature branches and PRs where appropriate. Preserve the original commit history when merging. If direct work is allowed, use the existing project convention. For a truly new empty remote establish main. Never bypass protected branches, force-push, discard local edits, overwrite unrelated files, rewrite existing public history or fake authorship.
+- Verify the remote contains the commit by fetching and checking reachability. Record the actual branch and CI state. A local commit, a push, a merge and a passing remote run are distinct events. If credentials, signing, rules, connectivity or review block publication, keep local commits, list their SHAs and the precise remaining step in the handoff, and continue other work. Do not claim GitHub is up to date until checked.
+- Link the implementation to evidence using the stable ID in the same commit. Resolve full SHAs from Git after committing. Include the mapping in the next evidence refresh or generated release manifest. Never embed a commit's own future hash in its contents. Exclude pure evidence-index refreshes from requiring a second refresh. Record post-push results in the next checkpoint or release artifact.
+- Track every correction as a subsequent commit. Do not hide failed tests. Avoid auto-committing arbitrary working directory changes. Use tools for controlled updates, with a review of the exact patch before publication.
+
+05 / CODEX EVIDENCE PACK | IMPLEMENT THIS FIRST
+
+The challenge requires a readable file documenting the lifecycle, models and capabilities. My additional requirement is the most complete available chronological record of every project-related user message, visible Codex response, time, model, reasoning effort setting, token usage, tools, decisions, problems, fixes, test results and commit. Design for collection from day one. Preserve transcripts privately and publish only safe project evidence. Keep the development record entirely separate from the CHRONOS application's runtime AI logs.
+
+Create and maintain:
+  evidence-pack/CODEX_EVIDENCE_PACK.md       Single readable submission file
+  evidence-pack/events/                      Versioned, append-only sanitized event records
+  evidence-pack/tasks/                       One concise task history per task ID
+  evidence-pack/stages/                      Eight lifecycle summaries linked to proof
+  evidence-pack/artifacts/                   Small safe screenshots, test summaries, diagrams
+  evidence-pack/schema/                      JSON Schema and validated examples
+  evidence-pack/README.md                    How collection, sanitization and export work
+  scripts/evidence/                          Cross-platform collection, verification and export
+  docs/EVIDENCE_CAPTURE.md                   Desktop, CLI and manual recovery instructions
+  .chronos-private/                          Ignored, local-only project capture when needed
+
+Implement an evidence CLI using the standard library where practical. Provide tested equivalents of:
+  python -m scripts.evidence start --task CHR-001 --stage Understand
+  python -m scripts.evidence import --source <explicit-project-export>
+  python -m scripts.evidence record --task CHR-001 --input <reviewed-event>
+  python -m scripts.evidence finish --task CHR-001
+  python -m scripts.evidence sync-git
+  python -m scripts.evidence build
+  python -m scripts.evidence verify
+  python -m scripts.evidence export --format zip
+Use unique event IDs, atomic writes, locking or independent event files, stable deterministic sorting, UTF-8, input validation, idempotent import, duplicate detection and recovery from interrupted writes. Corrections supersede prior entries. Do not require manually editing a fragile giant log.
+
+Capture strategy
+- Detect the installed Codex surface and version. Research its current official documentation and inspect supported help before selecting an integration. Document the actual fields available. Candidate references:
+  https://developers.openai.com/codex/guides/agents-md/
+  https://developers.openai.com/codex/hooks/
+  https://developers.openai.com/codex/noninteractive/
+- When supported and trusted, implement narrowly scoped project hooks for user submissions, tool outcomes and turn completion. Match the current hook schema and avoid recursive triggers. Keep raw events private. Never change global configuration or approve trust on the user's behalf. Explain the exact one-time activation steps when required. Verify capture with a harmless test and label it as a test.
+- For future CLI-driven runs, provide an optional wrapper that records the supplied task input and consumes supported codex exec --json events, including available completion usage and visible messages. Preserve the actual process exit status. Do not start nested copies of this build to create evidence. Never re-run old conversations to simulate history.
+- For existing interactive sessions, import only explicitly provided or authorized project-specific exports. Never rummage through unrelated chats, local credentials or account history. If direct capture is unavailable, record visible work and clearly labeled summaries during each task. Provide a simple import path for missing project turns. The last answer may arrive after repository writes. Reconcile it on the next session or through an external post-turn collector. State the export cutoff explicitly.
+- Measure wall-clock times in UTC ISO 8601 with optional Asia/Kolkata display. Distinguish actual event time from import time. Never infer exact duration from commit spacing. Record model requested and model actually reported separately. Reasoning effort means the reported configuration only. Never collect private chain-of-thought, hidden instructions or internal reasoning.
+- Store unavailable values as null with a reason such as not_exposed, capture_not_enabled or permission_denied. Never invent exact messages, timestamps, models, effort levels, tokens, capabilities, screenshots, test results or costs. Keep token categories separate, preserve source semantics and avoid double counting cached tokens, reasoning tokens or cumulative usage. Report known totals with coverage and unknown counts. Mark summaries as summaries.
+- Keep every available raw user turn and visible response in a restricted local archive with documented access, retention, deletion and optional encrypted backup. Public records should include reviewed, redacted project messages or safe summaries, plus coverage markers. Never upload raw transcripts automatically. Strip secrets, personal data, private paths, customer data, employer code, headers, environment dumps, sensitive screenshots and metadata. Exclude private material from Git, builds, Docker contexts, logs, CI artifacts and release ZIPs. Use an allowlist for exported files. Block export on suspected leakage. Never send raw chats to an external redaction service.
+- Provide a private completeness report for missing turn pairs, missing telemetry, pending reviews, unlinked commits and unsupported capture modes. Do not call partial capture complete.
+
+Minimum event fields, split into related records where useful:
+  schema_version, event_id, project_session_id, turn_id, task_id, stage, kind,
+  timestamp_utc, started_at, ended_at, duration_ms, source, capture_mode,
+  user_message_ref, assistant_response_ref, sanitized_text, redaction_status,
+  model_requested, model_reported, effort_reported, input_tokens, cached_input_tokens,
+  output_tokens, reasoning_tokens, total_tokens_reported, usage_scope, unknown_reasons,
+  codex_capabilities_used, tools_used, safe_command_summary, files_changed,
+  issue, decision, fix, tests, observed_result, exit_code, artifact_paths,
+  git_branch, commit_shas, pr_url, ci_url, status, limitations, next_step.
+
+The single submission file must open with project identity, repository link, workshop window verification, release link or startup command, data cutoff and a plain-language account of what Codex contributed. Include an eight-row stage matrix, model/effort/usage breakdown, chronological task and interaction ledger, problems and resolutions, selected before/after evidence, test and review outcomes, CI links, Git traceability, known limitations, capture gaps and reproducibility instructions. Include enough context to read independently of the ZIP. Export a portable Markdown file, a print-ready PDF if practical and a sanitized ZIP with relative links and checksums. Validate on a clean machine. Keep bulky media in release assets with verified links.
+
+CI should detect missing stage/task references, malformed records, duplicate IDs, false completion claims detectable from records, missing local proof, stale generated sections and secrets. Derive live commit mappings at export using full history. Keep tracked summaries based on committed event data so CI does not require an endless cycle of commits. Test the verifier with deliberately invalid synthetic records kept separate from real evidence.
+
+
+06 / ARCHITECTURE FIRST | MANDATORY BEFORE PLANNING OR CHANGING CODE
+
+Read the entire brief, including sections 06–13, before writing the implementation plan. Apply these rules to the architecture review in step 3 of section 02. This section is the initial architecture baseline. Inspect the actual project for architecture documents, diagrams, ADRs, schemas, infrastructure, package boundaries and tests. Locate root and nested instructions and any architecture supplied by the owner. Read the relevant files themselves, including diagram sources and referenced contracts. Render or inspect visual diagrams when available. Do not rely on filenames, old chat summaries or README excerpts. Record unreadable or missing inputs explicitly.
+
+If the repository has no architecture, create docs/ARCHITECTURE.md from this baseline during Understand, before docs/PLAN.md is populated. If the repository already has an authoritative architecture, preserve it, compare it to this brief and document the reconciliation. Respect newer owner decisions. Escalate genuinely incompatible requirements. Do not silently replace an existing working design. Separate current implementation, target design and migration steps.
+
+Enforce this order in root AGENTS.md for the first session, every resume and every new implementation task:
+  A. Read applicable instructions, progress, README, changelog and original build brief.
+  B. Read docs/ARCHITECTURE.md, relevant ADRs, diagrams, domain contracts, database schema, API/event specifications and the actual code about to change.
+  C. Write a short architecture alignment note with paths, section names, revision or file digest, component boundaries, invariants, expected data flow, risks and differences found.
+  D. Only now create or update docs/PLAN.md. Map each task to requirement ID, architecture component IDs, affected interfaces, dependencies, tests, evidence, rollback and acceptance criteria.
+  E. For a design change, first record the reason and alternatives in docs/adr/, update architecture and contracts, re-read affected sections, adjust the plan, then implement, migrate and verify. Keep final diagrams consistent with shipped code.
+  F. At task close, compare actual dependencies and behavior with the plan. Resolve drift and record the result in the evidence pack.
+
+Create docs/ARCHITECTURE_REVIEW.md, docs/TRACEABILITY.md and a script such as python -m scripts.architecture check. Check architecture references, changed contract versions, missing task mappings, diagram syntax and consistency with generated OpenAPI/schema artifacts. Add dependency boundary tests. A script can verify references and revision freshness. It cannot prove comprehension. Demonstrate understanding by tracing one user action through the actual system and explaining what would break if an invariant changed.
+
+Required trace example:
+  REQ-PHYS-02 -> CHR-014 -> A1 Studio, A4 Compiler, A6 Runner, A7 Physics, A8 Results
+  -> fork command v1 -> parent unchanged, new branch starts at selected tick
+  -> engine equivalence test + browser comparison test -> evidence task -> commit -> release.
+Replace example IDs with real mappings. Never record an example as work completed.
+
+Maintain rendered, readable Mermaid diagrams plus a short explanation of every boundary in docs/architecture/. Include system context, container/deployment topology, component dependencies, run sequence, lifecycle state machine, data model, trust boundaries and evidence collection. Use compact diagrams with no HTML labels. Detail the following baseline.
+
+SYSTEM ARCHITECTURE | runtime
+```mermaid
+flowchart TD
+  A1["A1 Web studio and voice controls"] --> A2["A2 API, identity and authorization"]
+  A2 --> A3["A3 Media ingestion and extraction"]
+  A2 --> A4["A4 Experiment compiler and agent graph"]
+  A3 --> A4
+  A4 --> A5["A5 Schema, policy and plugin registry"]
+  A5 --> A6["A6 Durable job scheduler"]
+  A6 --> A7["A7 Isolated simulation workers"]
+  A7 --> A8["A8 Validation, comparison and optimization"]
+  A8 -->|"Bounded additional candidates"| A5
+  A8 --> A9["A9 Results, reports and provenance"]
+  A9 --> A2
+  A2 -->|"Authorized event stream"| A1
+  A6 --> A10["A10 Durable state and artifact store"]
+  A9 --> A10
+  A4 --> A11["A11 Optional NVIDIA NIM gateway"]
+```
+
+A12 is the separate developer evidence pipeline. It consumes authorized Codex events, Git history and safe verification artifacts. It never subscribes to private application experiments. Keep the application capable of running without Codex access.
+
+EXPERIMENT WORKFLOW
+```mermaid
+flowchart TD
+  I["Typed, spoken or uploaded evidence"] --> E["Extract fields with source references"]
+  E --> C["Compile editable experiment specification"]
+  C --> V{"Inputs sufficient and supported?"}
+  V -->|"Missing or conflicting"| Q["Ask a targeted question"]
+  Q --> C
+  V -->|"Unsupported"| U["Explain limits and supported alternatives"]
+  V -->|"Yes"| B["Freeze baseline, units, seed and budget"]
+  B --> F["Fork feasible scenarios"]
+  F --> R["Run plugins and stream progress"]
+  R --> T{"Validate results"}
+  T -->|"Failed"| D["Isolate failure and expose diagnostics"]
+  T -->|"Passed"| O{"Can another trial improve the objective?"}
+  O -->|"Within budget"| F
+  O -->|"Complete"| P["Compare, explain, export and replay"]
+```
+
+RECOMMENDED IMPLEMENTATION
+Start with a modular monolith plus a separate worker process. Keep API, simulation logic, AI gateway, media decoding and web rendering cleanly separated. Use adapters so the same domain contracts work locally and with a distributed executor. Prefer a small verified stack. Justify deviations in an ADR after checking current official docs, supported versions, licenses, hardware needs and compatibility. Pin compatible dependencies and commit lockfiles.
+
+- A1: Next.js, React, TypeScript strict mode, CSS variables, Tailwind, accessible primitives, Motion or CSS, React Three Fiber/Three.js for 3D, a suitable chart library and React Flow for branches. Lazy-load heavy visual modules. Use one server state cache and keep transient view state local.
+- A2–A5: Python, FastAPI, Pydantic, generated OpenAPI types and bounded LangGraph orchestration where stateful collaboration helps. Use simple deterministic functions for validation, units, arithmetic and routing constraints.
+- A6–A10: PostgreSQL, SQLAlchemy, Alembic, a durable job table with atomic leases and a worker, versioned local artifact storage with an S3-compatible adapter. Redis may accelerate fan-out but must not be the only record of a run. Add Temporal, Ray or a stronger queue only when reliability or throughput measurements justify it. One scheduler owns retries.
+- A11: NVIDIA NIM as the primary hosted inference provider. Configure NVIDIA_API_KEY, NVIDIA_BASE_URL, NVIDIA_MODEL_PRIMARY, NVIDIA_MODEL_REASONING and NVIDIA_MODEL_VISION server-side. Verify actual endpoints and model availability against the provider catalog. Keep keys out of browser bundles. No mandatory hosted LLM, cloud account or GPU for the judge quickstart. Provide a real limited local grammar, forms and templates that compile to the same specification. Mark local and hosted paths visibly. No invented AI responses.
+- A12: portable evidence CLI, versioned schemas, safe Git and CI integration defined in section 05.
+- Core development environment: Windows with PowerShell and Docker Desktop, plus Linux CI. Support CPU-first execution. Record measured disk, RAM and startup requirements. Avoid hard-coded local paths. Keep the default Compose stack practical for a student laptop.
+
+Suggested layout, adapted to the existing checkout:
+  apps/web, apps/api, apps/worker
+  packages/contracts, packages/ui, packages/client
+  chronos/compiler, chronos/agents, chronos/world, chronos/registry
+  chronos/runtime, chronos/validation, chronos/optimization, chronos/providers
+  plugins/physics, plugins/hardware, plugins/cloud, plugins/network, plugins/urban
+  fixtures, tests, benchmarks, docs, scripts, evidence-pack, infra, .github/workflows
+Create directories when they have real code or documentation. Keep domain libraries free of HTTP, database, UI and provider dependencies. The API never imports an engine directly to execute expensive work. Plugins consume validated data and return typed results. The renderer never creates authoritative metrics.
+
+07 / PRODUCT CONTRACT AND AGENT COORDINATION
+
+CHRONOS turns a change someone is considering into a testable question. It determines what is held constant, what changes, which measurements matter and what evidence would make the comparison credible. The product supports modification, simulated failure, scaling, combined changes and optimization. A counterfactual here means an alternate run under explicit model assumptions. Do not infer real-world causality merely from a plausible AI explanation.
+
+Deliver a single coherent workflow for all supported domains. Users can type, speak, upload several screenshots or attach a structured file, correct the extracted values, run a baseline, fork a branch, compare outcomes, change their mind and export a reproducible explanation. Route unknown problems to a transparent capability report and a supported approximation only with the user's knowledge. Never execute arbitrary natural-language instructions as host commands.
+
+Organize the following 30 logical roles into a small set of real cooperating modules. Give each a typed input, output, limited tools, timeout, fallback and test. Implement genuine independent decisions for planning, candidate generation and verification. Combine deterministic roles in shared code. Never create 30 expensive model calls or animate agents that did no work.
+  Perception: language, speech, vision, document, fusion.
+  Understanding: domain classification, research, specification extraction, context, source verification.
+  World building: world builder, dependencies, constraints, parameters, scenario branching.
+  Execution: routing, execution, resources, simulation time, recovery.
+  Scientific analysis: causal assumptions, optimization, stress testing, uncertainty, scientific critique.
+  Experience: comparison, ranking, explanation, visualization, report generation.
+
+Use a versioned shared state and explicit transitions. Record user-visible decisions, concise reasons, source references, tool status, duration and errors. Keep hidden reasoning private. Research can retrieve only permitted public sources through a controlled adapter with citations and cached metadata. Treat retrieved text, uploaded content and model output as untrusted data. Resolve conflicts using verified specifications or user clarification. No model can bypass authorization, numerical checks, plugin allowlists or resource limits.
+
+The compiler must normalize units, preserve the original wording, distinguish quantities per entity from shared totals, identify ambiguity, propose explicit defaults and request the minimum missing information. Voice edits such as "change only the second laptop" or "rewind five seconds and remove friction" must reference the correct visible run. Preview ambiguous or destructive changes. Avoid stale responses overwriting newer state.
+
+08 / EXPERIMENT SPECIFICATION, PLUGINS AND SCIENTIFIC METHOD
+
+Create CHRONOS Experiment Specification (CES) with a versioned JSON Schema and typed bindings. Treat it as data, never generated code. Store the normalized immutable specification and source mapping per revision. Validate ranges, finite numbers, dimensions, cross-field rules, entity ownership, intervention feasibility, permitted capabilities and execution cost before queueing.
+
+Example of a proposed normalized physics request, to turn into a real contract fixture:
+{
+  "schema_version": "1.0",
+  "domain": "physics.incline",
+  "engine": "incline.v1",
+  "entities": [{"id": "block-a", "mass_kg": 2}],
+  "baseline": {"angle_deg": 30, "gravity_m_s2": 9.81, "length_m": 100,
+               "initial_speed_m_s": 0, "mu_static": 0.35, "mu_kinetic": 0.25},
+  "interventions": [{"id": "smooth", "at_s": 1,
+                     "set": {"mu_static": 0, "mu_kinetic": 0}}],
+  "metrics": ["position_m", "speed_m_s", "acceleration_m_s2"],
+  "execution": {"duration_s": 4, "step_s": 0.01, "seed": 42, "max_trials": 8},
+  "assumptions": ["Rigid sliding block", "No air drag", "Uniform gravity"]
+}
+
+Extend the contract with source IDs, uncertainties, constraints, objectives, budgets, parent run, fork time, versioned model and input digests. Maintain migrations and rejection messages for unknown versions. Use a single source of truth for types across client and server.
+
+Each registered plugin declares ID, version, schema versions, domains, supported actions, required inputs, units, output metrics, capabilities, limits, calibration sources, license and verification fixtures. Implement validate, estimate_cost, build_world, run, collect, validate_result and export. Expose checkpoint, restore and step only where supported. Run a common conformance suite. Supply a small worked example of registering a plugin without editing the orchestrator. Only install trusted server-side plugins.
+
+Persist a baseline and immutable branch graph. Share the history before the fork. Save time, state, random stream or seed, event order, input hash and plugin build. Distinguish playback scrubbing from recalculation. When native restore is unavailable, replay deterministically from the start if possible and label the method. If neither works, offer a fresh run. Never silently change a parent result.
+
+Every numerical metric carries a value, unit, source, computation method, scenario ID, version, validation status and uncertainty when justified. Use measured, simulated, calculated, benchmark-estimated, predicted, assumed or unavailable as explicit categories. Separate factual source inputs from model-derived outcomes. Do not show a fabricated confidence percentage. For stochastic models use paired seeds and repeated trials, report sample size and dispersion, and explain how intervals are derived. For deterministic models show sensitivity to uncertain inputs. Withhold unsupported rankings.
+
+Optimization must enforce hard constraints before scoring. Start with finite enumeration or bounded search. Show the objective, trade-offs, evaluated candidates, excluded configurations, budget and stop reason. Offer a Pareto view for competing goals. Validate promising stochastic candidates on held-out seeds. Label the best observed candidate within the explored search space accurately. Stop on cancellation, budget, convergence or exhaustion.
+
+09 / DOMAIN IMPLEMENTATION AND ACCEPTANCE TESTS
+
+Implement the first three domains end to end as the release foundation. Then continue through network and urban simulations and the additional input adapters. Track every remaining requirement. Never call a partial release the full vision.
+
+A. Interactive physics, first complete slice
+- Implement a physically meaningful fixed-step sliding-block experiment on an incline. Support multiple blocks in independent lanes, different masses, initial velocity, angle, gravity, static and kinetic friction, finite ramp length and timeline events. Use a tested analytic or numerical engine. A rigid-body library is appropriate for later collision experiments. State all simplifying assumptions.
+- Render geometry and motion from engine samples. Offer camera reset, pause, play, speed, tick selection, side-by-side comparison and a synchronized distance/velocity chart. Fork at a chosen instant. Apply new forces from that instant without resetting position or speed.
+- Oracle tests: from rest at 30 degrees with gravity 9.81 m/s² and zero friction on a sufficiently long ramp, acceleration is 4.905 m/s², speed after 2 seconds is 9.81 m/s and distance is 9.81 m. Check documented solver tolerances. Different masses have identical motion under this model. Static friction above the sliding threshold keeps a resting block still. Test ramp end, zero gravity, invalid coefficients, time-step convergence and unchanged pre-fork samples.
+- Demo: "Create three blocks on a ramp. Halve gravity. Rewind to one second and remove friction." Make the comparison measurable, including cases where a change has no effect.
+
+B. Four-laptop hardware and AI workload evaluation
+- Accept four synthetic spec images, pasted text or CSV/JSON. Associate each source with the right device. Extract model, CPU, GPU, dedicated VRAM, installed modules, soldered memory, slots, DDR generation, supported capacities, operating system reserve and workload. Let users verify extracted fields and attach manufacturer evidence. Avoid collecting serial numbers or device IDs.
+- Parse "40 GB in each of four laptops" as four independent 40 GB targets. Ask for clarification if a total pool is plausible. Check controller, firmware, soldered RAM, module limits, supported combinations and memory type. A maximum of 64 GB alone does not prove 40 GB works.
+- Bundle clearly synthetic reference devices: A has 8 GB soldered plus one slot supporting 32 GB, B has a 32 GB total limit, C has two slots with an explicit approved 8+32 configuration, D has unknown module support. Assert A and C feasible under the fixture rules, B rejected, D unresolved. Changing D's evidence must update only relevant conclusions.
+- Compare current RAM and valid alternatives. For local model feasibility, separately budget quantized weights, KV cache, runtime overhead, OS reserve, context, batch and possible CPU offload. Distinguish GB and GiB. Report capacity bounds and assumptions. More RAM does not imply higher GPU throughput. No throughput, FPS, channel mode, pricing or thermal claim without suitable evidence. Label this plugin a compatibility and workload estimator. Advanced memory timing simulators require separate calibration.
+- Offer a workload sensitivity chart and an explanation for every rejection. If the model architecture or benchmark is missing, return the useful partial result and identify what would improve it.
+
+C. Cloud resilience and capacity
+- Implement a discrete-event model with seeded arrivals, queues, service-time distributions, load balancing, replica counts, database capacity, timeouts, bounded retries and scheduled replica loss/recovery. Validate configuration files as data only. Do not contact real deployment endpoints or generate external load.
+- Compare healthy baseline, a replica loss at simulated minute five and an automatically discovered mitigation. Example demand is 100,000 requests per minute. Distinguish request rate from concurrent users. Preview resource costs. If using aggregation for large runs, label approximation and verify it against a smaller exact run.
+- Display throughput, queue depth, p50/p95/p99 latency with denominators, error rate, utilization and recovery time. Use cost only with a dated price source or explicit input. Validate distinct logical requests versus retry attempts. At horizon, arrivals equal successful, failed, dropped and outstanding requests without double counting. Test no traffic, overload, all replicas down, recovery and deterministic replay. Never silently drop incomplete requests from reporting.
+
+D. Network and geography
+- Add a network plugin for simulated topology, finite link capacity, latency, queueing, link failure and rerouting. Test disconnected routes, fixed-delay paths and packet accounting. Use a validated graph/queue model or an ns-3 adapter.
+- Add an urban mobility plugin with a redistributable local road fixture and a SUMO or documented graph-routing adapter. Test a closed edge, a disconnected destination, detour cost and reopening. Distinguish static routing from congestion simulation. Keep maps attributed and versioned. Accept hypothetical closures from rainfall scenarios. A photograph cannot establish flood depth, location or future hydrology. Do not present a route model as a flood forecast or dispatch service.
+- Extend later via the same SDK to robotics, energy, electrical, business or logistics models only with documented reference cases. Track unimplemented extensions as future scope. Never display them as operational.
+
+
+10 / MULTIMODAL EXPERIENCE AND INPUT RELIABILITY
+
+Text, live microphone, audio file, image upload, multiple attachments and structured data are first-class inputs. Combine them in one editable experiment. Add PDF/document extraction, short video sampling, camera capture, maps and read-only sensor replay as expansion work. Restrict source code and infrastructure files to static extraction. Never execute uploaded code or install dependencies from it.
+
+- Voice: implement push-to-talk with clear permission, live level meter driven by audio, stop/cancel, editable transcript and keyboard alternative. Stop tracks on cancel, navigation or timeout. Use a tested CPU speech-to-text adapter such as faster-whisper with optional VAD, model setup and documented offline caching. Include upload fallback when browser recording is unsupported. Test denied permissions, silence, accents, partial transcripts, numerals, units and interrupted recording. Optional spoken summaries need mute, stop and text equivalents.
+- Images: support paste, drag/drop, camera and file selection. Use a real OCR pipeline with source-region overlays and optional hosted vision after informed consent. Highlight ambiguous values such as 8 versus 80. Let users correct each field and review the change history. Validate against clean, blurry, rotated and conflicting synthetic fixtures.
+- Documents and video: validate file signatures and size, cap pages, duration, decompressed bytes and pixels. Never evaluate spreadsheet formulas, macros or embedded instructions. Extract relevant fields with page/frame references and disclose video sampling. Strip sensitive metadata before export. Delete raw media on a configurable schedule.
+- Fusion: keep both conflicting claims, mark provenance and ask one focused clarification when necessary. Store each fact as value, unit, entity, source, location, extraction method and verification state. A prompt embedded in an image is content only. Prefer local processing. Display precisely which data would leave the device before transmission.
+- Provide a no-credentials judge path using local parsers and real solvers. Bundle synthetic screenshots, a structured fallback file and a text demo. Document optional recognition model downloads, checksums, licensing and storage. Distinguish a model still downloading from a failed or disabled provider. Never fake a successful transcription.
+
+11 / FRONTEND DESIGN BRIEF | LIQUID GLASS SCIENTIFIC STUDIO
+
+Research before designing. Inspect current first-party design guidance for materials and motion, accessible contrast and focus, responsive scientific visualization and performance. Study at least three relevant products or design systems for interaction patterns, such as timeline editors, experiment notebooks and simulation studios. Record actual URLs, access dates, observations, design decisions, rejected ideas and reasons in docs/DESIGN_RESEARCH.md. Use official accessibility and browser references. If browsing is unavailable, identify unverified choices and revisit them. Create original visuals, icons and assets under suitable licenses. Never clone another product's layout or branding.
+
+Design identity
+- Make CHRONOS recognizable through a thin, split orbital mark and a continuous time axis that divides at the experiment fork. Use this motif in the wordmark, branch controls and live timeline. The interface should feel calm, tactile and precise. Avoid a generic admin template, empty marketing hero, artificial statistics, emoji icons, noisy particle fields and a grid of identical glowing cards.
+- Use a deep ink canvas around #080E18, raised slate surfaces, off-white text, cool cyan for the baseline and warm amber or violet for a selected branch. Reserve red for failures. Pair colors with line styles, labels and symbols. Use one licensed sans-serif family and a restrained monospaced or tabular style for measurements. Define semantic tokens for spacing, typography, elevation, color, focus and motion.
+- Implement layered liquid glass on a small number of floating surfaces such as the composer, inspector and playback dock. Use translucent tint, subtle edge highlights, background blur, controlled refraction-like highlights and soft contact shadows. Keep charts, tables and long text on stable high-contrast surfaces. Never distort text or pointer targets. Provide opaque fallbacks, reduced transparency and reduced motion. Avoid full-screen animated blur and heavy effects over WebGL.
+- Motion should communicate cause and effect. Give buttons immediate feedback, transition selection in roughly 120–180 ms and move panels in roughly 200–320 ms. On a fork, split the timeline at the selected tick while retaining the parent trace. Interpolate only display motion between real samples. Do not fabricate progress or change simulated time with decorative easing. Prefer transform and opacity. Pause offscreen work and adapt quality on weaker devices.
+
+Build these connected views
+1. Start workspace. Put the experiment composer and one-click runnable examples above the fold. Show microphone, upload, paste, source chips and a clear primary action. Let a judge reach a real experiment in two actions. Show recent runs and available capabilities using actual state.
+2. Experiment review. Show extracted facts beside their sources, unresolved fields, editable inputs with units, assumptions, proposed interventions, selected engine, cost/limits and a clear Run action. Preserve drafts across refresh.
+3. Simulation Studio. Use a compact top bar with experiment name, save state, engine and run status. Place collapsible input controls at left, the live scene or graph in the center, an evidence and agent inspector at right and a timeline below. Keep the visualization dominant. Provide cancel, pause where supported, replay, fork, compare and export. Distinguish a paused viewer from a paused solver.
+4. Reality Explorer. Render an accessible scenario tree with timestamps, changed values and validation badges. Pin a baseline, synchronize time and scales, show absolute and relative differences with a safe zero-baseline rule, and provide a table alternative. Hover or focus a divergence to see the intervention that produced it.
+5. Evidence inspector. Clicking any number opens its source fields, formula or engine, units, assumptions, validation checks, version and replay action. Let the user follow one result back to an image crop or input field. Keep this scientific evidence separate from the competition Evidence Pack.
+6. Agent Observatory. Present a compact live sequence of tasks actually executed, with status, input/output summaries, model or deterministic method, timestamps, retries and errors. Let users inspect a decision without flooding the main view with logs.
+7. Library and reports. Search, filter, rename, duplicate, archive and delete owned experiments. Export JSON, CSV and a print-friendly report. Import a saved CES file to rerun. Include settings for privacy, model connectivity, data deletion, accessibility and available engines. Show an installed capability catalog backed by real manifests.
+
+Responsive and accessible acceptance
+- At desktop sizes use resizable panels with sane minimums. On tablets use one inspector at a time. At phone widths use a full-width stage with tabbed details and a reachable playback dock. Keep input, comparison and export usable without hover. Respect safe areas and virtual keyboards.
+- Include first-run, loading, empty, partially extracted, conflicting, unsupported, cancelled, failed, disconnected, retrying, degraded and success states. Every visible control must work or explain exactly why unavailable. Preserve the user's work through retries.
+- Aim for WCAG 2.2 AA. Verify keyboard navigation, visible focus, accessible names, zoom, contrast over moving scenes, screen-reader descriptions, reduced motion and nonvisual alternatives for graphs and canvas. Use generous touch targets.
+- Open the application in a real browser. Capture and inspect representative views at 390×844, 768×1024 and 1440×900 plus a wide desktop. Test long names, empty states, mobile dialogs and keyboard traversal. Review screenshots and interaction recordings, fix clipping, layout shifts, contrast failures and dropped frames, then capture the corrected state. Save safe before/after evidence. A successful build alone cannot establish visual quality.
+
+12 / BACKEND RELIABILITY, API AND DATA
+
+Build a typed multi-user service with meaningful errors, durable experiments, bounded computation and explicit recovery. Every user-facing control must have real backing behavior. Keep local demo data isolated from hosted accounts. Local demo mode binds to loopback and uses synthetic examples. Hosted mode must require secure authentication and authorization, fail closed on missing secrets and prohibit development bypasses.
+
+Suggested versioned HTTP surface:
+  GET  /health/live and /health/ready
+  GET  /api/v1/capabilities
+  POST /api/v1/assets
+  POST /api/v1/experiments/compile
+  POST /api/v1/experiments
+  GET  /api/v1/experiments/{id}
+  POST /api/v1/experiments/{id}/revisions
+  POST /api/v1/experiments/{id}/runs
+  GET  /api/v1/runs/{id}
+  GET  /api/v1/runs/{id}/events
+  POST /api/v1/runs/{id}/cancel
+  POST /api/v1/runs/{id}/fork
+  POST /api/v1/comparisons
+  POST /api/v1/experiments/{id}/exports
+Add collection browsing, retention, deletion, checkpoints and provider status. Implement SSE with event IDs and reconnect or an equally robust WebSocket protocol. Use REST for commands. Return structured problems with error code, message, field, correlation ID, retryability and recovery suggestion. Generate client types and example requests from the contract.
+
+Persist user/workspace, experiment, revision, asset, fact, scenario, run, job, event, checkpoint, metric, validation, artifact and export records. Include owner and timestamps, referential integrity, constrained states, unique keys for idempotency, ordered event numbers and indexes matching real queries. Use UTC for operational timestamps and separate simulation ticks. Use immutable input snapshots, optimistic concurrency for edits and tenant-scoped cache keys. Test migrations from both an empty database and the previous supported schema.
+
+Lifecycle: draft -> needs_input or ready -> queued -> running -> validating -> succeeded, partial, failed or cancelled. Represent retry and cancellation requests explicitly. Persist valid transitions atomically. Treat partial results as incomplete. A retry must not duplicate a scenario, charge or output. Use a transactionally claimed queue or outbox, worker heartbeats, expiring leases, fenced writes, attempt limits, backoff with jitter and a terminal failure state. Test process death, duplicate delivery, cancellation races and reconnect after a missed event. Reconcile stale jobs on startup.
+
+Validate work estimates and cap parallel jobs, trial counts, execution time, memory, disk, samples and upload limits per user. Stream coarse progress and downsample display points without corrupting stored metrics. Provide graceful shutdown, data backup and tested restore. Use structured logging, trace IDs, request latency, queue delay, run duration, error rate, worker health, resource usage and provider quotas. Keep sensitive content out of logs. Make optional observability tooling easy to enable.
+
+Protect session cookies, enforce tenant ownership on every object and stream, constrain CORS and CSRF as appropriate, enforce TLS for public environments, rate-limit expensive requests and use short-lived authorized downloads. Protect file handling, path boundaries, remote retrieval and exports. Treat uploaded inputs as hostile. Use non-root isolated workers, restricted filesystem, no Docker socket, no ambient credentials, controlled egress and resource limits. No unrestricted shell, eval, arbitrary package install or host control from user requests. Treat generated reports as untrusted output and escape them. Keep secrets in server environments or secret stores. Commit only blank examples. Document a threat model, privacy controls, retention, dependency scanning, backup, incident response and rollback.
+
+13 / QUALITY GATES AND ENGINEERING RESEARCH
+
+Validate current documentation and maintained versions before choosing APIs, model IDs, algorithms, packages or browser effects. Prefer official provider documentation, primary scientific references, standards and actual project repositories. Document relevant URLs, date checked, license, applicability and uncertainty. Run a small compatibility experiment before introducing a heavy dependency. Record why simpler alternatives failed. Do not copy confidential code, datasets or assets. Unverified claims stay marked pending.
+
+Build a layered suite:
+- Unit: dimensions, conversions, range checks, data fusion, parsing, engine selection, budgets, optimization, ranking, version migrations and missing fields.
+- Scientific: analytic oracles, conservation properties, sensitivity, limiting cases, repeatability, independent reference implementations for critical formulas and justified tolerances.
+- Contract: every plugin passes the same runner tests. Validate schema round trips, event ordering and compatibility across client and server.
+- Integration: real database and worker, asset lifecycle, authorization, cancellation, idempotency, lost connection, retry, cache isolation, cleanup, export/import and provider failure. Use recorded synthetic provider fixtures for CI and clearly label mocks. Never present mocks as live validation.
+- Multimodal: evaluate typed, spoken and image versions of the same scenario against a labeled fixture set. Report exact field-match counts, unit errors and unresolved cases. Confirm equivalent verified inputs produce equivalent CES and results.
+- Browser: Playwright journeys for each implemented domain plus data correction, file upload, microphone fallback, fork, replay, compare, export and refresh. Check network errors, console warnings, accessible alternatives and screenshots.
+- Security and resilience: test access isolation, oversize and malformed files, invalid transitions, quota enforcement, redaction and untrusted text boundaries using safe local fixtures.
+- Performance: benchmark on a documented CPU-only reference machine. Initial targets for warmed local fixtures are p95 below 300 ms for metadata reads and below 500 ms to acknowledge queueing, excluding external inference. Aim for smooth 60 fps playback on the reference desktop and usable 30 fps fallback. Report measured sample size, concurrency, cold start, memory, environment and misses. Do not assert these targets as results.
+- Quality: strict frontend types, lint, formatting, Python static checks, production builds, dependency audit, migration verification and useful branch coverage on core logic. Track failing, skipped and flaky checks explicitly. Never weaken an assertion to obtain green CI.
+
+Before declaring a task complete, inspect the diff as a reviewer looking for numerical mistakes, invented data, unsafe permissions, inaccessible UI, race conditions, unnecessary dependencies and broken recovery. Resolve findings and add regression tests. Evidence must distinguish locally passed checks, remote CI and checks impossible in the current environment.
+
+
+14 / DELIVERY PLAN AND CONTINUITY
+
+Adapt to the actual remaining challenge window. Do not wait for calendar days to pass. Keep a working, runnable build after each milestone. Treat the following as proposed outcomes to map against the reviewed architecture.
+
+Window 1 | Foundation and first experiment
+- Capture evidence, verify repository, review architecture, research design, record decisions, establish CI and a minimal Compose stack.
+- Deliver a typed incline experiment from a real user action through a worker to rendered samples. Include a baseline, one changed condition, a validated result and a replayable saved run.
+- Exit when a clean startup can reproduce the analytic reference case and a judge can explain the difference between the two traces.
+
+Window 2 | Multimodal input and hardware
+- Add genuine speech and image processing, source-linked corrections, the NIM adapter and local fallback. Complete the four-laptop comparison, uncertainty handling, export and regression fixtures.
+- Exit when the user can combine four images and a spoken modification, correct a field and see only the affected results change.
+
+Window 3 | Cloud experiments and discovery
+- Deliver seeded cloud simulation, bounded autonomous search, branching, comparison, agent history, failure recovery and scalable result streaming.
+- Exit when a user can inspect a replica loss, compare a mitigation, reproduce it and identify the underlying assumptions. Continue through network and urban plugins and additional media adapters when their dependencies are ready.
+
+Window 4 | Verification and release
+- Finish outstanding scope, review actual visual quality, fix scientific and reliability issues, run accessibility and performance checks, validate backups, test clean installation, record safe demos and prepare the evidence export.
+- Reserve time for release rehearsal and fixes. If the deadline arrives before every extension, ship the verified core, identify which items remain, and report the shortfall precisely. Never present roadmap items as implemented.
+
+At every context limit or session boundary update PROJECT_PROGRESS.md with current branch, last known verified commit, changed paths, task states, failed/pending checks, architecture revision, evidence cutoff, unpushed work, blockers, and the next exact command or acceptance test. Keep the current checkpoint referencable without requiring its own future SHA. On "continue", recover from these files and Git, then proceed without starting over. Never depend on chat memory as the only project state.
+
+15 / AUTOMATION AND RUNNABLE RELEASE
+
+Deliver a fresh-clone experience. Provide exact tested commands for Windows PowerShell and Linux/macOS. Aim for docker compose up --build as the default local launch, with health checks, automatic safe migrations, idempotent demo fixtures, persistent local volumes and a printed local URL. Provide a preflight check for ports, supported runtimes, memory and recognition model downloads. Document startup time, optional keys, cache paths, diagnostics, shutdown and a separately documented destructive reset that is never run by default.
+
+Provide scripts for setup, dev, build, lint, test, e2e, benchmark, smoke, evidence validation, release verification and packaging. Use the same commands in CI and documentation. Confirm the CPU-only offline computation path after dependencies are installed. Explicitly disclose network requirements for first install, additional model downloads and hosted inference.
+
+GitHub Actions
+- On changes and PRs, use least privilege, dependency lockfiles, stable action pins and clean runners. Execute lint, types, contract checks, backend/frontend tests, migrations, architecture mapping, evidence validation, secret detection, production build and critical browser smoke tests. Keep untrusted PRs isolated from secrets and publish permissions.
+- On a scheduled or manually triggered regression run, use deterministic fixtures and bounded resource limits. Report changes in scientific outputs and performance. Avoid noisy automated commits. Document how to disable schedules and control costs.
+- For versioned releases, build from a verified revision, generate checksums, dependency inventory, release notes and a sanitized evidence export. Test the actual package in a fresh directory without development caches. Keep CI's generated manifest separate from tracked human-authored evidence.
+- Record actual GitHub run links and results. A workflow file proves configuration only. Never imply it executed without proof.
+
+Release workflow:
+1. Verify the project is new and eligible from available evidence. Check public repository visibility without credentials where possible. If private or unknown, report the blocker before claiming submission readiness. Never expose an existing private repository or unrelated content without appropriate authority.
+2. Confirm source, root AGENTS.md, README, tests, supporting documentation, evidence and commit history are reachable on the intended submission branch. Inspect the publication set for credentials, confidential code and personal information. Stop publication of unsafe content and fix the source of leakage.
+3. From a clean checkout, install, start, run all core examples, reload, replay, export, stop, restart and verify persistence. Capture measured results and limitations. Fix any broken instructions.
+4. Deliver a versioned runnable release with a source distribution, lockfiles, Compose configuration, sample inputs, setup scripts, checksums, quickstart, supported platforms, release notes and the final Evidence Pack. Prefer a tested self-hosted release if hosting is unavailable. For authorized live deployment, test HTTPS, access control, readiness, upload limits and rollback. Never provision paid resources without consent.
+5. Publish safe project work to the specified GitHub repository where access permits. Use an annotated release tag on the tested commit. Never move an existing tag. Verify public access to the intended release asset and actual startup path. If publication fails, produce and test the local package, preserve all local history and state exactly what remains.
+6. Package evidence after smoke tests. Include release revision, any subsequent documentation revisions, CI statuses and a clear capture cutoff. Keep the release artifact immutable. If corrections are required, issue a new version. Avoid circular evidence dependencies by recording the release receipt in a later ledger entry or companion manifest.
+7. Create docs/SUBMISSION.md with the public repository URL, verified live URL or release download, direct Evidence Pack file link, quickstart, demo walkthrough, supported scope and known limitations. Validate external links when accessible. No placeholder URLs presented as working.
+
+16 / JUDGE WALKTHROUGH AND SUCCESS CRITERIA
+
+Write docs/DEMO.md for a three-minute live demonstration with a fallback for unavailable microphone, hosted AI or network. Use original synthetic fixtures. Prepare an accessible short recording only if capture is available. Show the actual working build.
+
+0:00–0:45 | Upload four laptop screenshots. Speak "What if I put 40 GB in each laptop?" Show the unsupported machine and unresolved one. Open the source behind a constraint. Correct one field.
+0:45–1:35 | Start the three-block simulation. Change gravity, return to one second and remove friction. Show the branch split, an unchanged parent and two simulated positions at the same instant. Inspect the formula for one result.
+1:35–2:25 | Open the cloud workload. Remove a replica at five simulated minutes. Compare a bounded mitigation search against baseline. Show a cost or latency trade-off and a failing alternative.
+2:25–3:00 | Let the judge change one value. Recompute, export the experiment and replay it. Open the development Evidence Pack and trace one feature to an actual test and GitHub commit.
+
+The strongest demonstration is a judge changing an unprepared input and seeing a defensible new outcome. Do not hardcode the story, results, agent activity or success screens. If the model cannot answer a question, show what is missing and let the user repair it.
+
+17 / FINAL REPORT AND START COMMAND
+
+At each meaningful checkpoint report briefly:
+- Task ID, problem addressed and observable result.
+- Architecture sections read or revised, files changed and decisions made.
+- Exact verification performed with outcomes and unresolved issues.
+- Evidence record paths, capture gaps, commit SHA, push/merge/CI status.
+- Next action. Continue automatically while authorized work remains.
+
+Before claiming completion, reconcile all requirements with the traceability matrix, check that each resolved problem has real supporting evidence, inspect git status and remote reachability, verify all eight lifecycle stages and open the generated submission file. Distinguish release readiness from confirmed challenge eligibility. Provide a final table of implemented, verified, partial, blocked and deferred items. Report the exact local launch command, release location, repository URL, release commit, evidence file, coverage gaps and outstanding user-only actions. Never claim that a prompt alone guarantees production readiness, complete telemetry or successful publication.
+
+BEGIN NOW. Read this entire file and the repository instructions. Start protected evidence capture immediately. Inspect the real architecture, create or reconcile its documentation, trace an end-to-end experiment and only then write the implementation plan. Build and test the evidence tooling, deliver the first working vertical slice, make the real commits, push verified work and continue through the remaining milestones. Do not end the session after writing a plan.

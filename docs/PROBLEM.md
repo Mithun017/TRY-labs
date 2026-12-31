@@ -1,0 +1,3 @@
+# What changes if I change one thing?
+The brief requires reproducible comparisons from mixed inputs. No interview data was supplied. We hypothesize students lose context between a screenshot, a calculator and an experiment notebook. A spreadsheet can compare capacities but needs explicit constraints. A simulation library requires code. A chat answer alone gives no conserved request count.
+Test three journeys. A learner branches a ramp and checks distance against 9.81 m at two seconds. A buyer checks four independent targets and sees two accepted, one rejected and one unresolved. An operator tests outage recovery and reconciles every request. Success includes identical replay, source inspection and no credential requirement. Results apply only under declared models.

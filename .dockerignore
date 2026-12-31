@@ -1,0 +1,13 @@
+**
+!chronos/**
+!web/**
+web/build/
+!scripts/**
+!pyproject.toml
+!uv.lock
+!package*.json
+!tsconfig.json
+!fixtures/**
+**/__pycache__/
+**/.chronos-private/
+**/.env*

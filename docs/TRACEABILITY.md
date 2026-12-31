@@ -1,0 +1,13 @@
+# Architecture v1 · acceptance matrix
+Requirement | Task | Boundary | Depends | Acceptance / tests | Rollback
+---|---|---|---|---|---
+REQ-BASE §§01–04,06 | CHR-001 | A1–A12 architecture | none | read diagrams, check isolation | docs revert
+REQ-PROOF §05 | CHR-002 | A12 event v1 CLI | 001 | invalid input, duplicate, clean export | regenerate from events
+REQ-PHYS §§07–09,11,12 | CHR-003 | A1 A2 A4 A5 A6 A7 A8 A9 A10 CES and fork v1 | 002 | analytic oracle, worker, browser replay | previous checkout, retain database
+REQ-HW §§09,10 | CHR-004 | A1 A3 A4 A5 A7 A8 A11 media and device rules | 003 | four images, correction, speech fallback | disable adapter
+REQ-CLOUD §§07–09 | CHR-005 | A1 A5 A7 A8 queue | 003 | seeded conservation and mitigation | disable plugin
+REQ-MAP §09 | CHR-006 | A1 A5 A7 A8 graph | 005 | closure and disconnect | disable plugin
+REQ-QA §§11–14 | CHR-007 | A1–A12 browser and resilience | 003–006 | visual review, recovery, benchmark | restore backup
+REQ-SHIP §§15–17 | CHR-008 | A12 CI and package | 007 | clean smoke, tag, receipt | prior immutable release
+
+Evidence for each row lives under evidence-pack/tasks/{Task}.md with event and commit links in the index. See PLAN for sequencing.
