@@ -105,7 +105,7 @@ def transmit(s, edges):
 class Roads(Plugin):
     model = Urban
     fixture = "try_labs/plugins/routes.py · sample v1"
-    calibration = "TRY labs synthetic four-node graph v1, CC0"
+    calibration = "Trylabs synthetic four-node graph v1, CC0"
     metrics = ("Travel minutes", "Detour minutes")
     assumptions = (
         "Undirected static travel minutes, no traffic dynamics.",

@@ -1,4 +1,4 @@
-# TRY labs · local preview 0.1.0
+# Trylabs · local preview 0.1.0
 Mithun017 is the sole participant. Built with OpenAI Codex for GeeksforGeeks × OpenAI Build with Codex. Workshop date reported by owner as 19 December 2026. Owner target before 10 January 2027. No organizer deadline or formal eligibility confirmation supplied.
 
 [Public repository](https://github.com/Mithun017/TRY-labs) · [Readable Evidence Pack](https://github.com/Mithun017/TRY-labs/blob/main/evidence-pack/CODEX_EVIDENCE_PACK.md) · [Release v0.1.0](https://github.com/Mithun017/TRY-labs/releases/tag/v0.1.0) · [Download source ZIP](https://github.com/Mithun017/TRY-labs/releases/download/v0.1.0/TRY-labs-0.1.0.zip) · [Three-minute walkthrough](DEMO.md)

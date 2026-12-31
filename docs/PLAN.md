@@ -7,3 +7,5 @@ CHR-007 includes ADR 003 acceptance and restore checks before packaging.
 Rebuild release candidates for TRY labs after CHR-010. Naming supersedes the original project label.
 CHR-011 checks the final spelling for all new builds and release assets.
 CHR-012 adds a double-click Windows launch after release. Test a stopped instance and an existing session, then verify Edge and package inclusion.
+
+Trylabs expansion follows ADR 006. CHR-013 verifies compatibility. CHR-014 connects the first three subjects on canvas. CHR-015 expands the model registry and independent oracles. CHR-016 covers workflows, media, visual inspection, release rehearsal and evidence. See LAB_MATRIX.md.

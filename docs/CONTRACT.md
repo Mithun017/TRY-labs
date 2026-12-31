@@ -4,3 +4,5 @@ Physics uses independent point masses, common downslope speed and a hard stop. [
 GET page contract v2 per ADR 002. JSON and event protocol stay v1.
 API 1.1 requires domain in CES. POST /api/v1/validate returns a normalized snapshot. The storage format is unchanged.
 Use X-Try-Labs for same-origin writes in the new preview. Saved snapshots remain compatible.
+
+CES graph version 1 uses domain lab.graph and engine graph.v1. Nodes hold a stable model key, settings and coordinates. Wires bind one output to one input. Old CES snapshots require no conversion. A separate lab catalog exposes typed ports and parameter limits.

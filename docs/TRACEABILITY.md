@@ -13,5 +13,9 @@ REQ-SHIP §§15–17 | CHR-008 | A12 CI and package | 007 | clean smoke, tag, re
 REQ-NAME owner update | CHR-010 | A1–A12 identity | 007 | public slug, titles, package smoke | preserve history and prior artifacts
 REQ-BRAND owner correction | CHR-011 | A1–A12 | 010 | browser titles, headers, clean package and Git | preserve snapshots
 REQ-LAUNCH owner update | CHR-012 | A1 A2 Compose startup | 008 | start stopped service, reuse healthy service, open Edge | manual Compose quickstart
+REQ-BASE2 | CHR-013 | A1–A12 | 012 | audit and brand regression | previous release
+REQ-CANVAS | CHR-014 | A1–A10 | 013 | gas graph and visual connections | native CES
+REQ-LABS | CHR-015 | A4–A9 | 014 | catalog oracles | disable new model
+REQ-EXPLORE | CHR-016 | A1–A12 | 015 | browser, import, replay and release | prior tag
 
 Evidence for each row lives under evidence-pack/tasks/{Task}.md with event and commit links in the index. See PLAN for sequencing.

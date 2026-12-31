@@ -25,3 +25,4 @@ line-length = 102
 ignore = ["E741"]
 [tool.pytest.ini_options]
 pythonpath = ["."]
+testpaths = ["tests"]

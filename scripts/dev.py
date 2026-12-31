@@ -14,7 +14,7 @@ def main():
         s.bind((host, port))
     if not Path("web/build/main.js").exists():
         raise SystemExit("Run npm run build first")
-    print(f"TRY labs http://127.0.0.1:{port}", flush=True)
+    print(f"Trylabs http://127.0.0.1:{port}", flush=True)
     worker = subprocess.Popen(
         [sys.executable, "-m", "try_labs.worker"],
         env={

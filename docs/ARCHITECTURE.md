@@ -11,3 +11,16 @@ See ADR 003. The scheduler owns the lease. Each plugin runs in a child with rest
 ADR 004 applies across A1 through A12. TRY labs is the user-facing name. Keep numerical and persistence contracts stable.
 ## Identity revision · CHR-011
 ADR 005 confirms ADR 004 for the active product. TRY labs must appear in every page title and wordmark. No change to model assumptions or stored run schemas.
+
+## Revision 4 · Trylabs
+ADR 006 extends A1, A2, A4, A5, A7, A8 and A9. Preserve the five legacy CES variants and store schema. A graph adds bounded model IDs, positions, typed input values and explicit port bindings. Reject unsupported inputs and cycles before enqueueing. Worker revalidates before executing dependencies. Numeric outputs carry methods and units. Display changes cannot alter frozen results. Trust only registered functions, never text, documents or generated code.
+
+```mermaid
+flowchart LR
+  Prompt --> Compiler --> Canvas
+  Catalog --> Canvas
+  Canvas --> Validation --> SQLite --> Worker
+  Worker --> Graph --> Checks --> Results --> Studio
+  Studio --> Canvas
+```
+Rollback to the previous runtime requires a compatible backup. It cannot interpret new graph snapshots.

@@ -27,7 +27,7 @@ async def life(app):
     yield
 
 
-app = FastAPI(lifespan=life, version="1.1.0", title="TRY labs", docs_url=None, redoc_url=None)
+app = FastAPI(lifespan=life, version="1.1.0", title="Trylabs", docs_url=None, redoc_url=None)
 base = "/api/v1"
 
 

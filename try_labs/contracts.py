@@ -71,7 +71,7 @@ class Plugin:
             "inputs": self.model.model_json_schema(),
             "assumptions": self.assumptions,
             "fixture": self.fixture,
-            "license": "Original TRY labs code, rights reserved",
+            "license": "Original Trylabs code, rights reserved",
             "metrics": self.metrics,
             "calibration": self.calibration,
             "estimate": self.estimate_cost(s),

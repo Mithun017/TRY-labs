@@ -17,7 +17,7 @@ def render(path):
     verify(events)
     width, _height = A4
     c = Canvas(str(path), pagesize=A4, invariant=1)
-    c.setTitle("TRY labs | Codex Evidence Pack")
+    c.setTitle("Trylabs | Codex Evidence Pack")
     c.setAuthor("Mithun017")
     ink = "#112537"
     teal = "#006677"
@@ -33,7 +33,7 @@ def render(path):
         c.line(44, y, width - 44, y)
 
     def page(label):
-        text(44, 793, "TRY labs", 17, teal, "Helvetica-Bold")
+        text(44, 793, "Trylabs", 17, teal, "Helvetica-Bold")
         text(350, 795, "CODEX EVIDENCE PACK    /    " + label, 9, muted, "Helvetica-Bold")
         rule(778)
         rule(50)

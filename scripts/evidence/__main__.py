@@ -228,10 +228,10 @@ def generate(events):
     check(events, "no events imported")
     out = {P / "schema/event.json": dump(schema())}
     lines = [
-        "# TRY labs · Autonomous Multimodal Counterfactual Simulation Engine",
+        "# Trylabs · Autonomous Multimodal Counterfactual Simulation Engine",
         f"[Mithun017 · public source]({URL}) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.",
         f"Manual project evidence through {events[-1]['timestamp_utc']}. Final reply and later CI may follow this cutoff. See [startup and release status]({URL}#readme).",
-        "The owner renamed the project to TRY labs during release preparation. Earlier CHRONOS artifacts preserve their original identity.",
+        "The current display name is Trylabs. Earlier CHRONOS artifacts preserve their original identity.",
         "Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.",
         "Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.",
         "## Lifecycle",
@@ -262,7 +262,7 @@ def generate(events):
         )
     lines += [
         "## Reading the record",
-        "The five models run locally. The original and corrected mobile layouts appear in the CHR-003 review. CHR-004 records the OCR correction, CHR-005 reconciles requests and CHR-007 covers recovery. Later branding checks use CHR-011. Historical records retain the original names.",
+        "The original five models run locally. The original and corrected mobile layouts appear in the CHR-003 review. CHR-004 records the OCR correction, CHR-005 reconciles requests and CHR-007 covers recovery. Later branding checks use CHR-011. Historical records retain the original names.",
         "Stage counts include task openings and checkpoints. The event log is a partial record of visible activity. Exact per-message telemetry was unavailable. The latest tagged archive contains the authoritative revision and checksums in the companion manifest.",
         "## Model and usage coverage",
         "Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.",

@@ -1,7 +1,9 @@
-# TRY labs
+# Trylabs
 Make alternate runs inspectable and reproducible for a solo challenge entry.
 On startup, resume and each task read applicable instructions, PROJECT_PROGRESS.md, README, CHANGELOG, docs/BUILD_BRIEF.txt, then docs/ARCHITECTURE.md, ADRs, diagrams, affected contracts, database and actual sources. Check status, upstream, CI, unfinished evidence and unpushed work. Never reset edits.
 Record alignment, revision, interfaces, invariants, risks and differences before docs/PLAN.md updates. Change designs via ADR then architecture and contracts, reread, revise trace, implement and check drift.
 Use scripts/evidence for private-first records, try_labs for API, scheduler and pure plugins, web for views, tests for proof. Follow README commands and run python -m scripts.evidence verify and python -m scripts.architecture check once installed.
 Only reviewed summaries and synthetic data may ship. No raw transcripts, hidden reasoning, keys or uploaded code execution. Keep NIM optional and server-only. Cite calibration, units and uncertainty. Validate against independent oracles. Inspect responsive keyboard UI and rendered screenshots for presentation changes.
 Open a CHR task before coding. Log failures, retests and limitations. Update progress, evidence and docs. Inspect staged names, patch, whitespace and secrets. Use focused Conventional Commits with [CHR-ID], Task-ID and Challenge-Stage trailers. Push safe increments to verified origin, fetch, verify ancestry, record CI separately. No force, invented results or challenge submission. Close only against trace acceptance and record gaps for resume.
+
+Read docs/ARCHITECTURE.md and docs/adr/006-canvas.md before planning. See docs/LAB_MATRIX.md and PROJECT_PROGRESS.md for the next incomplete acceptance check. Preserve the incline oracle, saved CES, launcher, theme and worker boundaries. Run npm run build, uv run pytest and uv run python -m scripts.e2e with synthetic data.

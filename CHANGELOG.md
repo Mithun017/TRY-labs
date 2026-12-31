@@ -21,3 +21,4 @@
 - CHR-008 · Verified the CPU-only preview on Windows and Linux CI. The local Compose build served all five models and retained five saved runs across restart. Added the printable companion and a public submission guide.
 - CHR-008 · Published TRY labs v0.1.0. All public checksums passed. The downloaded ZIP ran all five simulations and preserved their results after restart.
 - CHR-012 · Added run.bat for Windows. It starts the local Compose service, checks readiness and opens the workspace in Microsoft Edge.
+- CHR-013 · Audited five working models and adopted Trylabs. The current checkout uses a registry but hardcodes UI ordering and treats all attachments as hardware. Planned a typed canvas in ADR 006.

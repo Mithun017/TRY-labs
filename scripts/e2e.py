@@ -70,8 +70,8 @@ def smoke():
                 assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), (name, w)
 
         def brand():
-            assert p.title().endswith(" · TRY labs"), p.title()
-            assert p.locator("#brand").inner_text().strip() == "TRY labs"
+            assert p.title().endswith(" · Trylabs"), p.title()
+            assert p.locator("#brand").inner_text().strip() == "Trylabs"
 
         p.goto(url)
         p.wait_for_selector("#example0")

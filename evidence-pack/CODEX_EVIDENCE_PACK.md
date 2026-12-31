@@ -1,14 +1,14 @@
-# TRY labs · Autonomous Multimodal Counterfactual Simulation Engine
+# Trylabs · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/TRY-labs) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2026-12-31T19:39:15.358679Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
-The owner renamed the project to TRY labs during release preparation. Earlier CHRONOS artifacts preserve their original identity.
+Manual project evidence through 2026-12-31T19:49:09.894966Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
+The current display name is Trylabs. Earlier CHRONOS artifacts preserve their original identity.
 Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
 ## Lifecycle
 Stage | Recorded actions | Latest summary
 ---|---:|---
-[Understand](stages/Understand.md) | 1 | User requested execution of all 17 sections through release. Empty public checkout confirmed. Opened manual evidence capture.
-[Plan](stages/Plan.md) | 2 | Owner supplied workshop date and personal target. Reviewed architecture before mapping eight tasks. Git fetch confirmed bootstrap on main.
+[Understand](stages/Understand.md) | 2 | Opened against the current architecture and task matrix.
+[Plan](stages/Plan.md) | 4 | Audited five working models and adopted Trylabs. The current checkout uses a registry but hardcodes UI ordering and treats all attachments as hardware. Planned a typed canvas in ADR 006.
 [Build](stages/Build.md) | 20 | Owner corrected the project name to TRY labs. Renamed the existing public repository to Mithun017/TRY-labs, verified the same repository ID, fetched main, updated the package, UI and release names and preserved original evidence.
 [Test](stages/Test.md) | 8 | Added run.bat for Windows. It starts the local Compose service, checks readiness and opens the workspace in Microsoft Edge.
 [Review](stages/Review.md) | 4 | Codex self-review of f57abf5 found missing domain acceptance, stale fork controls, SSE read races and cancellation that left computation running. Added discriminated CES validation, snapshot reads and time-bounded worker children.
@@ -16,17 +16,17 @@ Stage | Recorded actions | Latest summary
 [Ship](stages/Ship.md) | 3 | Published TRY labs v0.1.0. All public checksums passed. The downloaded ZIP ran all five simulations and preserved their results after restart.
 [Automate](stages/Automate.md) | 3 | Confirmed the original collection failure is resolved. GitHub passed the full Linux job, browser journeys, packaging and clean release installation.
 ## Reading the record
-The five models run locally. The original and corrected mobile layouts appear in the CHR-003 review. CHR-004 records the OCR correction, CHR-005 reconciles requests and CHR-007 covers recovery. Later branding checks use CHR-011. Historical records retain the original names.
+The original five models run locally. The original and corrected mobile layouts appear in the CHR-003 review. CHR-004 records the OCR correction, CHR-005 reconciles requests and CHR-007 covers recovery. Later branding checks use CHR-011. Historical records retain the original names.
 Stage counts include task openings and checkpoints. The event log is a partial record of visible activity. Exact per-message telemetry was unavailable. The latest tagged archive contains the authoritative revision and checksums in the companion manifest.
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 42 records
-- effort_reported · unknown · 0 keyed values across 42 records
-- input_tokens · unknown · 0 keyed values across 42 records
-- cached_input_tokens · unknown · 0 keyed values across 42 records
-- output_tokens · unknown · 0 keyed values across 42 records
-- reasoning_tokens · unknown · 0 keyed values across 42 records
-- total_tokens_reported · unknown · 0 keyed values across 42 records
+- model_reported · unknown · 0 keyed values across 45 records
+- effort_reported · unknown · 0 keyed values across 45 records
+- input_tokens · unknown · 0 keyed values across 45 records
+- cached_input_tokens · unknown · 0 keyed values across 45 records
+- output_tokens · unknown · 0 keyed values across 45 records
+- reasoning_tokens · unknown · 0 keyed values across 45 records
+- total_tokens_reported · unknown · 0 keyed values across 45 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -278,6 +278,25 @@ Docker Desktop was running throughout. Automatic engine startup was not exercise
 
 Checkpoint recorded. See associated test events for scope.
 Checkpoint revision [f3435fbed](https://github.com/Mithun017/TRY-labs/commit/f3435fbed8f70ac45314610cf031a6da9676c7a7)
+
+### [CHR-013](tasks/CHR-013.md) · Understand · [2026-12-31T19:47:04.787008Z](events/28fd5d3e75f04d22bdb4313f8f739635.json)
+
+Opened against the current architecture and task matrix.
+Checkpoint revision [7bf2ddfd6](https://github.com/Mithun017/TRY-labs/commit/7bf2ddfd6dda6751cc2247330d61775f76bb00f8)
+
+### [CHR-013](tasks/CHR-013.md) · Plan · [2026-12-31T19:49:09.387449Z](events/76d6f1ffb0834d66b9f7837885cd4b6f.json)
+
+Audited five working models and adopted Trylabs. The current checkout uses a registry but hardcodes UI ordering and treats all attachments as hardware. Planned a typed canvas in ADR 006.
+Bare pytest collected duplicate archived suites.
+Limit discovery to tests.
+pytest and scripts.e2e in Edge on Windows.
+22 passed and all five page titles verified.
+Related revision [7bf2ddfd6](https://github.com/Mithun017/TRY-labs/commit/7bf2ddfd6dda6751cc2247330d61775f76bb00f8)
+
+### [CHR-013](tasks/CHR-013.md) · Plan · [2026-12-31T19:49:09.894966Z](events/874aa1bfd7cf44259f301134e1461974.json)
+
+Checkpoint recorded. See associated test events for scope.
+Checkpoint revision [7bf2ddfd6](https://github.com/Mithun017/TRY-labs/commit/7bf2ddfd6dda6751cc2247330d61775f76bb00f8)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.
