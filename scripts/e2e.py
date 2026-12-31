@@ -69,8 +69,13 @@ def smoke():
                 p.screenshot(path=dest / f"{name}-{w}.png", full_page=True)
                 assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), (name, w)
 
+        def brand():
+            assert p.title().endswith(" · TRY labs"), p.title()
+            assert p.locator("#brand").inner_text().strip() == "TRY labs"
+
         p.goto(url)
         p.wait_for_selector("#example0")
+        brand()
         views("home")
         p.click("#theme")
         p.reload()
@@ -82,16 +87,19 @@ def smoke():
         assert p.evaluate("document.activeElement!==document.body")
         p.click("#settings")
         p.wait_for_selector("#opaque")
+        brand()
         p.click("#opaque")
         p.click("#home")
         p.wait_for_selector("#example0")
         p.fill("#question", "Three blocks on a ramp. Halve gravity.")
         p.click("#compile")
         assert float(p.input_value("#gravity_m_s2")) == 4.905
+        brand()
         p.click("#run")
         p.wait_for_url("**/studio/*")
         p.reload()
         p.click("#rewind")
+        brand()
         p.click("#smooth")
         p.click("#fork")
         p.wait_for_selector("#delta p")
@@ -115,6 +123,7 @@ def smoke():
         p.reload()
         p.click("#library")
         p.wait_for_selector("#open1")
+        brand()
         assert p.locator(".item").count() == 2
         p.once("dialog", lambda d: d.accept("Long name " + "x" * 70))
         p.click("#rename0")
@@ -178,6 +187,10 @@ def smoke():
             p.wait_for_selector("#view table")
             assert p.locator("#view tbody tr").count() == 3
             p.screenshot(path=dest / f"routes-{i}.png", full_page=True)
+        p.click("#settings")
+        p.click("#clear")
+        p.wait_for_selector("#example0")
+        assert not p.locator("#resume").count()
         assert not errors, errors
         print("Browser smoke passed", browser.version)
         browser.close()

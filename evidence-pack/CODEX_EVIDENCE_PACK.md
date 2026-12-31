@@ -1,6 +1,6 @@
 # TRY labs · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/TRY-labs) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2026-12-31T13:57:06.318581Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
+Manual project evidence through 2026-12-31T14:02:41.635938Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
 The owner renamed the project to TRY labs during release preparation. Earlier CHRONOS artifacts preserve their original identity.
 Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
@@ -9,21 +9,24 @@ Stage | Recorded actions | Latest summary
 ---|---:|---
 [Understand](stages/Understand.md) | 1 | User requested execution of all 17 sections through release. Empty public checkout confirmed. Opened manual evidence capture.
 [Plan](stages/Plan.md) | 1 | Owner supplied workshop date and personal target. Reviewed architecture before mapping eight tasks. Git fetch confirmed bootstrap on main.
-[Build](stages/Build.md) | 18 | Checkpoint recorded. See associated test events for scope.
-[Test](stages/Test.md) | 4 | Checkpoint recorded. See associated test events for scope.
-[Review](stages/Review.md) | 4 | Checkpoint recorded. See associated test events for scope.
+[Build](stages/Build.md) | 19 | Owner corrected the project name to TRY labs. Renamed the existing public repository to Mithun017/TRY-labs, verified the same repository ID, fetched main, updated the package, UI and release names and preserved original evidence.
+[Test](stages/Test.md) | 6 | Owner confirmed TRY labs as the exact display name. Automatic browser checks verify the title and wordmark on Workspace, Review, Studio, Library and Settings. The same GitHub repository is public under Mithun017/TRY-labs.
+[Review](stages/Review.md) | 4 | Codex self-review of f57abf5 found missing domain acceptance, stale fork controls, SSE read races and cancellation that left computation running. Added discriminated CES validation, snapshot reads and time-bounded worker children.
 [Document](stages/Document.md) | 1 | Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
 [Ship](stages/Ship.md) | 0 | Pending
-[Automate](stages/Automate.md) | 2 | First GitHub run stopped with nine test collection errors. Standalone pytest could not resolve project imports. Added the repository root to pytest configuration and reproduced the CI invocation locally.
+[Automate](stages/Automate.md) | 3 | Confirmed the original collection failure is resolved. GitHub passed the full Linux job, browser journeys, packaging and clean release installation.
+## Reading the record
+The five models run locally. The original and corrected mobile layouts appear in the CHR-003 review. CHR-004 records the OCR correction, CHR-005 reconciles requests and CHR-007 covers recovery. Later branding checks use CHR-011. Historical records retain the original names.
+Stage counts include task openings and checkpoints. The event log is a partial record of visible activity. Exact per-message telemetry was unavailable. The latest tagged archive contains the authoritative revision and checksums in the companion manifest.
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 31 records
-- effort_reported · unknown · 0 keyed values across 31 records
-- input_tokens · unknown · 0 keyed values across 31 records
-- cached_input_tokens · unknown · 0 keyed values across 31 records
-- output_tokens · unknown · 0 keyed values across 31 records
-- reasoning_tokens · unknown · 0 keyed values across 31 records
-- total_tokens_reported · unknown · 0 keyed values across 31 records
+- model_reported · unknown · 0 keyed values across 35 records
+- effort_reported · unknown · 0 keyed values across 35 records
+- input_tokens · unknown · 0 keyed values across 35 records
+- cached_input_tokens · unknown · 0 keyed values across 35 records
+- output_tokens · unknown · 0 keyed values across 35 records
+- reasoning_tokens · unknown · 0 keyed values across 35 records
+- total_tokens_reported · unknown · 0 keyed values across 35 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -50,12 +53,12 @@ Python 3.10.11 unittest discover -s tests, synthetic Stop payload, verify and ZI
 ### [CHR-002](tasks/CHR-002.md) · Test · [2026-12-31T09:16:48.531318Z](events/4a40052066004ffe855687264dce786e.json)
 
 Checkpoint recorded. See associated test events for scope.
-Starting revision [81ae4c129](https://github.com/Mithun017/TRY-labs/commit/81ae4c129ae85f1fb49d02145cab5aaa2e09ec99)
+Checkpoint revision [81ae4c129](https://github.com/Mithun017/TRY-labs/commit/81ae4c129ae85f1fb49d02145cab5aaa2e09ec99)
 
 ### [CHR-003](tasks/CHR-003.md) · Build · [2026-12-31T09:16:54.884659Z](events/d4c3bdb5f94346c89c22014cb988d04a.json)
 
 Opened against architecture v1 and task matrix.
-Starting revision [f340863d9](https://github.com/Mithun017/TRY-labs/commit/f340863d9b5b62c3be72e06c7de20c915e658db8)
+Checkpoint revision [f340863d9](https://github.com/Mithun017/TRY-labs/commit/f340863d9b5b62c3be72e06c7de20c915e658db8)
 
 ### [CHR-003](tasks/CHR-003.md) · Build · [2026-12-31T10:08:21.557525Z](events/d6486c5a6ad54015bc347ced65697dec.json)
 
@@ -73,17 +76,17 @@ Fixed both mobile button wraps and restored Python 3.10 timestamp compatibility 
 ### [CHR-003](tasks/CHR-003.md) · Review · [2026-12-31T10:08:22.343853Z](events/e60c4ed8faee45dc8b8ce73e3e2a7e26.json)
 
 Checkpoint recorded. See associated test events for scope.
-Starting revision [f340863d9](https://github.com/Mithun017/TRY-labs/commit/f340863d9b5b62c3be72e06c7de20c915e658db8)
+Checkpoint revision [f340863d9](https://github.com/Mithun017/TRY-labs/commit/f340863d9b5b62c3be72e06c7de20c915e658db8)
 
 ### [CHR-004](tasks/CHR-004.md) · Build · [2026-12-31T10:08:28.069941Z](events/43ffd52ca15d4b35814bb8ffc77372bc.json)
 
 Opened against architecture v1 and task matrix.
-Starting revision [78bcac83a](https://github.com/Mithun017/TRY-labs/commit/78bcac83aa99f2aa2678cbd2ca6138f2f6eb6b08)
+Checkpoint revision [78bcac83a](https://github.com/Mithun017/TRY-labs/commit/78bcac83aa99f2aa2678cbd2ca6138f2f6eb6b08)
 
 ### [CHR-009](tasks/CHR-009.md) · Build · [2026-12-31T10:10:01.552818Z](events/d5ac7d83d9fd445fb85b26c5271080c4.json)
 
 Opened against architecture v1 and task matrix.
-Starting revision [78bcac83a](https://github.com/Mithun017/TRY-labs/commit/78bcac83aa99f2aa2678cbd2ca6138f2f6eb6b08)
+Checkpoint revision [78bcac83a](https://github.com/Mithun017/TRY-labs/commit/78bcac83aa99f2aa2678cbd2ca6138f2f6eb6b08)
 
 ### [CHR-009](tasks/CHR-009.md) · Build · [2026-12-31T10:11:23.438694Z](events/1fcfa2e4564a42a5b2a0070ffedfd4f8.json)
 
@@ -95,7 +98,7 @@ All passed at 390, 768, 1440 and 1920 widths. Physics commit fetched on main.
 ### [CHR-009](tasks/CHR-009.md) · Build · [2026-12-31T10:11:23.849296Z](events/f38d1cd4fb6e4e58ad1f416d101909dd.json)
 
 Checkpoint recorded. See associated test events for scope.
-Starting revision [78bcac83a](https://github.com/Mithun017/TRY-labs/commit/78bcac83aa99f2aa2678cbd2ca6138f2f6eb6b08)
+Checkpoint revision [78bcac83a](https://github.com/Mithun017/TRY-labs/commit/78bcac83aa99f2aa2678cbd2ca6138f2f6eb6b08)
 
 ### [CHR-004](tasks/CHR-004.md) · Test · [2026-12-31T10:14:30.653387Z](events/7c0b31f614ed41b09d9e61b1d59cb517.json)
 
@@ -110,12 +113,12 @@ Live microphone, noisy speech, rotated or blurry images and hosted NIM unverifie
 ### [CHR-004](tasks/CHR-004.md) · Test · [2026-12-31T10:14:31.085128Z](events/22a017c1971541749707cfba3226b13c.json)
 
 Checkpoint recorded. See associated test events for scope.
-Starting revision [27bab9e7f](https://github.com/Mithun017/TRY-labs/commit/27bab9e7f85dbf11151c98747dd2b615535c4a28)
+Checkpoint revision [27bab9e7f](https://github.com/Mithun017/TRY-labs/commit/27bab9e7f85dbf11151c98747dd2b615535c4a28)
 
 ### [CHR-005](tasks/CHR-005.md) · Build · [2026-12-31T10:14:50.572456Z](events/619c74313e4242ca834f147ef3642367.json)
 
 Opened against architecture v1 and task matrix.
-Starting revision [ecb3b98ae](https://github.com/Mithun017/TRY-labs/commit/ecb3b98ae7211ce2eb7eb5b7309aab3dc0bab4ca)
+Checkpoint revision [ecb3b98ae](https://github.com/Mithun017/TRY-labs/commit/ecb3b98ae7211ce2eb7eb5b7309aab3dc0bab4ca)
 
 ### [CHR-005](tasks/CHR-005.md) · Build · [2026-12-31T10:16:35.652816Z](events/1bf21376b72448abb8cb12cfdde4d7e3.json)
 
@@ -127,12 +130,12 @@ pytest -q, ruff, generated contracts, TypeScript, Edge end-to-end smoke
 ### [CHR-005](tasks/CHR-005.md) · Build · [2026-12-31T10:16:36.086881Z](events/6c38d7f33d464a82b425fe0ab71b30a2.json)
 
 Checkpoint recorded. See associated test events for scope.
-Starting revision [ecb3b98ae](https://github.com/Mithun017/TRY-labs/commit/ecb3b98ae7211ce2eb7eb5b7309aab3dc0bab4ca)
+Checkpoint revision [ecb3b98ae](https://github.com/Mithun017/TRY-labs/commit/ecb3b98ae7211ce2eb7eb5b7309aab3dc0bab4ca)
 
 ### [CHR-006](tasks/CHR-006.md) · Build · [2026-12-31T10:16:40.606411Z](events/d2179bfe56a349d598734cb0e1012d51.json)
 
 Opened against architecture v1 and task matrix.
-Starting revision [4d0d155e3](https://github.com/Mithun017/TRY-labs/commit/4d0d155e3e603f3c8cc6b53e827680ee789aeca2)
+Checkpoint revision [4d0d155e3](https://github.com/Mithun017/TRY-labs/commit/4d0d155e3e603f3c8cc6b53e827680ee789aeca2)
 
 ### [CHR-006](tasks/CHR-006.md) · Build · [2026-12-31T10:18:10.297350Z](events/33d49b22b5234a4684b4f1b58347c68e.json)
 
@@ -144,12 +147,12 @@ pytest -q, ruff, npm run build, Edge smoke across all five domains
 ### [CHR-006](tasks/CHR-006.md) · Build · [2026-12-31T10:18:11.227749Z](events/cf74ac2acbc1428db8878faa12798443.json)
 
 Checkpoint recorded. See associated test events for scope.
-Starting revision [4d0d155e3](https://github.com/Mithun017/TRY-labs/commit/4d0d155e3e603f3c8cc6b53e827680ee789aeca2)
+Checkpoint revision [4d0d155e3](https://github.com/Mithun017/TRY-labs/commit/4d0d155e3e603f3c8cc6b53e827680ee789aeca2)
 
 ### [CHR-007](tasks/CHR-007.md) · Build · [2026-12-31T10:18:18.609656Z](events/cc55a7c364ca44668ede799df459c3df.json)
 
 Opened against architecture v1 and task matrix.
-Starting revision [f57abf529](https://github.com/Mithun017/TRY-labs/commit/f57abf529148250756d521428aa6729a3582a35a)
+Checkpoint revision [f57abf529](https://github.com/Mithun017/TRY-labs/commit/f57abf529148250756d521428aa6729a3582a35a)
 
 ### [CHR-007](tasks/CHR-007.md) · Review · [2026-12-31T13:52:17.459974Z](events/0a8ff01056d34285957c11c87d0a53da.json)
 
@@ -162,12 +165,12 @@ New empty-object test initially failed. Retest passed 22/22, 85% combined covera
 ### [CHR-007](tasks/CHR-007.md) · Review · [2026-12-31T13:52:17.945620Z](events/20cee68ea37c43adb53aa331d4fe80e4.json)
 
 Checkpoint recorded. See associated test events for scope.
-Starting revision [f57abf529](https://github.com/Mithun017/TRY-labs/commit/f57abf529148250756d521428aa6729a3582a35a)
+Checkpoint revision [f57abf529](https://github.com/Mithun017/TRY-labs/commit/f57abf529148250756d521428aa6729a3582a35a)
 
 ### [CHR-008](tasks/CHR-008.md) · Build · [2026-12-31T13:52:24.779239Z](events/b7cdd2f429654233b24a80e4cbac5b26.json)
 
 Opened against architecture v1 and task matrix.
-Starting revision [97f4befdc](https://github.com/Mithun017/TRY-labs/commit/97f4befdc52316b8ab98bcaf5c461488fcda862c)
+Checkpoint revision [97f4befdc](https://github.com/Mithun017/TRY-labs/commit/97f4befdc52316b8ab98bcaf5c461488fcda862c)
 
 ### [CHR-008](tasks/CHR-008.md) · Automate · [2026-12-31T13:54:10.428303Z](events/8dfa43ab98144f15807a5de7b780b34d.json)
 
@@ -183,7 +186,7 @@ Added API, plugin, judge demo and release instructions. Native path covers insta
 ### [CHR-010](tasks/CHR-010.md) · Build · [2026-12-31T13:54:45.186531Z](events/58223c4da4f4459fb94f2691f06c9e24.json)
 
 Opened against architecture v1 and task matrix.
-Starting revision [1967e5b57](https://github.com/Mithun017/TRY-labs/commit/1967e5b5749a1a5709b1261837d65ac7f45818dc)
+Checkpoint revision [1967e5b57](https://github.com/Mithun017/TRY-labs/commit/1967e5b5749a1a5709b1261837d65ac7f45818dc)
 
 ### [CHR-010](tasks/CHR-010.md) · Build · [2026-12-31T13:56:44.952844Z](events/ef15944c779e451a9d946042c033921f.json)
 
@@ -197,7 +200,7 @@ Related revision [1967e5b57](https://github.com/Mithun017/TRY-labs/commit/1967e5
 ### [CHR-010](tasks/CHR-010.md) · Build · [2026-12-31T13:56:45.430878Z](events/8cef09243d1e43fc855e7056393d1b62.json)
 
 Checkpoint recorded. See associated test events for scope.
-Starting revision [1967e5b57](https://github.com/Mithun017/TRY-labs/commit/1967e5b5749a1a5709b1261837d65ac7f45818dc)
+Checkpoint revision [1967e5b57](https://github.com/Mithun017/TRY-labs/commit/1967e5b5749a1a5709b1261837d65ac7f45818dc)
 
 ### [CHR-008](tasks/CHR-008.md) · Automate · [2026-12-31T13:57:06.318581Z](events/aa8ac843cea346308eaeb93af18e017d.json)
 
@@ -206,6 +209,30 @@ pytest -q --collect-only before fix, pytest -q after fix, uv lock --check --offl
 Before, 9 errors and zero tests collected. After, all 22 passed locally. Awaiting a new remote check.
 https://github.com/Mithun017/TRY-labs/actions/runs/52976875947
 Related revision [da8e9f464](https://github.com/Mithun017/TRY-labs/commit/da8e9f46465841401593f97c914bb050634c7c77)
+
+### [CHR-011](tasks/CHR-011.md) · Build · [2026-12-31T13:58:57.640825Z](events/e1c9562e09534f44bd396c9dca5a6867.json)
+
+Opened against the current architecture and task matrix.
+Checkpoint revision [de85c45b6](https://github.com/Mithun017/TRY-labs/commit/de85c45b6c1663be650773d54257e1f0ccbcdae0)
+
+### [CHR-011](tasks/CHR-011.md) · Test · [2026-12-31T14:02:40.774036Z](events/98c197fad6bb418393652d98a685f9a0.json)
+
+Owner confirmed TRY labs as the exact display name. Automatic browser checks verify the title and wordmark on Workspace, Review, Studio, Library and Settings. The same GitHub repository is public under Mithun017/TRY-labs.
+Edge 159 scripts.e2e with five brand assertions, clear draft and four viewport sizes, standalone pytest -q, npm build, Ruff
+Five page title and header checks passed. All 22 tests passed. A transient npm connection reset during an intermediate image build was followed by a healthy TRY labs Compose build.
+[Proof](artifacts/studio-final.png)
+[Proof](artifacts/studio-light.png)
+
+### [CHR-008](tasks/CHR-008.md) · Automate · [2026-12-31T14:02:41.182479Z](events/37b373d2876c435abdf06395b3b9f36e.json)
+
+Confirmed the original collection failure is resolved. GitHub passed the full Linux job, browser journeys, packaging and clean release installation.
+https://github.com/Mithun017/TRY-labs/actions/runs/52977279948
+Related revision [de85c45b6](https://github.com/Mithun017/TRY-labs/commit/de85c45b6c1663be650773d54257e1f0ccbcdae0)
+
+### [CHR-011](tasks/CHR-011.md) · Test · [2026-12-31T14:02:41.635938Z](events/d1a063dfb0e9436a956c323d80c1b164.json)
+
+Checkpoint recorded. See associated test events for scope.
+Checkpoint revision [de85c45b6](https://github.com/Mithun017/TRY-labs/commit/de85c45b6c1663be650773d54257e1f0ccbcdae0)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.

@@ -250,6 +250,7 @@ def generate(events):
         seen.add(e["event_id"])
     for s in STAGES:
         subset = [x for x in events if x["stage"] == s]
+        summaries = [x for x in subset if x["kind"] == "summary"] or subset
         links = [
             f"- [{x['task_id']}](../events/{x['event_id']}.json) {x['sanitized_text']}"
             for x in subset
@@ -257,9 +258,12 @@ def generate(events):
         out[P / f"stages/{s}.md"] = "# " + s + "\n\n" + ("\n".join(links) or "Pending") + "\n"
         lines.append(
             f"[{s}](stages/{s}.md) | {len(links)} | "
-            + (subset[-1]["sanitized_text"] if links else "Pending")
+            + (summaries[-1]["sanitized_text"] if summaries else "Pending")
         )
     lines += [
+        "## Reading the record",
+        "The five models run locally. The original and corrected mobile layouts appear in the CHR-003 review. CHR-004 records the OCR correction, CHR-005 reconciles requests and CHR-007 covers recovery. Later branding checks use CHR-011. Historical records retain the original names.",
+        "Stage counts include task openings and checkpoints. The event log is a partial record of visible activity. Exact per-message telemetry was unavailable. The latest tagged archive contains the authoritative revision and checksums in the companion manifest.",
         "## Model and usage coverage",
         "Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.",
     ]
@@ -294,7 +298,7 @@ def generate(events):
             )
             if x[k]
         )
-        label = "Starting revision" if x["kind"] in ("start", "finish") else "Related revision"
+        label = "Checkpoint revision" if x["kind"] in ("start", "finish") else "Related revision"
         lines.extend(f"{label} [{h[:9]}]({URL}/commit/{h})" for h in x["commit_shas"])
         lines.extend(f"[Proof]({Path(p).relative_to(P).as_posix()})" for p in x["artifact_paths"])
     lines += [

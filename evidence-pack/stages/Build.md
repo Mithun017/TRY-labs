@@ -18,3 +18,4 @@
 - [CHR-010](../events/58223c4da4f4459fb94f2691f06c9e24.json) Opened against architecture v1 and task matrix.
 - [CHR-010](../events/ef15944c779e451a9d946042c033921f.json) Owner corrected the project name to TRY labs. Renamed the existing public repository to Mithun017/TRY-labs, verified the same repository ID, fetched main, updated the package, UI and release names and preserved original evidence.
 - [CHR-010](../events/8cef09243d1e43fc855e7056393d1b62.json) Checkpoint recorded. See associated test events for scope.
+- [CHR-011](../events/e1c9562e09534f44bd396c9dca5a6867.json) Opened against the current architecture and task matrix.

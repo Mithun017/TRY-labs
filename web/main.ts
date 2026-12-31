@@ -131,6 +131,10 @@ async function api<T>(
 const getRun = (id: string) => api<Run>("runs/" + id);
 const engine = (s: Spec) => engines.find((m) => m.domain === s.domain)!;
 const draft = "try_labs.draft";
+const previousDraft = "chronos.draft";
+const savedDraft = localStorage.getItem(previousDraft);
+if (savedDraft && !localStorage.getItem(draft))
+  localStorage.setItem(draft, savedDraft);
 function saveDraft(s: Spec) {
   localStorage.setItem(draft, JSON.stringify(s));
 }
@@ -1033,6 +1037,7 @@ async function settings() {
   );
   on("clear", () => {
     localStorage.removeItem(draft);
+    localStorage.removeItem(previousDraft);
     localStorage.removeItem("question");
     sources = [];
     location.assign("/");

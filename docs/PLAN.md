@@ -5,3 +5,4 @@ Per task alignment is the corresponding row of the v1 matrix and initial review.
 Prioritize CHR-009 before integrating CHR-004 media, per owner UI amendment.
 CHR-007 includes ADR 003 acceptance and restore checks before packaging.
 Rebuild release candidates for TRY labs after CHR-010. Naming supersedes the original project label.
+CHR-011 checks the final spelling for all new builds and release assets.

@@ -1,3 +1,4 @@
+name: try-labs
 services:
   studio:
     build: .

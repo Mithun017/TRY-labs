@@ -9,3 +9,5 @@ See ADR 002. Server serves independent documents at /, /review, /library, /setti
 See ADR 003. The scheduler owns the lease. Each plugin runs in a child with restricted environment, cancelled on loss of ownership. A2 validates the discriminated CES before import and dispatch.
 ## Identity revision · CHR-010
 ADR 004 applies across A1 through A12. TRY labs is the user-facing name. Keep numerical and persistence contracts stable.
+## Identity revision · CHR-011
+ADR 005 confirms ADR 004 for the active product. TRY labs must appear in every page title and wordmark. No change to model assumptions or stored run schemas.

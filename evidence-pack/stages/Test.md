@@ -4,3 +4,5 @@
 - [CHR-002](../events/4a40052066004ffe855687264dce786e.json) Checkpoint recorded. See associated test events for scope.
 - [CHR-004](../events/7c0b31f614ed41b09d9e61b1d59cb517.json) Added a four-device estimator, local English OCR, optional Vosk speech and consent-gated NVIDIA question rewriting. Correcting Delta alone changed its decision.
 - [CHR-004](../events/22a017c1971541749707cfba3226b13c.json) Checkpoint recorded. See associated test events for scope.
+- [CHR-011](../events/98c197fad6bb418393652d98a685f9a0.json) Owner confirmed TRY labs as the exact display name. Automatic browser checks verify the title and wordmark on Workspace, Review, Studio, Library and Settings. The same GitHub repository is public under Mithun017/TRY-labs.
+- [CHR-011](../events/d1a063dfb0e9436a956c323d80c1b164.json) Checkpoint recorded. See associated test events for scope.
