@@ -16,3 +16,10 @@ CHR-010 | [owner rename](https://github.com/Mithun017/TRY-labs/commit/da8e9f4646
 CHR-011 | [branding tests](https://github.com/Mithun017/TRY-labs/commit/2684514713460ffcdc068280f077467cf2a91c17) | [Linux check](https://github.com/Mithun017/TRY-labs/actions/runs/52978082047)
 
 The benchmark measures localhost only. A sample of the Docker container after restart showed 63.63 MiB in use under a 1 GiB limit. This is an idle observation, not peak demand. Edge on Windows and Chromium on Linux were exercised. macOS is unverified. Additional acceptance gaps are listed in SUBMISSION.md.
+
+## CHR-008 · Public release receipt
+On 31 December 2026 UTC, [main](https://github.com/Mithun017/TRY-labs/actions/runs/53021953077) passed for [ab24e9e](https://github.com/Mithun017/TRY-labs/commit/ab24e9e8411f89ea2d70ae4e5036d3782e5724d8). The annotated v0.1.0 tag resolves to the same commit. The [tag job](https://github.com/Mithun017/TRY-labs/actions/runs/53022248851) rechecked the archive and published [six assets](https://github.com/Mithun017/TRY-labs/releases/tag/v0.1.0).
+
+Anonymous downloads passed all five entries in SHA256SUMS. The manifest matched the local revision and dependency inventory. All 168 files inside the source ZIP matched the rehearsed Git archive byte for byte. The first comparison of the two evidence ZIPs found different line endings in README.md, tasks/CHR-001.md and tasks/CHR-008.md and the corresponding internal checksum differences. Both internal checksum lists verified independently. Every published evidence file drawn from the repository matched the corresponding tagged source bytes. The release checksums apply to the GitHub downloads.
+
+On Windows, the extracted public ZIP started with Docker Compose on a separate loopback port using TRY_LABS_PORT=8721. The smoke command exercised incline, memory, queue, links and roads. After restarting the studio service, the resume check matched the digests and successful status of all five runs. The default preview remains on port 8719. No public application server was deployed.

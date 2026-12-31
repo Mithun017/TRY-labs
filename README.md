@@ -1,6 +1,6 @@
 # TRY labs
 
-[Public repository](https://github.com/Mithun017/TRY-labs) · [Evidence Pack](evidence-pack/CODEX_EVIDENCE_PACK.md)
+[Public repository](https://github.com/Mithun017/TRY-labs) · [Verified v0.1.0 preview](https://github.com/Mithun017/TRY-labs/releases/tag/v0.1.0) · [Download source ZIP](https://github.com/Mithun017/TRY-labs/releases/download/v0.1.0/TRY-labs-0.1.0.zip) · [Evidence Pack](evidence-pack/CODEX_EVIDENCE_PACK.md)
 
 TRY labs is the new name for this simulation studio. The original brief, development evidence and earlier screenshots retain the working name CHRONOS.
 Explore possibilities before they become reality. A local, CPU-first counterfactual simulation studio by Mithun017 with OpenAI Codex.
