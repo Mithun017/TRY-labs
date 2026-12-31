@@ -3,12 +3,13 @@ import re
 from pydantic import Field, TypeAdapter
 
 from chronos.contracts import Source, Strict
+from chronos.plugins.cloud import Capacity, Cloud
 from chronos.plugins.hardware import Hardware, Memory, hardware
 from chronos.plugins.physics import Change, Incline, Physics
 
-PLUGINS = [Physics(), Memory()]
+PLUGINS = [Physics(), Memory(), Capacity()]
 REGISTRY = {p.model().domain: p for p in PLUGINS}
-CES = Incline | Hardware
+CES = Incline | Hardware | Cloud
 adapter = TypeAdapter(CES)
 
 
@@ -19,6 +20,16 @@ class Prompt(Strict):
 
 def compile_question(q):
     text = q.question.lower().strip()
+    if not q.sources and re.search(r"cloud|replica|requests per minute|rpm", text):
+        params = {}
+        for k, pat in [
+            ("rpm", r"([\d,]+)\s*(?:rpm|requests per minute)"),
+            ("loss", r"(?:lose|remove)\s+(\d+)\s+replica"),
+            ("fail_s", r"at\s+(\d+)\s+seconds?"),
+        ]:
+            if m := re.search(pat, text):
+                params[k] = int(m[1].replace(",", ""))
+        return Cloud(question=q.question, **params)
     if q.sources or re.search(r"laptop|memory|ram\b|gigabyte|\bgb\b|model:", text):
         return hardware(q)
     if re.search(r"ramp|block|gravity|incline|friction", text):

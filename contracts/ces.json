@@ -19,6 +19,136 @@
       "title": "Change",
       "type": "object"
     },
+    "Cloud": {
+      "additionalProperties": false,
+      "properties": {
+        "db_rps": {
+          "default": 3000,
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Db Rps",
+          "type": "integer"
+        },
+        "domain": {
+          "const": "cloud.queue",
+          "default": "cloud.queue",
+          "title": "Domain",
+          "type": "string"
+        },
+        "engine": {
+          "const": "queue.v1",
+          "default": "queue.v1",
+          "title": "Engine",
+          "type": "string"
+        },
+        "fail_s": {
+          "default": 300,
+          "maximum": 600,
+          "minimum": 0,
+          "title": "Fail S",
+          "type": "integer"
+        },
+        "horizon_s": {
+          "default": 360,
+          "maximum": 600,
+          "minimum": 1,
+          "title": "Horizon S",
+          "type": "integer"
+        },
+        "loss": {
+          "default": 2,
+          "maximum": 32,
+          "minimum": 0,
+          "title": "Loss",
+          "type": "integer"
+        },
+        "max_extra": {
+          "default": 2,
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Max Extra",
+          "type": "integer"
+        },
+        "question": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Question",
+          "type": "string"
+        },
+        "queue_limit": {
+          "default": 64,
+          "maximum": 5000,
+          "minimum": 0,
+          "title": "Queue Limit",
+          "type": "integer"
+        },
+        "recover_s": {
+          "default": 345,
+          "maximum": 1200,
+          "minimum": 1,
+          "title": "Recover S",
+          "type": "integer"
+        },
+        "replicas": {
+          "default": 4,
+          "maximum": 32,
+          "minimum": 1,
+          "title": "Replicas",
+          "type": "integer"
+        },
+        "retries": {
+          "default": 1,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Retries",
+          "type": "integer"
+        },
+        "rpm": {
+          "default": 6000,
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Rpm",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "seed": {
+          "default": 42,
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "service_ms": {
+          "default": 32,
+          "maximum": 3000,
+          "minimum": 0.1,
+          "title": "Service Ms",
+          "type": "number"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "maxItems": 10,
+          "title": "Sources",
+          "type": "array"
+        },
+        "timeout_ms": {
+          "default": 350,
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Timeout Ms",
+          "type": "integer"
+        }
+      },
+      "title": "Cloud",
+      "type": "object"
+    },
     "Device": {
       "additionalProperties": false,
       "properties": {
@@ -469,6 +599,9 @@
     },
     {
       "$ref": "#/$defs/Hardware"
+    },
+    {
+      "$ref": "#/$defs/Cloud"
     }
   ]
 }

@@ -5,7 +5,8 @@ type Physics=components["schemas"]["Incline"]
 type Forces=components["schemas"]["Forces"]
 type Source=components["schemas"]["Source"]
 type Hardware=components["schemas"]["Hardware"]
-type Spec=Physics|Hardware
+type Cloud=components["schemas"]["Cloud"]
+type Spec=Physics|Hardware|Cloud
 type RecordRow=Record<string,string|number>
 type Metric={name:string,value:number|string,unit:string,method:string,category:string}
 type Output={metrics:Metric[],rows:RecordRow[],notes:string[],checks:string[]}
@@ -13,7 +14,7 @@ type Entry={name:string,state:string,id:string,created:string,parent:string|null
 type Run=Entry & {spec:Spec,result:Output,digest:string,events:{created:string,state:string,detail:string}[]}
 type Manifest={domain:string,defaults:Spec,assumptions:string[],metrics:string[],estimate:string,calibration:string}
 let engines:Manifest[]=[],entries:Entry[]=[],sources:Source[]=[],generation=0,stop=()=>{}
-const labels=[["Inclined plane","Physics","Change gravity or remove friction mid-slide."],["Memory compatibility","Hardware","Check four laptops against a RAM target."]]
+const labels=[["Inclined plane","Physics","Change gravity or remove friction mid-slide."],["Memory compatibility","Hardware","Check four laptops against a RAM target."],["Replica loss","Cloud","Test failover at minute five and rank spares."]]
 const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
 const main=$("main"),dialog=document.querySelector("dialog")!,article=document.querySelector("article")!
 const esc=(v:unknown)=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")
@@ -85,6 +86,11 @@ function review(s:Spec){if(!engine(s)||s.schema_version!=="1.0")throw Error("Uns
 function renderReview(s:Spec){
 const m=engine(s)
 let fields="",read=()=>{}
+if(s.domain==="cloud.queue"){
+const keys=["rpm","replicas","loss","fail_s","recover_s","horizon_s","service_ms","db_rps","timeout_ms","retries","queue_limit","max_extra","seed"] as const
+fields=keys.map(k=>field(k,k==="rpm"?"Requests per minute":title(k),s[k])).join("")+'<p id="cost"></p>'
+read=()=>{keys.forEach(k=>s[k]=Number(value(k).value));$("cost").textContent=(Math.floor(s.rpm*s.horizon_s/60)*(5+2*s.max_extra)).toLocaleString()+" logical requests · cap 6.5 million"}
+}
 if(s.domain==="hardware.memory"){
 const keys=["target_gb","parameters_b","bits","layers","kv_heads","head_dim","context","batch","os_gib","runtime_gib"] as const
 fields=keys.map(k=>field(k,title(k),s[k])).join("")
@@ -150,7 +156,15 @@ $("metrics").innerHTML=out.metrics.map((v,i)=>button("metric"+i,'<small>'+title(
 out.metrics.forEach((v,i)=>on("metric"+i,()=>{modal('<h2>'+title(v.name)+'</h2><p>'+esc(v.category)+' · '+esc(v.unit)+' · '+esc(s.engine)+'</p><p>'+esc(v.method)+'</p><p>'+esc(m.calibration)+'</p><p>'+esc(out.checks.join(" · "))+'</p><pre>'+pretty(s)+'</pre>'+button("again","Replay snapshot"));on("again",()=>{dialog.close();watch(r.id)})}))
 $("extra").innerHTML=out.notes.map(v=>'<p>'+esc(v)+'</p>').join("")
 if(s.domain==="physics.incline")playback(r,parent,s)
-else $("view").innerHTML='<div class="box">'+table(out.rows)+'</div>'
+else {
+const rows=out.rows
+let top=""
+if(s.domain==="cloud.queue"){
+const scale=Math.max(.001,...rows.map(x=>Number(x["error %"])))
+top='<h2>Request errors by scenario</h2><p>First paired seed · lower is better</p>'+rows.filter(x=>x.seed===s.seed).map(x=>'<div class="bar"><span>'+esc(x.scenario)+'</span><meter aria-label="Error rate" min="0" max="'+scale+'" value="'+Number(x["error %"])+'"></meter><b>'+fmt(x["error %"])+'%</b></div>').join("")
+}
+$("view").innerHTML='<div class="box">'+top+'<h2>Results</h2><small>Scroll horizontally for all fields</small>'+table(rows)+'</div>'
+}
 }
 function playback(r:Run,parent:Run|null,s:Physics){
 const rows=r.result.rows,other=parent?.result.rows,last=rows.length-1

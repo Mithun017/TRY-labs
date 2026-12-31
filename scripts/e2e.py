@@ -146,6 +146,12 @@ def smoke():
         assert p.locator("#view tbody td:nth-child(4)").all_text_contents() == statuses[:3] + [
             "feasible"
         ]
+        p.click("#home")
+        p.click("#example2")
+        p.click("#run")
+        p.wait_for_selector("#view table")
+        assert p.locator("#view tbody tr").count() == 9
+        p.screenshot(path=dest / "cloud.png", full_page=True)
         assert not errors, errors
         print("Browser smoke passed", browser.version)
         browser.close()

@@ -7,3 +7,6 @@
 - [CHR-009](../events/d5ac7d83d9fd445fb85b26c5271080c4.json) Opened against architecture v1 and task matrix.
 - [CHR-009](../events/1fcfa2e4564a42a5b2a0070ffedfd4f8.json) Owner requested professional light and dark themes and multiple pages. ADR 002 replaces in-memory navigation with five server page routes and persistent theme selection.
 - [CHR-009](../events/f38d1cd4fb6e4e58ad1f416d101909dd.json) Checkpoint recorded. See associated test events for scope.
+- [CHR-005](../events/619c74313e4242ca834f147ef3642367.json) Opened against architecture v1 and task matrix.
+- [CHR-005](../events/1bf21376b72448abb8cb12cfdde4d7e3.json) Implemented seeded DB admission, replica queues, timeouts, bounded retries and spare selection. Exact logical accounting passed for normal, overloaded and all-down cases.
+- [CHR-005](../events/6c38d7f33d464a82b425fe0ab71b30a2.json) Checkpoint recorded. See associated test events for scope.

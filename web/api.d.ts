@@ -221,6 +221,99 @@ export interface components {
             at_s: number;
             forces: components["schemas"]["Forces"];
         };
+        /** Cloud */
+        Cloud: {
+            /**
+             * Db Rps
+             * @default 3000
+             */
+            db_rps: number;
+            /**
+             * Domain
+             * @default cloud.queue
+             * @constant
+             */
+            domain: "cloud.queue";
+            /**
+             * Engine
+             * @default queue.v1
+             * @constant
+             */
+            engine: "queue.v1";
+            /**
+             * Fail S
+             * @default 300
+             */
+            fail_s: number;
+            /**
+             * Horizon S
+             * @default 360
+             */
+            horizon_s: number;
+            /**
+             * Loss
+             * @default 2
+             */
+            loss: number;
+            /**
+             * Max Extra
+             * @default 2
+             */
+            max_extra: number;
+            /**
+             * Question
+             * @default
+             */
+            question: string;
+            /**
+             * Queue Limit
+             * @default 64
+             */
+            queue_limit: number;
+            /**
+             * Recover S
+             * @default 345
+             */
+            recover_s: number;
+            /**
+             * Replicas
+             * @default 4
+             */
+            replicas: number;
+            /**
+             * Retries
+             * @default 1
+             */
+            retries: number;
+            /**
+             * Rpm
+             * @default 6000
+             */
+            rpm: number;
+            /**
+             * Schema Version
+             * @default 1.0
+             * @constant
+             */
+            schema_version: "1.0";
+            /**
+             * Seed
+             * @default 42
+             */
+            seed: number;
+            /**
+             * Service Ms
+             * @default 32
+             */
+            service_ms: number;
+            /** Sources */
+            sources?: components["schemas"]["Source"][];
+            /**
+             * Timeout Ms
+             * @default 350
+             */
+            timeout_ms: number;
+        };
         /** Device */
         Device: {
             /**
@@ -481,7 +574,7 @@ export interface components {
             /** Name */
             name: string;
             /** Spec */
-            spec: components["schemas"]["Incline"] | components["schemas"]["Hardware"];
+            spec: components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"];
         };
         /** ValidationError */
         ValidationError: {
@@ -544,7 +637,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Incline"] | components["schemas"]["Hardware"];
+                    "application/json": components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"];
                 };
             };
             /** @description Validation Error */

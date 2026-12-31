@@ -1,13 +1,13 @@
 # CHRONOS · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2026-12-31T10:14:31.085128Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine#readme).
+Manual project evidence through 2026-12-31T10:16:36.086881Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine#readme).
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
 ## Lifecycle
 Stage | Recorded actions | Latest summary
 ---|---:|---
 [Understand](stages/Understand.md) | 1 | User requested execution of all 17 sections through release. Empty public checkout confirmed. Opened manual evidence capture.
 [Plan](stages/Plan.md) | 1 | Owner supplied workshop date and personal target. Reviewed architecture before mapping eight tasks. Git fetch confirmed bootstrap on main.
-[Build](stages/Build.md) | 7 | Checkpoint recorded. See associated test events for scope.
+[Build](stages/Build.md) | 10 | Checkpoint recorded. See associated test events for scope.
 [Test](stages/Test.md) | 4 | Checkpoint recorded. See associated test events for scope.
 [Review](stages/Review.md) | 2 | Checkpoint recorded. See associated test events for scope.
 [Document](stages/Document.md) | 0 | Pending
@@ -15,13 +15,13 @@ Stage | Recorded actions | Latest summary
 [Automate](stages/Automate.md) | 0 | Pending
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 15 records
-- effort_reported · unknown · 0 keyed values across 15 records
-- input_tokens · unknown · 0 keyed values across 15 records
-- cached_input_tokens · unknown · 0 keyed values across 15 records
-- output_tokens · unknown · 0 keyed values across 15 records
-- reasoning_tokens · unknown · 0 keyed values across 15 records
-- total_tokens_reported · unknown · 0 keyed values across 15 records
+- model_reported · unknown · 0 keyed values across 18 records
+- effort_reported · unknown · 0 keyed values across 18 records
+- input_tokens · unknown · 0 keyed values across 18 records
+- cached_input_tokens · unknown · 0 keyed values across 18 records
+- output_tokens · unknown · 0 keyed values across 18 records
+- reasoning_tokens · unknown · 0 keyed values across 18 records
+- total_tokens_reported · unknown · 0 keyed values across 18 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -109,6 +109,23 @@ Live microphone, noisy speech, rotated or blurry images and hosted NIM unverifie
 
 Checkpoint recorded. See associated test events for scope.
 [27bab9e7f](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine/commit/27bab9e7f85dbf11151c98747dd2b615535c4a28)
+
+### [CHR-005](tasks/CHR-005.md) · Build · [2026-12-31T10:14:50.572456Z](events/619c74313e4242ca834f147ef3642367.json)
+
+Opened against architecture v1 and task matrix.
+[ecb3b98ae](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine/commit/ecb3b98ae7211ce2eb7eb5b7309aab3dc0bab4ca)
+
+### [CHR-005](tasks/CHR-005.md) · Build · [2026-12-31T10:16:35.652816Z](events/1bf21376b72448abb8cb12cfdde4d7e3.json)
+
+Implemented seeded DB admission, replica queues, timeouts, bounded retries and spare selection. Exact logical accounting passed for normal, overloaded and all-down cases.
+pytest -q, ruff, generated contracts, TypeScript, Edge end-to-end smoke
+11 tests passed. On seed 42 loss at 300 s gave 36,000 arrivals, 34,476 successes, 1,516 failures, 1 drop and 7 outstanding. Nine comparison rows rendered.
+[Proof](artifacts/cloud.png)
+
+### [CHR-005](tasks/CHR-005.md) · Build · [2026-12-31T10:16:36.086881Z](events/6c38d7f33d464a82b425fe0ab71b30a2.json)
+
+Checkpoint recorded. See associated test events for scope.
+[ecb3b98ae](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine/commit/ecb3b98ae7211ce2eb7eb5b7309aab3dc0bab4ca)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.
