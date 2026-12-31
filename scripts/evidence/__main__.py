@@ -76,7 +76,7 @@ NUM = [
 ]
 LIST = ["artifact_paths", "files_changed", "commit_shas", "codex_capabilities_used", "tools_used"]
 SECRET = re.compile(
-    r"(?i)(?:[a-z]:[\\/]+users[\\/]|/(?:home|Users)/\w|[\w.+-]+@[\w.-]+\.\w+|(?:sk-|nvapi-|ghp_|github_pat_)[\w-]{16,}|BEGIN [\w ]*PRIVATE KEY|authorization\s*:\s*bearer\s+\S+|(?:password|api_key)\s*[=:]\s*['\"]?[\w-]{8,})"
+    r"(?i)(?:[a-z]:[\\/]+users[\\/]|/(?:home|Users)/\w|[\w.+-]+@[\w.-]+\.\w+|(?<![a-z0-9])(?:sk-|nvapi-|ghp_|github_pat_)[\w-]{16,}|BEGIN [\w ]*PRIVATE KEY|authorization\s*:\s*bearer\s+\S+|(?:password|api_key)\s*[=:]\s*['\"]?[\w-]{8,})"
 )
 
 

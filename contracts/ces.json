@@ -19,6 +19,163 @@
       "title": "Change",
       "type": "object"
     },
+    "Device": {
+      "additionalProperties": false,
+      "properties": {
+        "approved": {
+          "default": "unknown",
+          "maxLength": 80,
+          "title": "Approved",
+          "type": "string"
+        },
+        "controller_gb": {
+          "anyOf": [
+            {
+              "maximum": 4096,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Controller Gb"
+        },
+        "cpu": {
+          "default": "unknown",
+          "maxLength": 80,
+          "title": "Cpu",
+          "type": "string"
+        },
+        "ddr": {
+          "default": "unknown",
+          "maxLength": 80,
+          "title": "Ddr",
+          "type": "string"
+        },
+        "firmware_gb": {
+          "anyOf": [
+            {
+              "maximum": 4096,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Firmware Gb"
+        },
+        "gpu": {
+          "default": "unknown",
+          "maxLength": 80,
+          "title": "Gpu",
+          "type": "string"
+        },
+        "installed_gb": {
+          "anyOf": [
+            {
+              "maximum": 4096,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Installed Gb"
+        },
+        "model": {
+          "maxLength": 80,
+          "title": "Model",
+          "type": "string"
+        },
+        "module_gb": {
+          "anyOf": [
+            {
+              "maximum": 4096,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Module Gb"
+        },
+        "slots": {
+          "anyOf": [
+            {
+              "maximum": 8,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slots"
+        },
+        "soldered_gb": {
+          "anyOf": [
+            {
+              "maximum": 4096,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Soldered Gb"
+        },
+        "source": {
+          "default": "Synthetic example",
+          "maxLength": 80,
+          "title": "Source",
+          "type": "string"
+        },
+        "target_gb": {
+          "anyOf": [
+            {
+              "maximum": 4096,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Gb"
+        },
+        "vram_gib": {
+          "anyOf": [
+            {
+              "maximum": 4096,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vram Gib"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "Device",
+      "type": "object"
+    },
     "Forces": {
       "additionalProperties": false,
       "properties": {
@@ -54,6 +211,225 @@
       "title": "Forces",
       "type": "object"
     },
+    "Hardware": {
+      "additionalProperties": false,
+      "properties": {
+        "batch": {
+          "default": 1,
+          "maximum": 128,
+          "minimum": 1,
+          "title": "Batch",
+          "type": "integer"
+        },
+        "bits": {
+          "default": 4,
+          "maximum": 32,
+          "minimum": 1,
+          "title": "Bits",
+          "type": "integer"
+        },
+        "context": {
+          "default": 4096,
+          "maximum": 2000000,
+          "minimum": 1,
+          "title": "Context",
+          "type": "integer"
+        },
+        "devices": {
+          "items": {
+            "$ref": "#/$defs/Device"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Devices",
+          "type": "array"
+        },
+        "domain": {
+          "const": "hardware.memory",
+          "default": "hardware.memory",
+          "title": "Domain",
+          "type": "string"
+        },
+        "engine": {
+          "const": "memory.v1",
+          "default": "memory.v1",
+          "title": "Engine",
+          "type": "string"
+        },
+        "head_dim": {
+          "default": 128,
+          "maximum": 1024,
+          "minimum": 1,
+          "title": "Head Dim",
+          "type": "integer"
+        },
+        "kv_heads": {
+          "default": 8,
+          "maximum": 256,
+          "minimum": 1,
+          "title": "Kv Heads",
+          "type": "integer"
+        },
+        "layers": {
+          "default": 32,
+          "maximum": 512,
+          "minimum": 1,
+          "title": "Layers",
+          "type": "integer"
+        },
+        "os_gib": {
+          "default": 4,
+          "maximum": 512,
+          "minimum": 0,
+          "title": "Os Gib",
+          "type": "number"
+        },
+        "parameters_b": {
+          "default": 7,
+          "exclusiveMinimum": 0,
+          "maximum": 5000,
+          "title": "Parameters B",
+          "type": "number"
+        },
+        "question": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Question",
+          "type": "string"
+        },
+        "runtime_gib": {
+          "default": 2,
+          "maximum": 512,
+          "minimum": 0,
+          "title": "Runtime Gib",
+          "type": "number"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "seed": {
+          "default": 42,
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "maxItems": 10,
+          "title": "Sources",
+          "type": "array"
+        },
+        "target_gb": {
+          "default": 40,
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Target Gb",
+          "type": "integer"
+        }
+      },
+      "title": "Hardware",
+      "type": "object"
+    },
+    "Incline": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "$ref": "#/$defs/Forces"
+        },
+        "domain": {
+          "const": "physics.incline",
+          "default": "physics.incline",
+          "title": "Domain",
+          "type": "string"
+        },
+        "duration_s": {
+          "default": 4,
+          "maximum": 30,
+          "minimum": 0.1,
+          "title": "Duration S",
+          "type": "number"
+        },
+        "engine": {
+          "const": "incline.v1",
+          "default": "incline.v1",
+          "title": "Engine",
+          "type": "string"
+        },
+        "initial_speed_m_s": {
+          "default": 0,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Initial Speed M S",
+          "type": "number"
+        },
+        "interventions": {
+          "items": {
+            "$ref": "#/$defs/Change"
+          },
+          "maxItems": 12,
+          "title": "Interventions",
+          "type": "array"
+        },
+        "length_m": {
+          "default": 100,
+          "exclusiveMinimum": 0,
+          "maximum": 10000,
+          "title": "Length M",
+          "type": "number"
+        },
+        "masses_kg": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "title": "Masses Kg",
+          "type": "array"
+        },
+        "question": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Question",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "seed": {
+          "default": 42,
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "maxItems": 10,
+          "title": "Sources",
+          "type": "array"
+        },
+        "step_s": {
+          "default": 0.01,
+          "maximum": 0.1,
+          "minimum": 0.005,
+          "title": "Step S",
+          "type": "number"
+        }
+      },
+      "title": "Incline",
+      "type": "object"
+    },
     "Source": {
       "additionalProperties": false,
       "properties": {
@@ -87,96 +463,12 @@
       "type": "object"
     }
   },
-  "additionalProperties": false,
-  "properties": {
-    "baseline": {
-      "$ref": "#/$defs/Forces"
+  "anyOf": [
+    {
+      "$ref": "#/$defs/Incline"
     },
-    "domain": {
-      "const": "physics.incline",
-      "default": "physics.incline",
-      "title": "Domain",
-      "type": "string"
-    },
-    "duration_s": {
-      "default": 4,
-      "maximum": 30,
-      "minimum": 0.1,
-      "title": "Duration S",
-      "type": "number"
-    },
-    "engine": {
-      "const": "incline.v1",
-      "default": "incline.v1",
-      "title": "Engine",
-      "type": "string"
-    },
-    "initial_speed_m_s": {
-      "default": 0,
-      "maximum": 100,
-      "minimum": 0,
-      "title": "Initial Speed M S",
-      "type": "number"
-    },
-    "interventions": {
-      "items": {
-        "$ref": "#/$defs/Change"
-      },
-      "maxItems": 12,
-      "title": "Interventions",
-      "type": "array"
-    },
-    "length_m": {
-      "default": 100,
-      "exclusiveMinimum": 0,
-      "maximum": 10000,
-      "title": "Length M",
-      "type": "number"
-    },
-    "masses_kg": {
-      "items": {
-        "type": "number"
-      },
-      "maxItems": 6,
-      "minItems": 1,
-      "title": "Masses Kg",
-      "type": "array"
-    },
-    "question": {
-      "default": "",
-      "maxLength": 2000,
-      "title": "Question",
-      "type": "string"
-    },
-    "schema_version": {
-      "const": "1.0",
-      "default": "1.0",
-      "title": "Schema Version",
-      "type": "string"
-    },
-    "seed": {
-      "default": 42,
-      "maximum": 2147483647,
-      "minimum": 0,
-      "title": "Seed",
-      "type": "integer"
-    },
-    "sources": {
-      "items": {
-        "$ref": "#/$defs/Source"
-      },
-      "maxItems": 10,
-      "title": "Sources",
-      "type": "array"
-    },
-    "step_s": {
-      "default": 0.01,
-      "maximum": 0.1,
-      "minimum": 0.005,
-      "title": "Step S",
-      "type": "number"
+    {
+      "$ref": "#/$defs/Hardware"
     }
-  },
-  "title": "Incline",
-  "type": "object"
+  ]
 }

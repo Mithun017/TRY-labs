@@ -20,6 +20,155 @@
         "title": "Change",
         "type": "object"
       },
+      "Device": {
+        "additionalProperties": false,
+        "properties": {
+          "approved": {
+            "default": "unknown",
+            "maxLength": 80,
+            "title": "Approved",
+            "type": "string"
+          },
+          "controller_gb": {
+            "anyOf": [
+              {
+                "maximum": 4096.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Controller Gb"
+          },
+          "cpu": {
+            "default": "unknown",
+            "maxLength": 80,
+            "title": "Cpu",
+            "type": "string"
+          },
+          "ddr": {
+            "default": "unknown",
+            "maxLength": 80,
+            "title": "Ddr",
+            "type": "string"
+          },
+          "firmware_gb": {
+            "anyOf": [
+              {
+                "maximum": 4096.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Firmware Gb"
+          },
+          "gpu": {
+            "default": "unknown",
+            "maxLength": 80,
+            "title": "Gpu",
+            "type": "string"
+          },
+          "installed_gb": {
+            "anyOf": [
+              {
+                "maximum": 4096.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Installed Gb"
+          },
+          "model": {
+            "maxLength": 80,
+            "title": "Model",
+            "type": "string"
+          },
+          "module_gb": {
+            "anyOf": [
+              {
+                "maximum": 4096.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Module Gb"
+          },
+          "slots": {
+            "anyOf": [
+              {
+                "maximum": 8.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slots"
+          },
+          "soldered_gb": {
+            "anyOf": [
+              {
+                "maximum": 4096.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Soldered Gb"
+          },
+          "source": {
+            "default": "Synthetic example",
+            "maxLength": 80,
+            "title": "Source",
+            "type": "string"
+          },
+          "target_gb": {
+            "anyOf": [
+              {
+                "maximum": 4096.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Gb"
+          },
+          "vram_gib": {
+            "anyOf": [
+              {
+                "maximum": 4096.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vram Gib"
+          }
+        },
+        "required": [
+          "model"
+        ],
+        "title": "Device",
+        "type": "object"
+      },
       "Edit": {
         "additionalProperties": false,
         "properties": {
@@ -112,6 +261,131 @@
           }
         },
         "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Hardware": {
+        "additionalProperties": false,
+        "properties": {
+          "batch": {
+            "default": 1,
+            "maximum": 128.0,
+            "minimum": 1.0,
+            "title": "Batch",
+            "type": "integer"
+          },
+          "bits": {
+            "default": 4,
+            "maximum": 32.0,
+            "minimum": 1.0,
+            "title": "Bits",
+            "type": "integer"
+          },
+          "context": {
+            "default": 4096,
+            "maximum": 2000000.0,
+            "minimum": 1.0,
+            "title": "Context",
+            "type": "integer"
+          },
+          "devices": {
+            "items": {
+              "$ref": "#/components/schemas/Device"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Devices",
+            "type": "array"
+          },
+          "domain": {
+            "const": "hardware.memory",
+            "default": "hardware.memory",
+            "title": "Domain",
+            "type": "string"
+          },
+          "engine": {
+            "const": "memory.v1",
+            "default": "memory.v1",
+            "title": "Engine",
+            "type": "string"
+          },
+          "head_dim": {
+            "default": 128,
+            "maximum": 1024.0,
+            "minimum": 1.0,
+            "title": "Head Dim",
+            "type": "integer"
+          },
+          "kv_heads": {
+            "default": 8,
+            "maximum": 256.0,
+            "minimum": 1.0,
+            "title": "Kv Heads",
+            "type": "integer"
+          },
+          "layers": {
+            "default": 32,
+            "maximum": 512.0,
+            "minimum": 1.0,
+            "title": "Layers",
+            "type": "integer"
+          },
+          "os_gib": {
+            "default": 4,
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Os Gib",
+            "type": "number"
+          },
+          "parameters_b": {
+            "default": 7,
+            "exclusiveMinimum": 0.0,
+            "maximum": 5000.0,
+            "title": "Parameters B",
+            "type": "number"
+          },
+          "question": {
+            "default": "",
+            "maxLength": 2000,
+            "title": "Question",
+            "type": "string"
+          },
+          "runtime_gib": {
+            "default": 2,
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Runtime Gib",
+            "type": "number"
+          },
+          "schema_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "seed": {
+            "default": 42,
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "maxItems": 10,
+            "title": "Sources",
+            "type": "array"
+          },
+          "target_gb": {
+            "default": 40,
+            "maximum": 4096.0,
+            "minimum": 1.0,
+            "title": "Target Gb",
+            "type": "integer"
+          }
+        },
+        "title": "Hardware",
         "type": "object"
       },
       "Incline": {
@@ -279,7 +553,15 @@
             "type": "string"
           },
           "spec": {
-            "$ref": "#/components/schemas/Incline"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Incline"
+              },
+              {
+                "$ref": "#/components/schemas/Hardware"
+              }
+            ],
+            "title": "Spec"
           }
         },
         "required": [
@@ -372,7 +654,15 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Incline"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Incline"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Hardware"
+                    }
+                  ],
+                  "title": "Response Compile Spec Api V1 Experiments Compile Post"
                 }
               }
             },
@@ -390,6 +680,22 @@
           }
         },
         "summary": "Compile Spec"
+      }
+    },
+    "/api/v1/providers": {
+      "get": {
+        "operationId": "provider_status_api_v1_providers_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Provider Status"
       }
     },
     "/api/v1/runs": {
@@ -688,6 +994,80 @@
           }
         },
         "summary": "Fork"
+      }
+    },
+    "/api/v1/suggest": {
+      "post": {
+        "operationId": "suggestion_api_v1_suggest_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Prompt"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Suggestion"
+      }
+    },
+    "/api/v1/transcribe": {
+      "post": {
+        "operationId": "transcribe_api_v1_transcribe_post",
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "contentMediaType": "application/octet-stream",
+                "title": "Raw",
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Transcribe"
       }
     },
     "/health/live": {

@@ -18,3 +18,4 @@ Run npm run lint, uv run pytest, uv run ruff check chronos scripts tests and uv 
 [Architecture](docs/ARCHITECTURE.md) · [Build brief](docs/BUILD_BRIEF.txt) · [Evidence](evidence-pack/CODEX_EVIDENCE_PACK.md) · [Model](docs/CONTRACT.md)
 ## Multi-page UI
 Use the theme switch in the header. Workspace, Review, Studio, Library and Settings each load a separate document. Bookmark a studio URL in the same workspace.
+[OCR, speech, optional NVIDIA and memory models](docs/MEDIA.md)

@@ -3,11 +3,12 @@ import re
 from pydantic import Field, TypeAdapter
 
 from chronos.contracts import Source, Strict
+from chronos.plugins.hardware import Hardware, Memory, hardware
 from chronos.plugins.physics import Change, Incline, Physics
 
-PLUGINS = [Physics()]
+PLUGINS = [Physics(), Memory()]
 REGISTRY = {p.model().domain: p for p in PLUGINS}
-CES = Incline
+CES = Incline | Hardware
 adapter = TypeAdapter(CES)
 
 
@@ -18,6 +19,8 @@ class Prompt(Strict):
 
 def compile_question(q):
     text = q.question.lower().strip()
+    if q.sources or re.search(r"laptop|memory|ram\b|gigabyte|\bgb\b|model:", text):
+        return hardware(q)
     if re.search(r"ramp|block|gravity|incline|friction", text):
         s = Incline(question=q.question, sources=q.sources)
         if "halve gravity" in text or "half gravity" in text:

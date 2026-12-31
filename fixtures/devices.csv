@@ -1,0 +1,5 @@
+Model,Processor,Graphics,Video,Installed,Soldered,Slots,Type,Controller,Firmware,Module,Layout
+Atlas,Demo CPU,Demo GPU,4,16,8,1,DDR5,64,40,32,32
+Birch,Demo CPU,Demo GPU,4,16,0,2,DDR5,64,32,16,16+16
+Cedar,Demo CPU,Demo GPU,4,16,0,2,DDR5,64,64,32,8+32
+Delta,Demo CPU,Demo GPU,4,16,0,2,DDR5,64,64,unknown,unknown

@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Provider Status */
+        get: operations["provider_status_api_v1_providers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs": {
         parameters: {
             query?: never;
@@ -126,6 +143,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/suggest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Suggestion */
+        post: operations["suggestion_api_v1_suggest_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transcribe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Transcribe */
+        post: operations["transcribe_api_v1_transcribe_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health/live": {
         parameters: {
             query?: never;
@@ -170,6 +221,52 @@ export interface components {
             at_s: number;
             forces: components["schemas"]["Forces"];
         };
+        /** Device */
+        Device: {
+            /**
+             * Approved
+             * @default unknown
+             */
+            approved: string;
+            /** Controller Gb */
+            controller_gb?: number | null;
+            /**
+             * Cpu
+             * @default unknown
+             */
+            cpu: string;
+            /**
+             * Ddr
+             * @default unknown
+             */
+            ddr: string;
+            /** Firmware Gb */
+            firmware_gb?: number | null;
+            /**
+             * Gpu
+             * @default unknown
+             */
+            gpu: string;
+            /** Installed Gb */
+            installed_gb?: number | null;
+            /** Model */
+            model: string;
+            /** Module Gb */
+            module_gb?: number | null;
+            /** Slots */
+            slots?: number | null;
+            /** Soldered Gb */
+            soldered_gb?: number | null;
+            /**
+             * Source
+             * @default Synthetic example
+             */
+            source: string;
+            /** Target Gb */
+            target_gb?: number | null;
+            /** Vram Gib */
+            vram_gib?: number | null;
+        };
         /** Edit */
         Edit: {
             /** Archived */
@@ -212,6 +309,91 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** Hardware */
+        Hardware: {
+            /**
+             * Batch
+             * @default 1
+             */
+            batch: number;
+            /**
+             * Bits
+             * @default 4
+             */
+            bits: number;
+            /**
+             * Context
+             * @default 4096
+             */
+            context: number;
+            /** Devices */
+            devices?: components["schemas"]["Device"][];
+            /**
+             * Domain
+             * @default hardware.memory
+             * @constant
+             */
+            domain: "hardware.memory";
+            /**
+             * Engine
+             * @default memory.v1
+             * @constant
+             */
+            engine: "memory.v1";
+            /**
+             * Head Dim
+             * @default 128
+             */
+            head_dim: number;
+            /**
+             * Kv Heads
+             * @default 8
+             */
+            kv_heads: number;
+            /**
+             * Layers
+             * @default 32
+             */
+            layers: number;
+            /**
+             * Os Gib
+             * @default 4
+             */
+            os_gib: number;
+            /**
+             * Parameters B
+             * @default 7
+             */
+            parameters_b: number;
+            /**
+             * Question
+             * @default
+             */
+            question: string;
+            /**
+             * Runtime Gib
+             * @default 2
+             */
+            runtime_gib: number;
+            /**
+             * Schema Version
+             * @default 1.0
+             * @constant
+             */
+            schema_version: "1.0";
+            /**
+             * Seed
+             * @default 42
+             */
+            seed: number;
+            /** Sources */
+            sources?: components["schemas"]["Source"][];
+            /**
+             * Target Gb
+             * @default 40
+             */
+            target_gb: number;
         };
         /** Incline */
         Incline: {
@@ -298,7 +480,8 @@ export interface components {
             key: string;
             /** Name */
             name: string;
-            spec: components["schemas"]["Incline"];
+            /** Spec */
+            spec: components["schemas"]["Incline"] | components["schemas"]["Hardware"];
         };
         /** ValidationError */
         ValidationError: {
@@ -361,7 +544,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Incline"];
+                    "application/json": components["schemas"]["Incline"] | components["schemas"]["Hardware"];
                 };
             };
             /** @description Validation Error */
@@ -371,6 +554,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    provider_status_api_v1_providers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
         };
@@ -606,6 +809,72 @@ export interface operations {
         responses: {
             /** @description Successful Response */
             202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    suggestion_api_v1_suggest_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Prompt"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    transcribe_api_v1_transcribe_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": string;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };

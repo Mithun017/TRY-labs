@@ -1,4 +1,5 @@
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -8,7 +9,7 @@ import urllib.request
 from contextlib import contextmanager
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 
 @contextmanager
@@ -54,8 +55,13 @@ def smoke():
         p = browser.new_page()
         p.set_default_timeout(12000)
         errors = []
-        p.on("pageerror", lambda e: errors.append(str(e)))
-        p.on("console", lambda e: errors.append(e.text) if e.type in ["error", "warning"] else None)
+        p.on("pageerror", lambda e: (print(str(e)), errors.append(str(e))))
+        p.on(
+            "console",
+            lambda e: (
+                (print(e.text), errors.append(e.text)) if e.type in ["error", "warning"] else None
+            ),
+        )
 
         def views(name):
             for w, h in [(390, 844), (768, 1024), (1920, 1080), (1440, 900)]:
@@ -104,6 +110,42 @@ def smoke():
         )
         p.click("#run")
         p.wait_for_selector("#tick")
+        p.click("#home")
+        p.set_input_files("#files", [str(f) for f in sorted(Path("fixtures").glob("*.png"))])
+        p.wait_for_selector("#chips details:nth-child(4)", timeout=45000)
+        if (dest / "speech.wav").exists():
+            p.set_input_files("#files", dest / "speech.wav")
+            expect(p.locator("#question")).to_have_value(re.compile(".*forty.*"), timeout=20000)
+        else:
+            p.fill("#question", "What if I put 40 GB in each laptop?")
+        p.click("#compile")
+        p.wait_for_selector("#target_gb")
+        import json
+
+        from chronos.plugins.hardware import COLUMNS, devices
+
+        raw = json.loads(p.locator("#raw").input_value())
+        assert raw["target_gb"] == 40
+        assert len(raw["devices"]) == 4
+        for actual, expected in zip(raw["devices"], devices(), strict=True):
+            for k in COLUMNS.values():
+                assert actual[k] == getattr(expected, k), (k, actual[k])
+        print("OCR matched 48 of 48 fields")
+        p.click("#run")
+        p.wait_for_selector("#view table")
+        statuses = p.locator("#view tbody td:nth-child(4)").all_text_contents()
+        print(statuses)
+        assert statuses == ["feasible", "rejected", "feasible", "unresolved"]
+        p.screenshot(path=dest / "hardware.png", full_page=True)
+        p.click("#edit")
+        p.locator(".device summary").nth(3).click()
+        p.fill('[id="3-module_gb"]', "32")
+        p.fill('[id="3-approved"]', "8+32")
+        p.click("#run")
+        p.wait_for_selector("#view table")
+        assert p.locator("#view tbody td:nth-child(4)").all_text_contents() == statuses[:3] + [
+            "feasible"
+        ]
         assert not errors, errors
         print("Browser smoke passed", browser.version)
         browser.close()

@@ -1,9 +1,11 @@
+import {connect} from "./media.js"
 import {arrow,cover,orbit,repeats,icon} from "./art.js"
 import type {components} from "./api"
 type Physics=components["schemas"]["Incline"]
 type Forces=components["schemas"]["Forces"]
 type Source=components["schemas"]["Source"]
-type Spec=Physics
+type Hardware=components["schemas"]["Hardware"]
+type Spec=Physics|Hardware
 type RecordRow=Record<string,string|number>
 type Metric={name:string,value:number|string,unit:string,method:string,category:string}
 type Output={metrics:Metric[],rows:RecordRow[],notes:string[],checks:string[]}
@@ -11,7 +13,7 @@ type Entry={name:string,state:string,id:string,created:string,parent:string|null
 type Run=Entry & {spec:Spec,result:Output,digest:string,events:{created:string,state:string,detail:string}[]}
 type Manifest={domain:string,defaults:Spec,assumptions:string[],metrics:string[],estimate:string,calibration:string}
 let engines:Manifest[]=[],entries:Entry[]=[],sources:Source[]=[],generation=0,stop=()=>{}
-const labels=[["Inclined plane","Physics","Change gravity or remove friction mid-slide."]]
+const labels=[["Inclined plane","Physics","Change gravity or remove friction mid-slide."],["Memory compatibility","Hardware","Check four laptops against a RAM target."]]
 const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
 const main=$("main"),dialog=document.querySelector("dialog")!,article=document.querySelector("article")!
 const esc=(v:unknown)=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")
@@ -39,14 +41,18 @@ async function refresh(){entries=await api<Entry[]>("runs")}
 async function home(){
 const g=generation
 await refresh();if(g!==generation)return
-render('<div class="wrap"><div class="hero">'+orbit+'<div class="kicker">Counterfactual simulation studio</div><h1>Experiment workspace</h1><p>Describe a change, verify the inputs and compare outcomes.</p></div><section class="glass composer"><textarea id="question" aria-label="Experiment question" placeholder="What if I halve gravity on a ramp with three blocks?"></textarea><div class="row" id="chips"></div><div class="toolbar"><div class="row">'+button("attach",icon("M20 12 11 21a6 6 0 0 1-8-8L14 2a4 4 0 0 1 6 6L9 19a2 2 0 0 1-3-3L16 6")+" Attach")+button("voice",icon("M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M8 22h8")+" Voice")+'</div>'+button("compile","Review experiment "+arrow,"primary")+'</div><input id="files" type="file" hidden multiple accept=".json,.txt"></section><div class="toolbar section"><h2>Reference experiments</h2>'+(localStorage.getItem(draft)?button("resume","Resume draft"):'<small>Editable examples</small>')+'</div><div class="examples">'+engines.map((m,i)=>'<button class="example" id="example'+i+'">'+cover(i)+'<div><span class="kicker">'+labels[i][1]+'</span><strong>'+labels[i][0]+' <span class="right">↗</span></strong><small>'+labels[i][2]+'</small></div></button>').join("")+'</div><div class="toolbar section"><h2>Recent runs</h2>'+button("all","View library →","plain")+'</div><section id="list"></section></div>',"home")
+render('<div class="wrap"><div class="hero">'+orbit+'<div class="kicker">Counterfactual simulation studio</div><h1>Experiment workspace</h1><p>Describe a change, verify the inputs and compare outcomes.</p></div><section class="glass composer"><textarea id="question" aria-label="Experiment question" placeholder="What if I halve gravity on a ramp with three blocks?"></textarea><div class="row" id="chips"></div><div class="toolbar"><div class="row">'+button("attach",icon("M20 12 11 21a6 6 0 0 1-8-8L14 2a4 4 0 0 1 6 6L9 19a2 2 0 0 1-3-3L16 6")+" Attach")+button("voice",icon("M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M8 22h8")+" Voice")+'</div>'+button("compile","Review experiment "+arrow,"primary")+'</div><input id="files" type="file" hidden multiple accept=".png,.json,.txt,.csv,audio/*"></section><div class="toolbar section"><h2>Reference experiments</h2>'+(localStorage.getItem(draft)?button("resume","Resume draft"):'<small>Editable examples</small>')+'</div><div class="examples">'+engines.map((m,i)=>'<button class="example" id="example'+i+'">'+cover(i)+'<div><span class="kicker">'+labels[i][1]+'</span><strong>'+labels[i][0]+' <span class="right">↗</span></strong><small>'+labels[i][2]+'</small></div></button>').join("")+'</div><div class="toolbar section"><h2>Recent runs</h2>'+button("all","View library →","plain")+'</div><section id="list"></section></div>',"home")
 const q=$<HTMLTextAreaElement>("question")
 q.value=localStorage.getItem("question")||""
 q.oninput=()=>localStorage.setItem("question",q.value)
 on("compile",async()=>{const n=generation;const s=await api<Spec>("experiments/compile",{question:q.value,sources});if(n===generation)review(s)})
 on("attach",()=>$("files").click())
-on("voice",()=>modal("<h2>Voice input</h2><p>Speech recognition is unavailable in this build. Type your question instead.</p>"))
-$<HTMLInputElement>("files").onchange=async()=>{try{for(const f of $<HTMLInputElement>("files").files||[]){if(f.size>95000)throw Error("File exceeds 95 KB");const data=await f.text();if(f.name.endsWith(".json")){const s=JSON.parse(data);if(!engine(s)||s.schema_version!=="1.0")throw Error("Choose a CES 1.0 file");review(s)}else{q.value=data;q.dispatchEvent(new Event("input"))}}}catch(e){error(e)}}
+api<{nim:boolean}>("providers").then(status=>{
+if(status.nim){
+$("voice").insertAdjacentHTML("afterend",button("nim","NVIDIA"))
+on("nim",async()=>{const original=q.value;if(confirm("Send only this text to NVIDIA for rewriting?\n"+original)){const r=await api<{text:string}>("suggest",{question:original});if(q.value===original&&confirm("Use this suggestion?\n"+r.text))q.value=r.text}})
+}}).catch(error)
+connect(sources,data=>review(data as Spec),error)
 if($("resume"))on("resume",()=>review(JSON.parse(localStorage.getItem(draft)!)))
 on("all",()=>location.assign("/library"))
 engines.forEach((m,i)=>on("example"+i,()=>review(structuredClone(m.defaults))))
@@ -79,6 +85,14 @@ function review(s:Spec){if(!engine(s)||s.schema_version!=="1.0")throw Error("Uns
 function renderReview(s:Spec){
 const m=engine(s)
 let fields="",read=()=>{}
+if(s.domain==="hardware.memory"){
+const keys=["target_gb","parameters_b","bits","layers","kv_heads","head_dim","context","batch","os_gib","runtime_gib"] as const
+fields=keys.map(k=>field(k,title(k),s[k])).join("")
+const deviceKeys=["model","cpu","gpu","installed_gb","vram_gib","soldered_gb","slots","ddr","controller_gb","firmware_gb","module_gb","approved","target_gb"] as const
+const numeric=(k:string)=>k.endsWith("gb")||k.endsWith("gib")||k==="slots"
+fields+=s.devices!.map((d,i)=>'<details class="device"><summary>'+esc(d.model)+' · '+esc(d.source)+'</summary><p>Check every extracted value. Leave unknown numbers blank. Layout uses module sizes such as 8+32. Per-device targets override the shared value.</p><div class="fields">'+deviceKeys.map(k=>field(i+"-"+k,title(k),d[k]??"",numeric(k)?"number":"text")).join("")+'</div></details>').join("")
+read=()=>{keys.forEach(k=>s[k]=Number(value(k).value));s.devices!.forEach((d,i)=>deviceKeys.forEach(k=>{const v=value(i+"-"+k).value;Object.assign(d,{[k]:numeric(k)?(v?Number(v):null):v})}))}
+}
 if(s.domain==="physics.incline"){
 fields=forces(s.baseline!)+field("mass","Block masses · kg, comma separated",s.masses_kg,"text")+field("length","Ramp length · m",s.length_m)+field("speed","Initial speed · m/s",s.initial_speed_m_s)+field("duration","Duration · s",s.duration_s)+field("step","Time step · s",s.step_s)
 read=()=>{s.baseline=readForces();s.length_m=+value("length").value;s.masses_kg=value("mass").value.split(",").map(Number);s.initial_speed_m_s=+value("speed").value;s.duration_s=+value("duration").value;s.step_s=+value("step").value}
@@ -88,7 +102,7 @@ saveDraft(s)
 $("fields").oninput=()=>{read();saveDraft(s);value("raw").value=JSON.stringify(s,null,2)}
 on("apply",()=>review(JSON.parse(value("raw").value)))
 on("run",async()=>{
-if([...main.querySelectorAll<HTMLInputElement>("input")].some(e=>!e.value.trim()))throw Error("Fill all fields")
+if([...main.querySelectorAll<HTMLInputElement>("input")].some(e=>!e.closest(".device")&&!e.value.trim()))throw Error("Fill all fields")
 read();saveDraft(s);await submit("runs",{spec:s,name:value("name").value},"run")
 })
 }
@@ -178,8 +192,9 @@ $("tick").oninput=()=>{pause();index=+value("tick").value;draw()}
 on("rewind",()=>{pause();index=Math.min(last,Math.round(1/s.step_s));draw()})
 stop=pause;graph()
 }
-function settings(){
-render('<div class="wrap"><h1>Settings</h1><div class="grid"><section class="box"><h2>Local workspace</h2><p>Loopback only. The database retains your saved runs on this computer. Use Library to delete them. Clearing the draft removes browser inputs.</p>'+button("clear","Clear draft")+'<h2 class="section">Appearance</h2>'+button("opaque","Toggle transparency")+'</section><div class="box"><h2>Installed engines</h2>'+engines.map(e=>'<p>'+esc(e.domain)+' · '+esc(e.calibration)+'</p>').join("")+'</div></div></div>',"settings")
+async function settings(){
+const status=await api<{speech:boolean,nim:boolean}>("providers")
+render('<div class="wrap"><h1>Settings</h1><div class="grid"><section class="box"><h2>Local workspace</h2><p>Loopback only. The database retains your saved runs on this computer. Use Library to delete them. Clearing the draft removes browser inputs.</p>'+button("clear","Clear draft")+'<h2 class="section">Appearance</h2>'+button("opaque","Toggle transparency")+'</section><div class="box"><h2>Local speech · '+(status.speech?"installed":"optional")+'</h2><p>Run uv sync --extra speech and uv run --extra speech python -m scripts.speech_setup, then start with --extra speech.</p><p>NVIDIA text assistant · '+(status.nim?"configured":"disabled")+'</p><h2>Installed engines</h2>'+engines.map(e=>'<p>'+esc(e.domain)+' · '+esc(e.calibration)+'</p>').join("")+'</div></div></div>',"settings")
 on("clear",()=>{localStorage.removeItem(draft);localStorage.removeItem("question");sources=[];location.assign("/")})
 on("opaque",()=>localStorage.setItem("opaque",String(document.body.classList.toggle("opaque"))))}
 function themeLabel(){$("theme").textContent=document.documentElement.dataset.theme==="light"?"Dark mode":"Light mode"}

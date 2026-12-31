@@ -1,6 +1,6 @@
 # CHRONOS · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2026-12-31T10:11:23.849296Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine#readme).
+Manual project evidence through 2026-12-31T10:14:31.085128Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine#readme).
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
 ## Lifecycle
 Stage | Recorded actions | Latest summary
@@ -8,20 +8,20 @@ Stage | Recorded actions | Latest summary
 [Understand](stages/Understand.md) | 1 | User requested execution of all 17 sections through release. Empty public checkout confirmed. Opened manual evidence capture.
 [Plan](stages/Plan.md) | 1 | Owner supplied workshop date and personal target. Reviewed architecture before mapping eight tasks. Git fetch confirmed bootstrap on main.
 [Build](stages/Build.md) | 7 | Checkpoint recorded. See associated test events for scope.
-[Test](stages/Test.md) | 2 | Checkpoint recorded. See associated test events for scope.
+[Test](stages/Test.md) | 4 | Checkpoint recorded. See associated test events for scope.
 [Review](stages/Review.md) | 2 | Checkpoint recorded. See associated test events for scope.
 [Document](stages/Document.md) | 0 | Pending
 [Ship](stages/Ship.md) | 0 | Pending
 [Automate](stages/Automate.md) | 0 | Pending
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 13 records
-- effort_reported · unknown · 0 keyed values across 13 records
-- input_tokens · unknown · 0 keyed values across 13 records
-- cached_input_tokens · unknown · 0 keyed values across 13 records
-- output_tokens · unknown · 0 keyed values across 13 records
-- reasoning_tokens · unknown · 0 keyed values across 13 records
-- total_tokens_reported · unknown · 0 keyed values across 13 records
+- model_reported · unknown · 0 keyed values across 15 records
+- effort_reported · unknown · 0 keyed values across 15 records
+- input_tokens · unknown · 0 keyed values across 15 records
+- cached_input_tokens · unknown · 0 keyed values across 15 records
+- output_tokens · unknown · 0 keyed values across 15 records
+- reasoning_tokens · unknown · 0 keyed values across 15 records
+- total_tokens_reported · unknown · 0 keyed values across 15 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -94,6 +94,21 @@ All passed at 390, 768, 1440 and 1920 widths. Physics commit fetched on main.
 
 Checkpoint recorded. See associated test events for scope.
 [78bcac83a](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine/commit/78bcac83aa99f2aa2678cbd2ca6138f2f6eb6b08)
+
+### [CHR-004](tasks/CHR-004.md) · Test · [2026-12-31T10:14:30.653387Z](events/7c0b31f614ed41b09d9e61b1d59cb517.json)
+
+Added a four-device estimator, local English OCR, optional Vosk speech and consent-gated NVIDIA question rewriting. Correcting Delta alone changed its decision.
+Cedar OCR returned a semicolon separator. Browser CSP also blocked a test expression.
+Accepted label punctuation and changed the test to a locator assertion without changing CSP.
+pytest -q and scripts.e2e in Edge 159. Four synthetic PNG files plus 16 kHz SAPI audio through Vosk.
+10 tests passed, 0 failures or skips. 48/48 labeled fields matched. Speech yielded forty gigabytes in each laptop, normalized to 40 GB. Two feasible, one rejected, one unresolved.
+Live microphone, noisy speech, rotated or blurry images and hosted NIM unverified. Text rewriting only.
+[Proof](artifacts/hardware.png)
+
+### [CHR-004](tasks/CHR-004.md) · Test · [2026-12-31T10:14:31.085128Z](events/22a017c1971541749707cfba3226b13c.json)
+
+Checkpoint recorded. See associated test events for scope.
+[27bab9e7f](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine/commit/27bab9e7f85dbf11151c98747dd2b615535c4a28)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.

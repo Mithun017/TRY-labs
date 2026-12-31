@@ -7,13 +7,13 @@ import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import Body, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import Field
 
-from chronos import store
+from chronos import providers, store
 from chronos.contracts import Strict
 from chronos.plugins.physics import Change, Incline
 from chronos.registry import CES, REGISTRY, Prompt, compile_question
@@ -63,7 +63,11 @@ async def scope(req: Request, next_call):
         if req.headers.get("x-chronos") != "1":
             return problem(403, "Missing local client header")
         length = req.headers.get("content-length", "0")
-        if "transfer-encoding" in req.headers or not length.isdigit() or int(length) > 100000:
+        if (
+            "transfer-encoding" in req.headers
+            or not length.isdigit()
+            or int(length) > (960000 if req.url.path == "/api/v1/transcribe" else 100000)
+        ):
             return problem(413, "Limit 100 KB")
     token = req.cookies.get("workspace", "")
     fresh = not re.fullmatch("[a-f0-9]{64}", token)
@@ -82,7 +86,7 @@ async def scope(req: Request, next_call):
         {
             "Cache-Control": "no-store",
             "X-Content-Type-Options": "nosniff",
-            "Content-Security-Policy": "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'",
+            "Content-Security-Policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'",
         }
     )
     return resp
@@ -100,6 +104,21 @@ def ready():
         if not row or time.time() - row[0] > 95:
             return problem(503, "Start the worker")
     return {"ready": True}
+
+
+@app.get(base + "/providers")
+def provider_status():
+    return providers.status()
+
+
+@app.post(base + "/transcribe")
+def transcribe(raw: bytes = Body(media_type="application/octet-stream")):
+    return providers.recognize(raw)
+
+
+@app.post(base + "/suggest")
+def suggestion(q: Prompt):
+    return providers.suggest(q.question)
 
 
 @app.get(base + "/capabilities")
