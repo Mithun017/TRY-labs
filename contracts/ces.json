@@ -1,0 +1,182 @@
+{
+  "$defs": {
+    "Change": {
+      "additionalProperties": false,
+      "properties": {
+        "at_s": {
+          "minimum": 0,
+          "title": "At S",
+          "type": "number"
+        },
+        "forces": {
+          "$ref": "#/$defs/Forces"
+        }
+      },
+      "required": [
+        "at_s",
+        "forces"
+      ],
+      "title": "Change",
+      "type": "object"
+    },
+    "Forces": {
+      "additionalProperties": false,
+      "properties": {
+        "angle_deg": {
+          "default": 30,
+          "maximum": 90,
+          "minimum": 0,
+          "title": "Angle Deg",
+          "type": "number"
+        },
+        "gravity_m_s2": {
+          "default": 9.81,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Gravity M S2",
+          "type": "number"
+        },
+        "mu_kinetic": {
+          "default": 0.25,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Mu Kinetic",
+          "type": "number"
+        },
+        "mu_static": {
+          "default": 0.35,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Mu Static",
+          "type": "number"
+        }
+      },
+      "title": "Forces",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "maxLength": 64,
+          "title": "Method",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "title": "Name",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 4096,
+          "title": "Text",
+          "type": "string"
+        },
+        "verified": {
+          "default": false,
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "text",
+        "method"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "baseline": {
+      "$ref": "#/$defs/Forces"
+    },
+    "domain": {
+      "const": "physics.incline",
+      "default": "physics.incline",
+      "title": "Domain",
+      "type": "string"
+    },
+    "duration_s": {
+      "default": 4,
+      "maximum": 30,
+      "minimum": 0.1,
+      "title": "Duration S",
+      "type": "number"
+    },
+    "engine": {
+      "const": "incline.v1",
+      "default": "incline.v1",
+      "title": "Engine",
+      "type": "string"
+    },
+    "initial_speed_m_s": {
+      "default": 0,
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Initial Speed M S",
+      "type": "number"
+    },
+    "interventions": {
+      "items": {
+        "$ref": "#/$defs/Change"
+      },
+      "maxItems": 12,
+      "title": "Interventions",
+      "type": "array"
+    },
+    "length_m": {
+      "default": 100,
+      "exclusiveMinimum": 0,
+      "maximum": 10000,
+      "title": "Length M",
+      "type": "number"
+    },
+    "masses_kg": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 6,
+      "minItems": 1,
+      "title": "Masses Kg",
+      "type": "array"
+    },
+    "question": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Question",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "seed": {
+      "default": 42,
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "maxItems": 10,
+      "title": "Sources",
+      "type": "array"
+    },
+    "step_s": {
+      "default": 0.01,
+      "maximum": 0.1,
+      "minimum": 0.005,
+      "title": "Step S",
+      "type": "number"
+    }
+  },
+  "title": "Incline",
+  "type": "object"
+}

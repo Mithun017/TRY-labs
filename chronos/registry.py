@@ -1,0 +1,48 @@
+import re
+
+from pydantic import Field, TypeAdapter
+
+from chronos.contracts import Source, Strict
+from chronos.plugins.physics import Change, Incline, Physics
+
+PLUGINS = [Physics()]
+REGISTRY = {p.model().domain: p for p in PLUGINS}
+CES = Incline
+adapter = TypeAdapter(CES)
+
+
+class Prompt(Strict):
+    question: str = Field(max_length=2000)
+    sources: list[Source] = Field(default_factory=list, max_length=10)
+
+
+def compile_question(q):
+    text = q.question.lower().strip()
+    if re.search(r"ramp|block|gravity|incline|friction", text):
+        s = Incline(question=q.question, sources=q.sources)
+        if "halve gravity" in text or "half gravity" in text:
+            s.baseline.gravity_m_s2 /= 2
+        for key, pattern in [
+            ("angle_deg", r"(\d+(?:\.\d+)?)\s*(?:°|deg)"),
+            ("gravity_m_s2", r"gravity\s*(?:to|=|of)?\s*(\d+(?:\.\d+)?)"),
+        ]:
+            if m := re.search(pattern, text):
+                setattr(s.baseline, key, float(m[1]))
+        if m := re.search(r"(\d+|one|two|three|four|five|six)\s+blocks?", text):
+            n = m[1]
+            count = (
+                int(n)
+                if n.isdigit()
+                else ["zero", "one", "two", "three", "four", "five", "six"].index(n)
+            )
+            if count < 1 or count > 6:
+                raise ValueError("Choose one to six blocks")
+            s.masses_kg = [float(i + 1) for i in range(count)]
+        if "frictionless" in text or "remove friction" in text or "zero friction" in text:
+            f = s.baseline.model_copy(update={"mu_static": 0.0, "mu_kinetic": 0.0})
+            if m := re.search(r"(\d+(?:\.\d+)?|one)\s*(?:seconds?|s\b)", text):
+                s.interventions = [Change(at_s=1.0 if m[1] == "one" else float(m[1]), forces=f)]
+            else:
+                s.baseline = f
+        return Incline.model_validate(s.model_dump())
+    raise ValueError("Unsupported question. Choose an installed example or describe a ramp.")

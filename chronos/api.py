@@ -1,0 +1,232 @@
+import asyncio
+import json
+import os
+import re
+import secrets
+import time
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import Field
+
+from chronos import store
+from chronos.contracts import Strict
+from chronos.plugins.physics import Change, Incline
+from chronos.registry import CES, REGISTRY, Prompt, compile_question
+
+
+@asynccontextmanager
+async def life(app):
+    if os.getenv("CHRONOS_MODE", "local") != "local":
+        raise RuntimeError("Hosted mode disabled")
+    store.init()
+    yield
+
+
+app = FastAPI(lifespan=life, version="1.0.0", title="CHRONOS", docs_url=None, redoc_url=None)
+base = "/api/v1"
+
+
+def problem(status, message, field=None):
+    return JSONResponse(
+        {
+            "code": f"local_{status}",
+            "message": message,
+            "field": field,
+            "correlation_id": secrets.token_hex(8),
+            "retryable": status >= 500,
+            "recovery": "Check fields or reload the saved run",
+        },
+        status_code=status,
+    )
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid(req, exc):
+    err = exc.errors()[0]
+    return problem(422, err["msg"], ".".join(map(str, err["loc"])))
+
+
+@app.middleware("http")
+async def scope(req: Request, next_call):
+    host = req.headers.get("host", "")
+    if (
+        not re.fullmatch(r"(localhost|127\.0\.0\.1|testserver)(:\d{1,5})?", host)
+        or req.headers.get("origin", f"http://{host}") != f"http://{host}"
+    ):
+        return problem(403, "Loopback only")
+    if req.method != "GET":
+        if req.headers.get("x-chronos") != "1":
+            return problem(403, "Missing local client header")
+        length = req.headers.get("content-length", "0")
+        if "transfer-encoding" in req.headers or not length.isdigit() or int(length) > 100000:
+            return problem(413, "Limit 100 KB")
+    token = req.cookies.get("workspace", "")
+    fresh = not re.fullmatch("[a-f0-9]{64}", token)
+    if fresh:
+        token = secrets.token_hex(32)
+    req.state.owner = store.digest(token)
+    try:
+        resp = await next_call(req)
+    except LookupError as exc:
+        return problem(404, str(exc))
+    except ValueError as exc:
+        return problem(422, str(exc).splitlines()[0])
+    if fresh:
+        resp.set_cookie("workspace", token, httponly=True, samesite="strict", max_age=2592000)
+    resp.headers.update(
+        {
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+            "Content-Security-Policy": "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'",
+        }
+    )
+    return resp
+
+
+@app.get("/health/live")
+def live():
+    return {"live": True}
+
+
+@app.get("/health/ready")
+def ready():
+    with store.transaction() as db:
+        row = db.execute("select seen from heartbeat").fetchone()
+        if not row or time.time() - row[0] > 95:
+            return problem(503, "Start the worker")
+    return {"ready": True}
+
+
+@app.get(base + "/capabilities")
+def capabilities():
+    return [p.manifest() for p in REGISTRY.values()]
+
+
+@app.post(base + "/experiments/compile")
+def compile_spec(q: Prompt) -> CES:
+    return compile_question(q)
+
+
+class Submit(Strict):
+    name: str = Field(min_length=1, max_length=80)
+    key: str = Field(min_length=8, max_length=80)
+    spec: CES
+
+
+@app.post(base + "/runs", status_code=202)
+def submit(req: Request, b: Submit):
+    return {"id": store.enqueue(req.state.owner, b.name, b.key, b.spec)}
+
+
+@app.get(base + "/runs")
+def library(req: Request):
+    with store.transaction() as db:
+        return [
+            dict(r)
+            for r in db.execute(
+                "select id,name,state,created,parent,archived,version,json_extract(spec,'$.domain') domain from runs where owner=? order by created desc",
+                (req.state.owner,),
+            )
+        ]
+
+
+def load(req, rid):
+    with store.transaction() as db:
+        row = dict(store.owned(db, req.state.owner, rid))
+        row["events"] = [
+            dict(e) for e in db.execute("select * from events where run=? order by seq", (rid,))
+        ]
+    for k in ("spec", "result"):
+        row[k] = json.loads(row[k] or "null")
+    for k in ("owner", "request_key", "lease"):
+        del row[k]
+    return row
+
+
+@app.get(base + "/runs/{rid}")
+def get(req: Request, rid: str):
+    return load(req, rid)
+
+
+@app.get(base + "/runs/{rid}/events")
+async def stream(req: Request, rid: str, after: int = 0):
+    owner = req.state.owner
+    with store.transaction() as db:
+        store.owned(db, owner, rid)
+
+    async def gen(seq):
+        while not await req.is_disconnected():
+            with store.transaction() as db:
+                rows = db.execute(
+                    "select * from events where run=? and seq>? order by seq", (rid, seq)
+                ).fetchall()
+                state = db.execute("select state from runs where id=?", (rid,)).fetchone()
+            for r in rows:
+                seq = r["seq"]
+                yield f"id: {seq}\ndata: {json.dumps(dict(r))}\n\n"
+            if not state or state[0] in ("cancelled", "succeeded", "failed"):
+                return
+            await asyncio.sleep(0.25)
+
+    return StreamingResponse(
+        gen(int(req.headers.get("last-event-id", after))), media_type="text/event-stream"
+    )
+
+
+class Fork(Strict):
+    key: str = Field(min_length=8, max_length=80)
+    change: Change
+
+
+@app.post(base + "/runs/{rid}/fork", status_code=202)
+def fork(req: Request, rid: str, b: Fork):
+    r = load(req, rid)
+    if r["state"] != "succeeded" or r["spec"]["domain"] != "physics.incline":
+        raise ValueError("Select a successful incline")
+    s = Incline.model_validate(r["spec"])
+    s.interventions = [e for e in s.interventions if e.at_s < b.change.at_s] + [b.change]
+    s = Incline.model_validate(s.model_dump())
+    return {"id": store.enqueue(req.state.owner, f"Fork at {b.change.at_s:g} s", b.key, s, rid)}
+
+
+@app.post(base + "/runs/{rid}/cancel")
+def cancel(req: Request, rid: str):
+    with store.transaction(True) as db:
+        r = store.owned(db, req.state.owner, rid)
+        if r["state"] in ("queued", "running", "validating"):
+            store.log(db, rid, "cancelled", "User cancelled. Pending writes fenced.")
+    return load(req, rid)
+
+
+class Edit(Strict):
+    name: str = Field(min_length=1, max_length=80)
+    archived: bool
+    version: int
+
+
+@app.patch(base + "/runs/{rid}")
+def edit(req: Request, rid: str, b: Edit):
+    with store.transaction(True) as db:
+        r = store.owned(db, req.state.owner, rid)
+        if b.version != r["version"]:
+            return problem(409, "Reload before editing")
+        db.execute(
+            "update runs set name=?,archived=?,version=version+1 where id=?",
+            (b.name, b.archived, rid),
+        )
+    return {"saved": True}
+
+
+@app.delete(base + "/runs/{rid}")
+def delete(req: Request, rid: str):
+    with store.transaction(True) as db:
+        store.owned(db, req.state.owner, rid)
+        db.execute("delete from runs where id=?", (rid,))
+    return {"deleted": True}
+
+
+app.mount("/", StaticFiles(directory="web", html=True))

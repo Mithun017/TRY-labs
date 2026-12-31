@@ -1,6 +1,18 @@
 # CHRONOS
-Autonomous Multimodal Counterfactual Simulation Engine by Mithun017 with OpenAI Codex.
-Explore possibilities before they become reality.
+Explore possibilities before they become reality. A local, CPU-first counterfactual simulation studio by Mithun017 with OpenAI Codex.
 
-[Architecture](docs/ARCHITECTURE.md) · [Build brief](docs/BUILD_BRIEF.txt) · [Evidence](evidence-pack/CODEX_EVIDENCE_PACK.md)
-Bootstrap checkpoint. No runnable solver yet.
+## Quickstart
+Install Python 3.12, uv and Node 24 with npm. From the checkout run these commands in PowerShell or a POSIX shell. Use npm.cmd on Windows if script execution is restricted.
+
+```sh
+uv sync --locked
+npm ci --ignore-scripts
+npm run build
+uv run --locked python -m scripts.dev
+```
+
+Open http://127.0.0.1:8765 and choose Inclined plane → Run simulation. Select one second, Remove friction, Fork run. Compare the synchronized traces. Stop with Ctrl+C. The first install needs the network. Local calculations use no API keys. Keep the workspace cookie to reopen saved runs. The database is data/local.sqlite. This edition is loopback only.
+
+## Checks
+Run npm run lint, uv run pytest, uv run ruff check chronos scripts tests and uv run python -m scripts.e2e. Edge on Windows or Playwright Chromium on Linux (uv run playwright install chromium). Evidence uses python -m scripts.evidence verify.
+[Architecture](docs/ARCHITECTURE.md) · [Build brief](docs/BUILD_BRIEF.txt) · [Evidence](evidence-pack/CODEX_EVIDENCE_PACK.md) · [Model](docs/CONTRACT.md)

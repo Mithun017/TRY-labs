@@ -3,3 +3,7 @@
 ## Unreleased
 - CHR-001 established architecture and private evidence boundary.
 - CHR-002 · Windows sandbox denied hard links during import. Switched to no-replace rename on Windows. Repeated import kept three events.
+- CHR-003 · Implemented CHRONOS local studio, typed CES, fenced SQLite queue, worker, SSE and analytic incline. Parent at 2 s measured 2.7811 m versus 3.3121 m after friction removal at 1 s under half gravity.
+- CHR-003 · Self-review found mobile action wrapping inside a word. Gave it a separate full-width row and reran Edge across four widths.
+- CHR-003 · Local incline delivered from browser to durable worker, validated playback and export.
+- CHR-003 · Fixed both mobile button wraps and restored Python 3.10 timestamp compatibility after formatter upgrade. Browser passed in Edge.

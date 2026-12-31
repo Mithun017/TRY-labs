@@ -1,0 +1,14 @@
+{
+  "name": "chronos-studio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "prettier": "^3.6.2",
+    "openapi-typescript": "^7.9.1"
+  }
+}

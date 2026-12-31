@@ -1,27 +1,27 @@
 # CHRONOS · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2026-12-31T09:16:48.531318Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine#readme).
+Manual project evidence through 2026-12-31T10:08:22.343853Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine#readme).
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
 ## Lifecycle
 Stage | Recorded actions | Latest summary
 ---|---:|---
 [Understand](stages/Understand.md) | 1 | User requested execution of all 17 sections through release. Empty public checkout confirmed. Opened manual evidence capture.
 [Plan](stages/Plan.md) | 1 | Owner supplied workshop date and personal target. Reviewed architecture before mapping eight tasks. Git fetch confirmed bootstrap on main.
-[Build](stages/Build.md) | 1 | Built A12 with reviewed JSON, private capture, deterministic index and allowlisted ZIP. No trusted hooks active.
+[Build](stages/Build.md) | 3 | Local incline delivered from browser to durable worker, validated playback and export.
 [Test](stages/Test.md) | 2 | Checkpoint recorded. See associated test events for scope.
-[Review](stages/Review.md) | 0 | Pending
+[Review](stages/Review.md) | 2 | Checkpoint recorded. See associated test events for scope.
 [Document](stages/Document.md) | 0 | Pending
 [Ship](stages/Ship.md) | 0 | Pending
 [Automate](stages/Automate.md) | 0 | Pending
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 5 records
-- effort_reported · unknown · 0 keyed values across 5 records
-- input_tokens · unknown · 0 keyed values across 5 records
-- cached_input_tokens · unknown · 0 keyed values across 5 records
-- output_tokens · unknown · 0 keyed values across 5 records
-- reasoning_tokens · unknown · 0 keyed values across 5 records
-- total_tokens_reported · unknown · 0 keyed values across 5 records
+- model_reported · unknown · 0 keyed values across 9 records
+- effort_reported · unknown · 0 keyed values across 9 records
+- input_tokens · unknown · 0 keyed values across 9 records
+- cached_input_tokens · unknown · 0 keyed values across 9 records
+- output_tokens · unknown · 0 keyed values across 9 records
+- reasoning_tokens · unknown · 0 keyed values across 9 records
+- total_tokens_reported · unknown · 0 keyed values across 9 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -49,6 +49,29 @@ Python 3.10.11 unittest discover -s tests, synthetic Stop payload, verify and ZI
 
 Checkpoint recorded. See associated test events for scope.
 [81ae4c129](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine/commit/81ae4c129ae85f1fb49d02145cab5aaa2e09ec99)
+
+### [CHR-003](tasks/CHR-003.md) · Build · [2026-12-31T09:16:54.884659Z](events/d4c3bdb5f94346c89c22014cb988d04a.json)
+
+Opened against architecture v1 and task matrix.
+[f340863d9](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine/commit/f340863d9b5b62c3be72e06c7de20c915e658db8)
+
+### [CHR-003](tasks/CHR-003.md) · Build · [2026-12-31T10:08:21.557525Z](events/d6486c5a6ad54015bc347ced65697dec.json)
+
+Local incline delivered from browser to durable worker, validated playback and export.
+Python 3.12.5 pytest -q, ruff check, npm run build, scripts.contracts --check, scripts.e2e Edge 159
+7 passed, 0 skipped or failed. One Starlette deprecation warning. Half gravity at 2 s gave 2.7811 m versus 3.3121 m after friction removal at 1 s.
+[Proof](artifacts/incline.png)
+
+### [CHR-003](tasks/CHR-003.md) · Review · [2026-12-31T10:08:21.929284Z](events/727df58c6e40428faa544d154e2a3833.json)
+
+Fixed both mobile button wraps and restored Python 3.10 timestamp compatibility after formatter upgrade. Browser passed in Edge.
+[Proof](artifacts/before-mobile.png)
+[Proof](artifacts/after-mobile.png)
+
+### [CHR-003](tasks/CHR-003.md) · Review · [2026-12-31T10:08:22.343853Z](events/e60c4ed8faee45dc8b8ce73e3e2a7e26.json)
+
+Checkpoint recorded. See associated test events for scope.
+[f340863d9](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine/commit/f340863d9b5b62c3be72e06c7de20c915e658db8)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.
