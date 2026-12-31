@@ -926,3 +926,4 @@ textarea {
 .bar meter::-webkit-meter-optimum-value {
   background: var(--gold);
 }
+#brand .brand-suffix { letter-spacing: -0.015em; font-weight: 500; color: var(--blue); }

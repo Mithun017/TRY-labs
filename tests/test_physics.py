@@ -1,7 +1,7 @@
 import pytest
 
-from chronos.plugins.physics import Incline, Physics
-from chronos.registry import Prompt, compile_question
+from try_labs.plugins.physics import Incline, Physics
+from try_labs.registry import Prompt, compile_question
 
 
 def calc(**kw):

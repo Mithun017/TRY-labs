@@ -15,7 +15,7 @@ from pathlib import Path
 P = Path("evidence-pack")
 D = Path(".chronos-private")
 INDEX = P / "CODEX_EVIDENCE_PACK.md"
-URL = "https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine"
+URL = "https://github.com/Mithun017/TRY-labs"
 STAGES = ["Understand", "Plan", "Build", "Test", "Review", "Document", "Ship", "Automate"]
 FIELDS = [
     "schema_version",
@@ -193,7 +193,7 @@ def event(task, stage, kind, msg, **kw):
     e.update(
         schema_version="1.0",
         event_id=uuid.uuid4().hex,
-        project_session_id="chronos-local",
+        project_session_id="try_labs-local",
         task_id=task,
         stage=stage,
         kind=kind,
@@ -228,9 +228,10 @@ def generate(events):
     check(events, "no events imported")
     out = {P / "schema/event.json": dump(schema())}
     lines = [
-        "# CHRONOS · Autonomous Multimodal Counterfactual Simulation Engine",
+        "# TRY labs · Autonomous Multimodal Counterfactual Simulation Engine",
         f"[Mithun017 · public source]({URL}) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.",
         f"Manual project evidence through {events[-1]['timestamp_utc']}. Final reply and later CI may follow this cutoff. See [startup and release status]({URL}#readme).",
+        "The owner renamed the project to TRY labs during release preparation. Earlier CHRONOS artifacts preserve their original identity.",
         "Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.",
         "Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.",
         "## Lifecycle",
@@ -375,7 +376,7 @@ def main():
             t,
             args.stage or prior[-1]["stage"],
             op,
-            "Opened against architecture v1 and task matrix."
+            "Opened against the current architecture and task matrix."
             if start
             else "Checkpoint recorded. See associated test events for scope.",
             started_at=now if start else prior[0]["started_at"],
@@ -385,7 +386,7 @@ def main():
         )
         write(
             P / f"tasks/{t}.md",
-            f"# {t} · {e['stage']}\n\n{now} {op} at {rev}. See [matrix](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine/blob/main/docs/TRACEABILITY.md) for boundaries, dependencies and acceptance.\n"
+            f"# {t} · {e['stage']}\n\n{now} {op} at {rev}. See [matrix](https://github.com/Mithun017/TRY-labs/blob/main/docs/TRACEABILITY.md) for boundaries, dependencies and acceptance.\n"
             if not prior
             else (P / f"tasks/{t}.md").read_text(encoding="utf8") + f"\n{now} {op} at {rev}.\n",
         )

@@ -18,7 +18,7 @@ def digest(text):
 
 
 def database():
-    return Path(os.getenv("CHRONOS_DB", "data/local.sqlite"))
+    return Path(os.getenv("TRY_LABS_DB", "data/local.sqlite"))
 
 
 @contextmanager

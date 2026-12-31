@@ -2,8 +2,8 @@ import json
 import sys
 from pathlib import Path
 
-from chronos.api import app
-from chronos.registry import adapter
+from try_labs.api import app
+from try_labs.registry import adapter
 
 for name, data in [("openapi", app.openapi()), ("ces", adapter.json_schema())]:
     path = Path("contracts") / (name + ".json")

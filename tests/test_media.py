@@ -2,10 +2,10 @@ from pathlib import Path
 
 import pytest
 
-from chronos import providers
-from chronos.contracts import Source
-from chronos.plugins.hardware import extract, hardware
-from chronos.registry import Prompt
+from try_labs import providers
+from try_labs.contracts import Source
+from try_labs.plugins.hardware import extract, hardware
+from try_labs.registry import Prompt
 
 
 def test_separator_and_conflict():

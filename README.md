@@ -1,4 +1,8 @@
-# CHRONOS
+# TRY labs
+
+[Public repository](https://github.com/Mithun017/TRY-labs) · [Evidence Pack](evidence-pack/CODEX_EVIDENCE_PACK.md)
+
+TRY labs is the new name for this simulation studio. The original brief, development evidence and earlier screenshots retain the working name CHRONOS.
 Explore possibilities before they become reality. A local, CPU-first counterfactual simulation studio by Mithun017 with OpenAI Codex.
 
 ## Quickstart
@@ -14,7 +18,7 @@ uv run --locked python -m scripts.dev
 Open http://127.0.0.1:8719 and choose Inclined plane → Run simulation. Select one second, Remove friction, Fork run. Compare the synchronized traces. Stop with Ctrl+C. The first install needs the network. Local calculations use no API keys. Keep the workspace cookie to reopen saved runs. The database is data/local.sqlite. This edition is loopback only.
 
 ## Checks
-Run npm run lint, uv run pytest, uv run ruff check chronos scripts tests and uv run python -m scripts.e2e. Edge on Windows or Playwright Chromium on Linux (uv run playwright install chromium). Evidence uses python -m scripts.evidence verify.
+Run npm run lint, uv run pytest, uv run ruff check try_labs scripts tests and uv run python -m scripts.e2e. Edge on Windows or Playwright Chromium on Linux (uv run playwright install chromium). Evidence uses python -m scripts.evidence verify.
 [Architecture](docs/ARCHITECTURE.md) · [Build brief](docs/BUILD_BRIEF.txt) · [Evidence](evidence-pack/CODEX_EVIDENCE_PACK.md) · [Model](docs/CONTRACT.md)
 ## Multi-page UI
 Use the theme switch in the header. Workspace, Review, Studio, Library and Settings each load a separate document. Bookmark a studio URL in the same workspace.

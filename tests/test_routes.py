@@ -1,7 +1,7 @@
 import pytest
 
-from chronos.plugins.routes import Links, Network, Roads, Urban
-from chronos.registry import REGISTRY, adapter
+from try_labs.plugins.routes import Links, Network, Roads, Urban
+from try_labs.registry import REGISTRY, adapter
 
 
 def test_routing():

@@ -1,6 +1,6 @@
 import pytest
 
-from chronos.plugins.cloud import Capacity, Cloud, trial
+from try_labs.plugins.cloud import Capacity, Cloud, trial
 
 
 def test_cloud():

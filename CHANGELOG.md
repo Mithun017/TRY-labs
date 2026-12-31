@@ -14,3 +14,4 @@
 - CHR-007 · Codex self-review of f57abf5 found missing domain acceptance, stale fork controls, SSE read races and cancellation that left computation running. Added discriminated CES validation, snapshot reads and time-bounded worker children.
 - CHR-008 · Configured pinned GitHub Actions for checks, scheduled regression, archive rehearsal and verified tag publication. Switched to loopback port 8719 after preflight detected 8765 was occupied.
 - CHR-008 · Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
+- CHR-010 · Owner corrected the project name to TRY labs. Renamed the existing public repository to Mithun017/TRY-labs, verified the same repository ID, fetched main, updated the package, UI and release names and preserved original evidence.

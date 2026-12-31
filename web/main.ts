@@ -119,7 +119,7 @@ async function api<T>(
 ): Promise<T> {
   const res = await fetch("/api/v1/" + path, {
     method,
-    headers: { "Content-Type": "application/json", "X-Chronos": "1" },
+    headers: { "Content-Type": "application/json", "X-Try-Labs": "1" },
     body: body ? JSON.stringify(body) : undefined,
   });
   if (!res.ok) {
@@ -130,7 +130,7 @@ async function api<T>(
 }
 const getRun = (id: string) => api<Run>("runs/" + id);
 const engine = (s: Spec) => engines.find((m) => m.domain === s.domain)!;
-const draft = "chronos.draft";
+const draft = "try_labs.draft";
 function saveDraft(s: Spec) {
   localStorage.setItem(draft, JSON.stringify(s));
 }

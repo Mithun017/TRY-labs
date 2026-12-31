@@ -1,14 +1,14 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from chronos import store, worker
-from chronos.api import app
+from try_labs import store, worker
+from try_labs.api import app
 
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
-    monkeypatch.setenv("CHRONOS_DB", str(tmp_path / "db"))
-    with TestClient(app, headers={"x-chronos": "1"}) as c:
+    monkeypatch.setenv("TRY_LABS_DB", str(tmp_path / "db"))
+    with TestClient(app, headers={"x-try-labs": "1"}) as c:
         c.get("/api/v1/capabilities")
         yield c
 

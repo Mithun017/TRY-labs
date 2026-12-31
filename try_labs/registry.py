@@ -3,11 +3,11 @@ from typing import Annotated
 
 from pydantic import Field, TypeAdapter
 
-from chronos.contracts import Source, Strict
-from chronos.plugins.cloud import Capacity, Cloud
-from chronos.plugins.hardware import Hardware, Memory, hardware
-from chronos.plugins.physics import Change, Incline, Physics
-from chronos.plugins.routes import Links, Network, Roads, Urban
+from try_labs.contracts import Source, Strict
+from try_labs.plugins.cloud import Capacity, Cloud
+from try_labs.plugins.hardware import Hardware, Memory, hardware
+from try_labs.plugins.physics import Change, Incline, Physics
+from try_labs.plugins.routes import Links, Network, Roads, Urban
 
 PLUGINS = [Physics(), Memory(), Capacity(), Links(), Roads()]
 REGISTRY = {p.model().domain: p for p in PLUGINS}

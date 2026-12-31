@@ -3,7 +3,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from chronos.plugins.hardware import COLUMNS, devices
+from try_labs.plugins.hardware import COLUMNS, devices
 
 folder = Path("fixtures")
 folder.mkdir(exist_ok=True)

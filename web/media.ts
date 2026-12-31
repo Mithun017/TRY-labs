@@ -80,7 +80,7 @@ async function decode(blob: Blob) {
     );
     const r = await fetch("/api/v1/transcribe", {
       method: "POST",
-      headers: { "X-Chronos": "1", "Content-Type": "application/octet-stream" },
+      headers: { "X-Try-Labs": "1", "Content-Type": "application/octet-stream" },
       body: samples,
     });
     const data = await r.json();

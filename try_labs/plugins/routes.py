@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
 
-from chronos.contracts import Metric, Plugin, Result, Spec, Strict
+from try_labs.contracts import Metric, Plugin, Result, Spec, Strict
 
 Node = Annotated[str, Field(pattern="^[A-Za-z0-9]{1,18}$")]
 
@@ -104,8 +104,8 @@ def transmit(s, edges):
 
 class Roads(Plugin):
     model = Urban
-    fixture = "chronos/plugins/routes.py · sample v1"
-    calibration = "CHRONOS synthetic four-node graph v1, CC0"
+    fixture = "try_labs/plugins/routes.py · sample v1"
+    calibration = "TRY labs synthetic four-node graph v1, CC0"
     metrics = ("Travel minutes", "Detour minutes")
     assumptions = (
         "Undirected static travel minutes, no traffic dynamics.",

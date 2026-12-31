@@ -3,9 +3,9 @@ import subprocess
 import sys
 import time
 
-from chronos import store
-from chronos.contracts import Result
-from chronos.registry import REGISTRY, adapter
+from try_labs import store
+from try_labs.contracts import Result
+from try_labs.registry import REGISTRY, adapter
 
 
 def compute(rid, attempt, raw, timeout=60):
@@ -16,7 +16,7 @@ def compute(rid, attempt, raw, timeout=60):
     }
     deadline = time.monotonic() + timeout
     with subprocess.Popen(
-        [sys.executable, "-B", "-m", "chronos.compute"],
+        [sys.executable, "-B", "-m", "try_labs.compute"],
         env=env,
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,

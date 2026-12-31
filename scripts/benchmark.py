@@ -16,7 +16,7 @@ def main():
     with (
         tempfile.TemporaryDirectory() as tmp,
         service(Path(tmp) / "bench.sqlite") as url,
-        httpx.Client(base_url=url, headers={"X-Chronos": "1"}, trust_env=False) as c,
+        httpx.Client(base_url=url, headers={"X-Try-Labs": "1"}, trust_env=False) as c,
     ):
         cold = time.perf_counter() - start
         c.get("/api/v1/capabilities").raise_for_status()

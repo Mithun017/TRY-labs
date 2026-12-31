@@ -5,3 +5,5 @@ Trace for §§06–09 and 12, proposed before implementation. A1 sends a one-sec
 Owner amendment reviewed against ADR 002, A1 and A2. Full page requests replace in-memory view transitions. Keep workspace authorization on every run, recover drafts on refresh and stop tracks on navigation.
 ## CHR-007 · v3
 ADR 003 reconciles §12 worker isolation and CES import. Preserve old normalized snapshots and verify child cancellation, owner boundaries and prior schema rejection. See REVIEW.md.
+## CHR-010
+Read ADR 004 against the v3 process boundary and page contract. Rebuild API, package inventory, generated client and screenshots. Verify remote identity and commit reachability. Keep historical records unchanged.

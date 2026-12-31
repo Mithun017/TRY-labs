@@ -13,21 +13,21 @@ from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import Field
 
-from chronos import providers, store
-from chronos.contracts import Strict
-from chronos.plugins.physics import Change, Incline
-from chronos.registry import CES, REGISTRY, Prompt, compile_question
+from try_labs import providers, store
+from try_labs.contracts import Strict
+from try_labs.plugins.physics import Change, Incline
+from try_labs.registry import CES, REGISTRY, Prompt, compile_question
 
 
 @asynccontextmanager
 async def life(app):
-    if os.getenv("CHRONOS_MODE", "local") != "local":
+    if os.getenv("TRY_LABS_MODE", "local") != "local":
         raise RuntimeError("Hosted mode disabled")
     store.init()
     yield
 
 
-app = FastAPI(lifespan=life, version="1.1.0", title="CHRONOS", docs_url=None, redoc_url=None)
+app = FastAPI(lifespan=life, version="1.1.0", title="TRY labs", docs_url=None, redoc_url=None)
 base = "/api/v1"
 
 
@@ -60,7 +60,7 @@ async def scope(req: Request, next_call):
     ):
         return problem(403, "Loopback only")
     if req.method != "GET":
-        if req.headers.get("x-chronos") != "1":
+        if req.headers.get("x-try-labs") != "1":
             return problem(403, "Missing local client header")
         length = req.headers.get("content-length", "0")
         if (

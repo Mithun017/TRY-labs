@@ -3,7 +3,7 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 
-from chronos.contracts import Metric, Plugin, Result, Spec, Strict
+from try_labs.contracts import Metric, Plugin, Result, Spec, Strict
 
 
 class Forces(Strict):

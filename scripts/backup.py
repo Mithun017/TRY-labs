@@ -5,7 +5,7 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-from chronos.store import database
+from try_labs.store import database
 
 
 def copy(source, target):

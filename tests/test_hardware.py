@@ -1,7 +1,7 @@
 import pytest
 
-from chronos.plugins.hardware import Hardware, Memory, hardware
-from chronos.registry import Prompt
+from try_labs.plugins.hardware import Hardware, Memory, hardware
+from try_labs.registry import Prompt
 
 
 def test_hardware():

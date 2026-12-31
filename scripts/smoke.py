@@ -14,9 +14,9 @@ def main():
     root.mkdir(exist_ok=True)
     receipt = root / "local-session.json"
     with httpx.Client(
-        base_url=f"http://127.0.0.1:{int(os.getenv('CHRONOS_PORT', '8719'))}",
+        base_url=f"http://127.0.0.1:{int(os.getenv('TRY_LABS_PORT', '8719'))}",
         trust_env=False,
-        headers={"X-Chronos": "1"},
+        headers={"X-Try-Labs": "1"},
     ) as c:
         if "--resume" in sys.argv:
             previous = json.loads(receipt.read_text())

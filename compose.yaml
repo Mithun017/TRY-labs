@@ -3,7 +3,7 @@ services:
     build: .
     init: true
     ports:
-      - "127.0.0.1:${CHRONOS_PORT:-8719}:8719"
+      - "127.0.0.1:${TRY_LABS_PORT:-8719}:8719"
     volumes:
       - studio-data:/app/data
     read_only: true

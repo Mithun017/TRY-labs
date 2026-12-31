@@ -33,14 +33,14 @@ jobs:
           npm run lint
           npm run build
           npm audit --audit-level=high
-          uv run ruff check chronos scripts tests
-          uv run ruff format --check chronos scripts tests
+          uv run ruff check try_labs scripts tests
+          uv run ruff format --check try_labs scripts tests
           uv run python -m scripts.architecture check
           uv run python -m scripts.evidence verify
           uv run python -m scripts.contracts --check
           ./node_modules/.bin/openapi-typescript contracts/openapi.json -o web/api.d.ts
           git diff --exit-code
-          uv run pytest --cov=chronos --cov-branch
+          uv run pytest --cov=try_labs --cov-branch
           uv run python -m scripts.benchmark
       - name: Browser journeys
         run: |
@@ -77,4 +77,4 @@ jobs:
           sha256sum -c SHA256SUMS
           test "v$(jq -r .version manifest.json)" = "$TAG"
           test "$(jq -r .revision manifest.json)" = "$GITHUB_SHA"
-          gh release create "$TAG" --verify-tag --title "CHRONOS $TAG" --notes "Local CPU release. Extract the source archive, then run docker compose up --build. See README for native setup, limitations and optional speech." CHRONOS-*.zip evidence.zip manifest.json SHA256SUMS CODEX_EVIDENCE_PACK.md
+          gh release create "$TAG" --verify-tag --title "TRY labs $TAG" --notes "Local CPU release. Extract the source archive, then run docker compose up --build. See README for native setup, limitations and optional speech." TRY-labs-*.zip evidence.zip manifest.json SHA256SUMS CODEX_EVIDENCE_PACK.md

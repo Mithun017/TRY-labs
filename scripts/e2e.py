@@ -18,12 +18,12 @@ def service(db):
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
     url = f"http://127.0.0.1:{port}"
-    env = dict(os.environ, CHRONOS_DB=str(db))
+    env = dict(os.environ, TRY_LABS_DB=str(db))
     ps = [
         subprocess.Popen([sys.executable, "-m", *args], env=env)
         for args in [
-            ["chronos.worker"],
-            ["uvicorn", "chronos.api:app", "--port", str(port), "--no-access-log"],
+            ["try_labs.worker"],
+            ["uvicorn", "try_labs.api:app", "--port", str(port), "--no-access-log"],
         ]
     ]
     try:
@@ -141,7 +141,7 @@ def smoke():
         p.wait_for_selector("#target_gb")
         import json
 
-        from chronos.plugins.hardware import COLUMNS, devices
+        from try_labs.plugins.hardware import COLUMNS, devices
 
         raw = json.loads(p.locator("#raw").input_value())
         assert raw["target_gb"] == 40

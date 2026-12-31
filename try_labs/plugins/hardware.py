@@ -3,7 +3,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
 
-from chronos.contracts import Metric, Plugin, Result, Source, Spec, Strict
+from try_labs.contracts import Metric, Plugin, Result, Source, Spec, Strict
 
 GB = Annotated[int, Field(ge=0, le=4096)]
 Text = Annotated[str, Field(max_length=80)]

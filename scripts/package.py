@@ -19,7 +19,7 @@ def main():
     revision = git("rev-parse", "HEAD")
     version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
     root = Path("dist")
-    prefix = "CHRONOS-" + version
+    prefix = "TRY-labs-" + version
     source = root / (prefix + ".zip")
     allowed = {
         "AGENTS.md",
@@ -36,7 +36,7 @@ def main():
         "uv.lock",
         "tsconfig.json",
         "pyproject.toml",
-        "chronos",
+        "try_labs",
         "contracts",
         "web",
         "fixtures",

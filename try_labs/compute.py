@@ -2,7 +2,7 @@
 
 import sys
 
-from chronos.registry import REGISTRY, adapter
+from try_labs.registry import REGISTRY, adapter
 
 
 def main():

@@ -11,7 +11,7 @@ COPY --from=ghcr.io/astral-sh/uv:0.7.19 /uv /usr/local/bin/uv
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project --no-cache && useradd --uid 10001 --create-home studio && mkdir data && chown studio data
-COPY chronos chronos
+COPY try_labs try_labs
 COPY scripts/dev.py scripts/__init__.py scripts/
 COPY --from=client /src/web web
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/app/.venv/bin:${PATH}"

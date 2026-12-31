@@ -7,3 +7,5 @@ Migration from empty storage starts with a single-host schema. Before horizontal
 See ADR 002. Server serves independent documents at /, /review, /library, /settings and /studio/{id}. Browser navigation requests a new document. A3 stops media on pagehide. A10 remains the authoritative run store.
 ## Revision 3 · A5–A8 process boundary
 See ADR 003. The scheduler owns the lease. Each plugin runs in a child with restricted environment, cancelled on loss of ownership. A2 validates the discriminated CES before import and dispatch.
+## Identity revision · CHR-010
+ADR 004 applies across A1 through A12. TRY labs is the user-facing name. Keep numerical and persistence contracts stable.

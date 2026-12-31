@@ -4,3 +4,4 @@ Keep one working path from local inputs to a versioned replay. Test risk first w
 Per task alignment is the corresponding row of the v1 matrix and initial review. Record any delta before coding. Preserve actual failures and downstream gaps in task records.
 Prioritize CHR-009 before integrating CHR-004 media, per owner UI amendment.
 CHR-007 includes ADR 003 acceptance and restore checks before packaging.
+Rebuild release candidates for TRY labs after CHR-010. Naming supersedes the original project label.

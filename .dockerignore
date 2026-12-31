@@ -1,6 +1,6 @@
 **
-!chronos/
-!chronos/**/*.py
+!try_labs/
+!try_labs/**/*.py
 !web/
 !web/*.ts
 !web/*.html

@@ -1,13 +1,13 @@
 import pytest
 
-from chronos import store
-from chronos.registry import Prompt, adapter, compile_question
 from scripts.backup import copy
+from try_labs import store
+from try_labs.registry import Prompt, adapter, compile_question
 
 
 def test_restart(tmp_path, monkeypatch):
     path = tmp_path / "local"
-    monkeypatch.setenv("CHRONOS_DB", str(path))
+    monkeypatch.setenv("TRY_LABS_DB", str(path))
     store.init()
     rid = store.enqueue(
         "owner", "test", "key", adapter.validate_python({"domain": "physics.incline"})
@@ -17,7 +17,7 @@ def test_restart(tmp_path, monkeypatch):
     with pytest.raises(FileExistsError):
         copy(path, tmp_path / "archive")
     copy(tmp_path / "archive", tmp_path / "restored")
-    monkeypatch.setenv("CHRONOS_DB", str(tmp_path / "restored"))
+    monkeypatch.setenv("TRY_LABS_DB", str(tmp_path / "restored"))
     with store.transaction() as db:
         assert store.owned(db, "owner", rid)["state"] == "queued"
     with store.transaction(True) as db:

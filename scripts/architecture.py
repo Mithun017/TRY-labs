@@ -24,14 +24,14 @@ def verify():
             lines[0] == "flowchart LR" and all(re.fullmatch(r"\w+( --> \w+)+", s) for s in lines[1:]),
             "diagram grammar",
         )
-    for f in Path("chronos/plugins").glob("*.py"):
+    for f in Path("try_labs/plugins").glob("*.py"):
         tree = ast.parse(f.read_text())
         for node in ast.walk(tree):
             if isinstance(node, ast.ImportFrom):
                 check(
                     node.module
                     in {
-                        "chronos.contracts",
+                        "try_labs.contracts",
                         "math",
                         "statistics",
                         "random",
