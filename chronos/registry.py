@@ -6,10 +6,11 @@ from chronos.contracts import Source, Strict
 from chronos.plugins.cloud import Capacity, Cloud
 from chronos.plugins.hardware import Hardware, Memory, hardware
 from chronos.plugins.physics import Change, Incline, Physics
+from chronos.plugins.routes import Links, Network, Roads, Urban
 
-PLUGINS = [Physics(), Memory(), Capacity()]
+PLUGINS = [Physics(), Memory(), Capacity(), Links(), Roads()]
 REGISTRY = {p.model().domain: p for p in PLUGINS}
-CES = Incline | Hardware | Cloud
+CES = Incline | Hardware | Cloud | Network | Urban
 adapter = TypeAdapter(CES)
 
 
@@ -20,6 +21,10 @@ class Prompt(Strict):
 
 def compile_question(q):
     text = q.question.lower().strip()
+    if not q.sources and re.search(r"network|packet|link|road|rainfall|street", text):
+        cls = Network if re.search("network|packet|link", text) else Urban
+        names = re.findall(r"\b[a-d]-[a-d]\b", text)
+        return cls(question=q.question, closed=[n.upper() for n in names] if names else ["B-D"])
     if not q.sources and re.search(r"cloud|replica|requests per minute|rpm", text):
         params = {}
         for k, pat in [

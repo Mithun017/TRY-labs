@@ -10,3 +10,6 @@
 - [CHR-005](../events/619c74313e4242ca834f147ef3642367.json) Opened against architecture v1 and task matrix.
 - [CHR-005](../events/1bf21376b72448abb8cb12cfdde4d7e3.json) Implemented seeded DB admission, replica queues, timeouts, bounded retries and spare selection. Exact logical accounting passed for normal, overloaded and all-down cases.
 - [CHR-005](../events/6c38d7f33d464a82b425fe0ab71b30a2.json) Checkpoint recorded. See associated test events for scope.
+- [CHR-006](../events/d2179bfe56a349d598734cb0e1012d51.json) Opened against architecture v1 and task matrix.
+- [CHR-006](../events/33d49b22b5234a4684b4f1b58347c68e.json) Added finite FIFO network links and static road detours with explicit closures and reopening. The sample road cost rose from 5 to 10 minutes and returned to 5.
+- [CHR-006](../events/cf74ac2acbc1428db8878faa12798443.json) Checkpoint recorded. See associated test events for scope.

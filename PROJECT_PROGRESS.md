@@ -9,3 +9,4 @@ CHR-003 · Fixed both mobile button wraps and restored Python 3.10 timestamp com
 CHR-009 · Owner requested professional light and dark themes and multiple pages. ADR 002 replaces in-memory navigation with five server page routes and persistent theme selection.
 CHR-004 · Added a four-device estimator, local English OCR, optional Vosk speech and consent-gated NVIDIA question rewriting. Correcting Delta alone changed its decision.
 CHR-005 · Implemented seeded DB admission, replica queues, timeouts, bounded retries and spare selection. Exact logical accounting passed for normal, overloaded and all-down cases.
+CHR-006 · Added finite FIFO network links and static road detours with explicit closures and reopening. The sample road cost rose from 5 to 10 minutes and returned to 5.

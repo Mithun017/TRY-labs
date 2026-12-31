@@ -299,6 +299,41 @@
         "title": "Device",
         "type": "object"
       },
+      "Edge": {
+        "additionalProperties": false,
+        "properties": {
+          "a": {
+            "pattern": "^[A-Za-z0-9]{1,18}$",
+            "title": "A",
+            "type": "string"
+          },
+          "b": {
+            "pattern": "^[A-Za-z0-9]{1,18}$",
+            "title": "B",
+            "type": "string"
+          },
+          "cost": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 10000.0,
+            "title": "Cost",
+            "type": "number"
+          },
+          "mbps": {
+            "default": 10,
+            "maximum": 10000.0,
+            "minimum": 0.01,
+            "title": "Mbps",
+            "type": "number"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "cost"
+        ],
+        "title": "Edge",
+        "type": "object"
+      },
       "Edit": {
         "additionalProperties": false,
         "properties": {
@@ -612,6 +647,109 @@
         "title": "Incline",
         "type": "object"
       },
+      "Network": {
+        "additionalProperties": false,
+        "properties": {
+          "buffer_packets": {
+            "default": 16,
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Buffer Packets",
+            "type": "integer"
+          },
+          "closed": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 64,
+            "title": "Closed",
+            "type": "array"
+          },
+          "destination": {
+            "default": "D",
+            "pattern": "^[A-Za-z0-9]{1,18}$",
+            "title": "Destination",
+            "type": "string"
+          },
+          "domain": {
+            "const": "network.links",
+            "default": "network.links",
+            "title": "Domain",
+            "type": "string"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/Edge"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "title": "Edges",
+            "type": "array"
+          },
+          "engine": {
+            "const": "links.v1",
+            "default": "links.v1",
+            "title": "Engine",
+            "type": "string"
+          },
+          "packet_bytes": {
+            "default": 1500,
+            "maximum": 65535.0,
+            "minimum": 1.0,
+            "title": "Packet Bytes",
+            "type": "integer"
+          },
+          "packets": {
+            "default": 100,
+            "maximum": 10000.0,
+            "minimum": 1.0,
+            "title": "Packets",
+            "type": "integer"
+          },
+          "question": {
+            "default": "",
+            "maxLength": 2000,
+            "title": "Question",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "seed": {
+            "default": 42,
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "maxItems": 10,
+            "title": "Sources",
+            "type": "array"
+          },
+          "spacing_ms": {
+            "default": 0.5,
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Spacing Ms",
+            "type": "number"
+          },
+          "start": {
+            "default": "A",
+            "pattern": "^[A-Za-z0-9]{1,18}$",
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "title": "Network",
+        "type": "object"
+      },
       "Prompt": {
         "additionalProperties": false,
         "properties": {
@@ -692,6 +830,12 @@
               },
               {
                 "$ref": "#/components/schemas/Cloud"
+              },
+              {
+                "$ref": "#/components/schemas/Network"
+              },
+              {
+                "$ref": "#/components/schemas/Urban"
               }
             ],
             "title": "Spec"
@@ -703,6 +847,81 @@
           "spec"
         ],
         "title": "Submit",
+        "type": "object"
+      },
+      "Urban": {
+        "additionalProperties": false,
+        "properties": {
+          "closed": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 64,
+            "title": "Closed",
+            "type": "array"
+          },
+          "destination": {
+            "default": "D",
+            "pattern": "^[A-Za-z0-9]{1,18}$",
+            "title": "Destination",
+            "type": "string"
+          },
+          "domain": {
+            "const": "urban.roads",
+            "default": "urban.roads",
+            "title": "Domain",
+            "type": "string"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/Edge"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "title": "Edges",
+            "type": "array"
+          },
+          "engine": {
+            "const": "roads.v1",
+            "default": "roads.v1",
+            "title": "Engine",
+            "type": "string"
+          },
+          "question": {
+            "default": "",
+            "maxLength": 2000,
+            "title": "Question",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "seed": {
+            "default": 42,
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "maxItems": 10,
+            "title": "Sources",
+            "type": "array"
+          },
+          "start": {
+            "default": "A",
+            "pattern": "^[A-Za-z0-9]{1,18}$",
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "title": "Urban",
         "type": "object"
       },
       "ValidationError": {
@@ -796,6 +1015,12 @@
                     },
                     {
                       "$ref": "#/components/schemas/Cloud"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Network"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Urban"
                     }
                   ],
                   "title": "Response Compile Spec Api V1 Experiments Compile Post"

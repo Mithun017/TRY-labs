@@ -360,6 +360,20 @@ export interface components {
             /** Vram Gib */
             vram_gib?: number | null;
         };
+        /** Edge */
+        Edge: {
+            /** A */
+            a: string;
+            /** B */
+            b: string;
+            /** Cost */
+            cost: number;
+            /**
+             * Mbps
+             * @default 10
+             */
+            mbps: number;
+        };
         /** Edit */
         Edit: {
             /** Archived */
@@ -546,6 +560,73 @@ export interface components {
              */
             step_s: number;
         };
+        /** Network */
+        Network: {
+            /**
+             * Buffer Packets
+             * @default 16
+             */
+            buffer_packets: number;
+            /** Closed */
+            closed?: string[];
+            /**
+             * Destination
+             * @default D
+             */
+            destination: string;
+            /**
+             * Domain
+             * @default network.links
+             * @constant
+             */
+            domain: "network.links";
+            /** Edges */
+            edges?: components["schemas"]["Edge"][];
+            /**
+             * Engine
+             * @default links.v1
+             * @constant
+             */
+            engine: "links.v1";
+            /**
+             * Packet Bytes
+             * @default 1500
+             */
+            packet_bytes: number;
+            /**
+             * Packets
+             * @default 100
+             */
+            packets: number;
+            /**
+             * Question
+             * @default
+             */
+            question: string;
+            /**
+             * Schema Version
+             * @default 1.0
+             * @constant
+             */
+            schema_version: "1.0";
+            /**
+             * Seed
+             * @default 42
+             */
+            seed: number;
+            /** Sources */
+            sources?: components["schemas"]["Source"][];
+            /**
+             * Spacing Ms
+             * @default 0.5
+             */
+            spacing_ms: number;
+            /**
+             * Start
+             * @default A
+             */
+            start: string;
+        };
         /** Prompt */
         Prompt: {
             /** Question */
@@ -574,7 +655,54 @@ export interface components {
             /** Name */
             name: string;
             /** Spec */
-            spec: components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"];
+            spec: components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"] | components["schemas"]["Network"] | components["schemas"]["Urban"];
+        };
+        /** Urban */
+        Urban: {
+            /** Closed */
+            closed?: string[];
+            /**
+             * Destination
+             * @default D
+             */
+            destination: string;
+            /**
+             * Domain
+             * @default urban.roads
+             * @constant
+             */
+            domain: "urban.roads";
+            /** Edges */
+            edges?: components["schemas"]["Edge"][];
+            /**
+             * Engine
+             * @default roads.v1
+             * @constant
+             */
+            engine: "roads.v1";
+            /**
+             * Question
+             * @default
+             */
+            question: string;
+            /**
+             * Schema Version
+             * @default 1.0
+             * @constant
+             */
+            schema_version: "1.0";
+            /**
+             * Seed
+             * @default 42
+             */
+            seed: number;
+            /** Sources */
+            sources?: components["schemas"]["Source"][];
+            /**
+             * Start
+             * @default A
+             */
+            start: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -637,7 +765,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"];
+                    "application/json": components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"] | components["schemas"]["Network"] | components["schemas"]["Urban"];
                 };
             };
             /** @description Validation Error */

@@ -6,7 +6,7 @@ type Forces=components["schemas"]["Forces"]
 type Source=components["schemas"]["Source"]
 type Hardware=components["schemas"]["Hardware"]
 type Cloud=components["schemas"]["Cloud"]
-type Spec=Physics|Hardware|Cloud
+type Spec=Physics|Hardware|Cloud|components["schemas"]["Network"]|components["schemas"]["Urban"]
 type RecordRow=Record<string,string|number>
 type Metric={name:string,value:number|string,unit:string,method:string,category:string}
 type Output={metrics:Metric[],rows:RecordRow[],notes:string[],checks:string[]}
@@ -14,7 +14,7 @@ type Entry={name:string,state:string,id:string,created:string,parent:string|null
 type Run=Entry & {spec:Spec,result:Output,digest:string,events:{created:string,state:string,detail:string}[]}
 type Manifest={domain:string,defaults:Spec,assumptions:string[],metrics:string[],estimate:string,calibration:string}
 let engines:Manifest[]=[],entries:Entry[]=[],sources:Source[]=[],generation=0,stop=()=>{}
-const labels=[["Inclined plane","Physics","Change gravity or remove friction mid-slide."],["Memory compatibility","Hardware","Check four laptops against a RAM target."],["Replica loss","Cloud","Test failover at minute five and rank spares."]]
+const labels=[["Inclined plane","Physics","Change gravity or remove friction mid-slide."],["Memory compatibility","Hardware","Check four laptops against a RAM target."],["Replica loss","Cloud","Test failover at minute five and rank spares."],["Link failure","Network","Measure delay, rerouting and packet loss."],["Road closure","Mobility","Compare detours on a local street graph."]]
 const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
 const main=$("main"),dialog=document.querySelector("dialog")!,article=document.querySelector("article")!
 const esc=(v:unknown)=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")
@@ -86,6 +86,12 @@ function review(s:Spec){if(!engine(s)||s.schema_version!=="1.0")throw Error("Uns
 function renderReview(s:Spec){
 const m=engine(s)
 let fields="",read=()=>{}
+if(s.domain==="urban.roads"||s.domain==="network.links"){
+fields=field("start","Origin",s.start,"text")+field("destination","Destination",s.destination,"text")+'<div class="device"><h3>Closed links</h3><p>Toggle edges. Change the graph in advanced edit.</p>'+s.edges!.map((e,i)=>'<label class="edge"><input type="checkbox" id="edge'+i+'" '+(s.closed!.includes(e.a+"-"+e.b)?"checked":"")+'>'+esc(e.a+"–"+e.b)+' · '+fmt(e.cost)+(s.domain==="urban.roads"?" min":" ms · "+fmt(e.mbps)+" Mbps")+'</label>').join("")+'</div>'
+const keys=["packets","packet_bytes","spacing_ms","buffer_packets"] as const
+if(s.domain==="network.links")for(const k of keys)fields+=field(k,title(k),s[k])
+read=()=>{s.start=value("start").value;s.destination=value("destination").value;s.closed=s.edges!.flatMap((e,i)=>value("edge"+i).checked?[e.a+"-"+e.b]:[]);if(s.domain==="network.links")for(const k of keys)s[k]=Number(value(k).value)}
+}
 if(s.domain==="cloud.queue"){
 const keys=["rpm","replicas","loss","fail_s","recover_s","horizon_s","service_ms","db_rps","timeout_ms","retries","queue_limit","max_extra","seed"] as const
 fields=keys.map(k=>field(k,k==="rpm"?"Requests per minute":title(k),s[k])).join("")+'<p id="cost"></p>'

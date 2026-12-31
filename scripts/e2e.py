@@ -152,6 +152,13 @@ def smoke():
         p.wait_for_selector("#view table")
         assert p.locator("#view tbody tr").count() == 9
         p.screenshot(path=dest / "cloud.png", full_page=True)
+        for i in (3, 4):
+            p.click("#home")
+            p.click("#example" + str(i))
+            p.click("#run")
+            p.wait_for_selector("#view table")
+            assert p.locator("#view tbody tr").count() == 3
+            p.screenshot(path=dest / f"routes-{i}.png", full_page=True)
         assert not errors, errors
         print("Browser smoke passed", browser.version)
         browser.close()
