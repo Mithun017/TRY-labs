@@ -1,6 +1,6 @@
 # TRY labs · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/TRY-labs) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2026-12-31T13:56:45.430878Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
+Manual project evidence through 2026-12-31T13:57:06.318581Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
 The owner renamed the project to TRY labs during release preparation. Earlier CHRONOS artifacts preserve their original identity.
 Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
@@ -14,16 +14,16 @@ Stage | Recorded actions | Latest summary
 [Review](stages/Review.md) | 4 | Checkpoint recorded. See associated test events for scope.
 [Document](stages/Document.md) | 1 | Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
 [Ship](stages/Ship.md) | 0 | Pending
-[Automate](stages/Automate.md) | 1 | Configured pinned GitHub Actions for checks, scheduled regression, archive rehearsal and verified tag publication. Switched to loopback port 8719 after preflight detected 8765 was occupied.
+[Automate](stages/Automate.md) | 2 | First GitHub run stopped with nine test collection errors. Standalone pytest could not resolve project imports. Added the repository root to pytest configuration and reproduced the CI invocation locally.
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 30 records
-- effort_reported · unknown · 0 keyed values across 30 records
-- input_tokens · unknown · 0 keyed values across 30 records
-- cached_input_tokens · unknown · 0 keyed values across 30 records
-- output_tokens · unknown · 0 keyed values across 30 records
-- reasoning_tokens · unknown · 0 keyed values across 30 records
-- total_tokens_reported · unknown · 0 keyed values across 30 records
+- model_reported · unknown · 0 keyed values across 31 records
+- effort_reported · unknown · 0 keyed values across 31 records
+- input_tokens · unknown · 0 keyed values across 31 records
+- cached_input_tokens · unknown · 0 keyed values across 31 records
+- output_tokens · unknown · 0 keyed values across 31 records
+- reasoning_tokens · unknown · 0 keyed values across 31 records
+- total_tokens_reported · unknown · 0 keyed values across 31 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -198,6 +198,14 @@ Related revision [1967e5b57](https://github.com/Mithun017/TRY-labs/commit/1967e5
 
 Checkpoint recorded. See associated test events for scope.
 Starting revision [1967e5b57](https://github.com/Mithun017/TRY-labs/commit/1967e5b5749a1a5709b1261837d65ac7f45818dc)
+
+### [CHR-008](tasks/CHR-008.md) · Automate · [2026-12-31T13:57:06.318581Z](events/aa8ac843cea346308eaeb93af18e017d.json)
+
+First GitHub run stopped with nine test collection errors. Standalone pytest could not resolve project imports. Added the repository root to pytest configuration and reproduced the CI invocation locally.
+pytest -q --collect-only before fix, pytest -q after fix, uv lock --check --offline
+Before, 9 errors and zero tests collected. After, all 22 passed locally. Awaiting a new remote check.
+https://github.com/Mithun017/TRY-labs/actions/runs/52976875947
+Related revision [da8e9f464](https://github.com/Mithun017/TRY-labs/commit/da8e9f46465841401593f97c914bb050634c7c77)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.
