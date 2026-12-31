@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifact_paths": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "assistant_response_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cached_input_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "capture_mode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ci_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "codex_capabilities_used": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "commit_shas": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "decision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "duration_ms": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "effort_reported": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ended_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "event_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "exit_code": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "files_changed": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "fix": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "git_branch": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "input_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "issue": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limitations": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_reported": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_requested": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "next_step": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observed_result": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "output_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "pr_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "project_session_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reasoning_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "redaction_status": {
+      "const": "reviewed"
+    },
+    "safe_command_summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sanitized_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stage": {
+      "enum": [
+        "Understand",
+        "Plan",
+        "Build",
+        "Test",
+        "Review",
+        "Document",
+        "Ship",
+        "Automate"
+      ]
+    },
+    "started_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "task_id": {
+      "pattern": "^CHR-[0-9]{3}$",
+      "type": "string"
+    },
+    "tests": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timestamp_utc": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tools_used": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "total_tokens_reported": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "turn_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "unknown_reasons": {
+      "type": "object"
+    },
+    "usage_scope": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "user_message_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "project_session_id",
+    "turn_id",
+    "task_id",
+    "stage",
+    "kind",
+    "timestamp_utc",
+    "started_at",
+    "ended_at",
+    "duration_ms",
+    "source",
+    "capture_mode",
+    "user_message_ref",
+    "assistant_response_ref",
+    "sanitized_text",
+    "redaction_status",
+    "model_requested",
+    "model_reported",
+    "effort_reported",
+    "input_tokens",
+    "cached_input_tokens",
+    "output_tokens",
+    "reasoning_tokens",
+    "total_tokens_reported",
+    "usage_scope",
+    "unknown_reasons",
+    "codex_capabilities_used",
+    "tools_used",
+    "safe_command_summary",
+    "files_changed",
+    "issue",
+    "decision",
+    "fix",
+    "tests",
+    "observed_result",
+    "exit_code",
+    "artifact_paths",
+    "git_branch",
+    "commit_shas",
+    "pr_url",
+    "ci_url",
+    "status",
+    "limitations",
+    "next_step",
+    "supersedes"
+  ],
+  "type": "object"
+}
