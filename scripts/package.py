@@ -9,6 +9,7 @@ from pathlib import Path
 
 from scripts.architecture import verify
 from scripts.evidence.__main__ import INDEX, check, export, git, records
+from scripts.print_pack import render
 
 
 def main():
@@ -74,7 +75,9 @@ def main():
     }
     (root / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf8")
     (root / INDEX.name).write_bytes(INDEX.read_bytes())
-    files = [source, root / "evidence.zip", root / "manifest.json", root / INDEX.name]
+    pdf = root / "CODEX_EVIDENCE_PACK.pdf"
+    render(pdf)
+    files = [source, root / "evidence.zip", root / "manifest.json", root / INDEX.name, pdf]
     (root / "SHA256SUMS").write_text(
         "".join(hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.name + "\n" for p in files),
         encoding="utf8",

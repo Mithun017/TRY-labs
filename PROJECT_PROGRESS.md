@@ -17,3 +17,6 @@ CHR-010 · Owner corrected the project name to TRY labs. Renamed the existing pu
 CHR-008 · First GitHub run stopped with nine test collection errors. Standalone pytest could not resolve project imports. Added the repository root to pytest configuration and reproduced the CI invocation locally.
 CHR-011 · Owner confirmed TRY labs as the exact display name. Automatic browser checks verify the title and wordmark on Workspace, Review, Studio, Library and Settings. The same GitHub repository is public under Mithun017/TRY-labs.
 CHR-008 · Confirmed the original collection failure is resolved. GitHub passed the full Linux job, browser journeys, packaging and clean release installation.
+CHR-008 · Verified the CPU-only preview on Windows and Linux CI. The local Compose build served all five models and retained five saved runs across restart. Added the printable companion and a public submission guide.
+## Release candidate · main
+Architecture v3 plus ADR 004/005. Last verified remote 2684514713460ffcdc068280f077467cf2a91c17 passed Linux CI. Release task CHR-008 active. Manual capture through the event index. Packaging adds scripts/print_pack.py, PDF, submission and verification docs. Next run uv run python -m scripts.package, scripts.rehearse and verify tag publication. Full limitations in docs/SUBMISSION.md.

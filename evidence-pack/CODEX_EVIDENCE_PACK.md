@@ -1,6 +1,6 @@
 # TRY labs · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/TRY-labs) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2026-12-31T14:02:41.635938Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
+Manual project evidence through 2026-12-31T19:02:38.022220Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
 The owner renamed the project to TRY labs during release preparation. Earlier CHRONOS artifacts preserve their original identity.
 Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
@@ -13,20 +13,20 @@ Stage | Recorded actions | Latest summary
 [Test](stages/Test.md) | 6 | Owner confirmed TRY labs as the exact display name. Automatic browser checks verify the title and wordmark on Workspace, Review, Studio, Library and Settings. The same GitHub repository is public under Mithun017/TRY-labs.
 [Review](stages/Review.md) | 4 | Codex self-review of f57abf5 found missing domain acceptance, stale fork controls, SSE read races and cancellation that left computation running. Added discriminated CES validation, snapshot reads and time-bounded worker children.
 [Document](stages/Document.md) | 1 | Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
-[Ship](stages/Ship.md) | 0 | Pending
+[Ship](stages/Ship.md) | 1 | Verified the CPU-only preview on Windows and Linux CI. The local Compose build served all five models and retained five saved runs across restart. Added the printable companion and a public submission guide.
 [Automate](stages/Automate.md) | 3 | Confirmed the original collection failure is resolved. GitHub passed the full Linux job, browser journeys, packaging and clean release installation.
 ## Reading the record
 The five models run locally. The original and corrected mobile layouts appear in the CHR-003 review. CHR-004 records the OCR correction, CHR-005 reconciles requests and CHR-007 covers recovery. Later branding checks use CHR-011. Historical records retain the original names.
 Stage counts include task openings and checkpoints. The event log is a partial record of visible activity. Exact per-message telemetry was unavailable. The latest tagged archive contains the authoritative revision and checksums in the companion manifest.
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 35 records
-- effort_reported · unknown · 0 keyed values across 35 records
-- input_tokens · unknown · 0 keyed values across 35 records
-- cached_input_tokens · unknown · 0 keyed values across 35 records
-- output_tokens · unknown · 0 keyed values across 35 records
-- reasoning_tokens · unknown · 0 keyed values across 35 records
-- total_tokens_reported · unknown · 0 keyed values across 35 records
+- model_reported · unknown · 0 keyed values across 36 records
+- effort_reported · unknown · 0 keyed values across 36 records
+- input_tokens · unknown · 0 keyed values across 36 records
+- cached_input_tokens · unknown · 0 keyed values across 36 records
+- output_tokens · unknown · 0 keyed values across 36 records
+- reasoning_tokens · unknown · 0 keyed values across 36 records
+- total_tokens_reported · unknown · 0 keyed values across 36 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -233,6 +233,15 @@ Related revision [de85c45b6](https://github.com/Mithun017/TRY-labs/commit/de85c4
 
 Checkpoint recorded. See associated test events for scope.
 Checkpoint revision [de85c45b6](https://github.com/Mithun017/TRY-labs/commit/de85c45b6c1663be650773d54257e1f0ccbcdae0)
+
+### [CHR-008](tasks/CHR-008.md) · Ship · [2026-12-31T19:02:38.022220Z](events/cb403c67a2d340a6ae3125d164ed0ff9.json)
+
+Verified the CPU-only preview on Windows and Linux CI. The local Compose build served all five models and retained five saved runs across restart. Added the printable companion and a public submission guide.
+docker compose up --build, scripts.smoke, restart, scripts.smoke --resume, scripts.e2e, GitHub clean archive installation
+Five engines succeeded. Five snapshots recovered with identical input digests. Corrected brand checked on all five pages. Tagged publication receipt follows the release revision.
+Loopback release only. Cloud credentials, live microphone and macOS unverified. No official deadline or complete per-turn usage stream.
+https://github.com/Mithun017/TRY-labs/actions/runs/52978082047
+Related revision [268451471](https://github.com/Mithun017/TRY-labs/commit/2684514713460ffcdc068280f077467cf2a91c17)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.

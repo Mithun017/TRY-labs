@@ -5,7 +5,12 @@
 TRY labs is the new name for this simulation studio. The original brief, development evidence and earlier screenshots retain the working name CHRONOS.
 Explore possibilities before they become reality. A local, CPU-first counterfactual simulation studio by Mithun017 with OpenAI Codex.
 
-## Quickstart
+## Docker quickstart
+From the extracted source or a checkout, run `docker compose up --build` and open [TRY labs](http://127.0.0.1:8719). Stop with `docker compose down`. This is a local preview. See [submission notes](docs/SUBMISSION.md) for scope, reproducibility and limitations.
+
+![TRY labs workspace](evidence-pack/artifacts/studio-final.png)
+
+## Native quickstart
 Install Python 3.12, uv and Node 24 with npm. From the checkout run these commands in PowerShell or a POSIX shell. Use npm.cmd on Windows if script execution is restricted.
 
 ```sh
