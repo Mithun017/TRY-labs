@@ -1,0 +1,80 @@
+name: Verify and release
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 7 * * 1'
+permissions:
+  contents: read
+jobs:
+  check:
+    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: '0.7.19'
+          enable-cache: false
+      - name: Install and validate
+        run: |
+          uv sync --locked --python 3.12
+          npm ci --ignore-scripts
+          npm run lint
+          npm run build
+          npm audit --audit-level=high
+          uv run ruff check chronos scripts tests
+          uv run ruff format --check chronos scripts tests
+          uv run python -m scripts.architecture check
+          uv run python -m scripts.evidence verify
+          uv run python -m scripts.contracts --check
+          ./node_modules/.bin/openapi-typescript contracts/openapi.json -o web/api.d.ts
+          git diff --exit-code
+          uv run pytest --cov=chronos --cov-branch
+          uv run python -m scripts.benchmark
+      - name: Browser journeys
+        run: |
+          uv run playwright install --with-deps chromium
+          uv run python -m scripts.e2e
+      - name: Verify release archive
+        if: github.event_name != 'pull_request'
+        run: |
+          uv run python -m scripts.package
+          uv run python -m scripts.rehearse
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: github.event_name != 'pull_request'
+        with:
+          name: verified-release
+          path: dist/
+          retention-days: 7
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Publish only verified tag assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --name verified-release --dir dist
+          cd dist
+          sha256sum -c SHA256SUMS
+          test "v$(jq -r .version manifest.json)" = "$TAG"
+          test "$(jq -r .revision manifest.json)" = "$GITHUB_SHA"
+          gh release create "$TAG" --verify-tag --title "CHRONOS $TAG" --notes "Local CPU release. Extract the source archive, then run docker compose up --build. See README for native setup, limitations and optional speech." CHRONOS-*.zip evidence.zip manifest.json SHA256SUMS CODEX_EVIDENCE_PACK.md

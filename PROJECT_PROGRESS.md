@@ -11,3 +11,5 @@ CHR-004 · Added a four-device estimator, local English OCR, optional Vosk speec
 CHR-005 · Implemented seeded DB admission, replica queues, timeouts, bounded retries and spare selection. Exact logical accounting passed for normal, overloaded and all-down cases.
 CHR-006 · Added finite FIFO network links and static road detours with explicit closures and reopening. The sample road cost rose from 5 to 10 minutes and returned to 5.
 CHR-007 · Codex self-review of f57abf5 found missing domain acceptance, stale fork controls, SSE read races and cancellation that left computation running. Added discriminated CES validation, snapshot reads and time-bounded worker children.
+CHR-008 · Configured pinned GitHub Actions for checks, scheduled regression, archive rehearsal and verified tag publication. Switched to loopback port 8719 after preflight detected 8765 was occupied.
+CHR-008 · Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.

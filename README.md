@@ -11,7 +11,7 @@ npm run build
 uv run --locked python -m scripts.dev
 ```
 
-Open http://127.0.0.1:8765 and choose Inclined plane → Run simulation. Select one second, Remove friction, Fork run. Compare the synchronized traces. Stop with Ctrl+C. The first install needs the network. Local calculations use no API keys. Keep the workspace cookie to reopen saved runs. The database is data/local.sqlite. This edition is loopback only.
+Open http://127.0.0.1:8719 and choose Inclined plane → Run simulation. Select one second, Remove friction, Fork run. Compare the synchronized traces. Stop with Ctrl+C. The first install needs the network. Local calculations use no API keys. Keep the workspace cookie to reopen saved runs. The database is data/local.sqlite. This edition is loopback only.
 
 ## Checks
 Run npm run lint, uv run pytest, uv run ruff check chronos scripts tests and uv run python -m scripts.e2e. Edge on Windows or Playwright Chromium on Linux (uv run playwright install chromium). Evidence uses python -m scripts.evidence verify.
@@ -19,3 +19,5 @@ Run npm run lint, uv run pytest, uv run ruff check chronos scripts tests and uv 
 ## Multi-page UI
 Use the theme switch in the header. Workspace, Review, Studio, Library and Settings each load a separate document. Bookmark a studio URL in the same workspace.
 [OCR, speech, optional NVIDIA and memory models](docs/MEDIA.md)
+## Distribution
+See [release and Compose instructions](docs/RELEASE.md), [walkthrough](docs/DEMO.md), [plugin and API guide](docs/PLUGINS.md), [cloud model](docs/CLOUD.md), [routing](docs/ROUTES.md), [operations](docs/OPERATIONS.md) and [performance](docs/PERFORMANCE.md).

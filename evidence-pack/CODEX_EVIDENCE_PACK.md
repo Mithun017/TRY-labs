@@ -1,28 +1,28 @@
 # CHRONOS · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2026-12-31T13:52:17.945620Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine#readme).
-Start the packaged source with docker compose up --build and open http://127.0.0.1:8765. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.
+Manual project evidence through 2026-12-31T13:54:10.895510Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine#readme).
+Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
 ## Lifecycle
 Stage | Recorded actions | Latest summary
 ---|---:|---
 [Understand](stages/Understand.md) | 1 | User requested execution of all 17 sections through release. Empty public checkout confirmed. Opened manual evidence capture.
 [Plan](stages/Plan.md) | 1 | Owner supplied workshop date and personal target. Reviewed architecture before mapping eight tasks. Git fetch confirmed bootstrap on main.
-[Build](stages/Build.md) | 14 | Opened against architecture v1 and task matrix.
+[Build](stages/Build.md) | 15 | Opened against architecture v1 and task matrix.
 [Test](stages/Test.md) | 4 | Checkpoint recorded. See associated test events for scope.
 [Review](stages/Review.md) | 4 | Checkpoint recorded. See associated test events for scope.
-[Document](stages/Document.md) | 0 | Pending
+[Document](stages/Document.md) | 1 | Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
 [Ship](stages/Ship.md) | 0 | Pending
-[Automate](stages/Automate.md) | 0 | Pending
+[Automate](stages/Automate.md) | 1 | Configured pinned GitHub Actions for checks, scheduled regression, archive rehearsal and verified tag publication. Switched to loopback port 8719 after preflight detected 8765 was occupied.
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 24 records
-- effort_reported · unknown · 0 keyed values across 24 records
-- input_tokens · unknown · 0 keyed values across 24 records
-- cached_input_tokens · unknown · 0 keyed values across 24 records
-- output_tokens · unknown · 0 keyed values across 24 records
-- reasoning_tokens · unknown · 0 keyed values across 24 records
-- total_tokens_reported · unknown · 0 keyed values across 24 records
+- model_reported · unknown · 0 keyed values across 27 records
+- effort_reported · unknown · 0 keyed values across 27 records
+- input_tokens · unknown · 0 keyed values across 27 records
+- cached_input_tokens · unknown · 0 keyed values across 27 records
+- output_tokens · unknown · 0 keyed values across 27 records
+- reasoning_tokens · unknown · 0 keyed values across 27 records
+- total_tokens_reported · unknown · 0 keyed values across 27 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -162,6 +162,22 @@ New empty-object test initially failed. Retest passed 22/22, 85% combined covera
 
 Checkpoint recorded. See associated test events for scope.
 Starting revision [f57abf529](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine/commit/f57abf529148250756d521428aa6729a3582a35a)
+
+### [CHR-008](tasks/CHR-008.md) · Build · [2026-12-31T13:52:24.779239Z](events/b7cdd2f429654233b24a80e4cbac5b26.json)
+
+Opened against architecture v1 and task matrix.
+Starting revision [97f4befdc](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine/commit/97f4befdc52316b8ab98bcaf5c461488fcda862c)
+
+### [CHR-008](tasks/CHR-008.md) · Automate · [2026-12-31T13:54:10.428303Z](events/8dfa43ab98144f15807a5de7b780b34d.json)
+
+Configured pinned GitHub Actions for checks, scheduled regression, archive rehearsal and verified tag publication. Switched to loopback port 8719 after preflight detected 8765 was occupied.
+docker compose config --quiet and scripts.preflight
+Configuration and new port passed locally. Docker Desktop started. Workflow runs pending.
+Related revision [97f4befdc](https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine/commit/97f4befdc52316b8ab98bcaf5c461488fcda862c)
+
+### [CHR-008](tasks/CHR-008.md) · Document · [2026-12-31T13:54:10.895510Z](events/92df7a0d4d3c44bfaf6148177a6d5d96.json)
+
+Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.

@@ -1,0 +1,20 @@
+FROM node:24-bookworm-slim AS client
+WORKDIR /src
+COPY package*.json tsconfig.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund
+COPY web web
+COPY scripts/ocr.mjs scripts/ocr.mjs
+RUN npm run build
+
+FROM python:3.12-slim-bookworm
+COPY --from=ghcr.io/astral-sh/uv:0.7.19 /uv /usr/local/bin/uv
+WORKDIR /app
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --no-install-project --no-cache && useradd --uid 10001 --create-home studio && mkdir data && chown studio data
+COPY chronos chronos
+COPY scripts/dev.py scripts/__init__.py scripts/
+COPY --from=client /src/web web
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/app/.venv/bin:${PATH}"
+USER studio
+EXPOSE 8719
+CMD ["python","-m","scripts.dev"]

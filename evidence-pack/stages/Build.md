@@ -14,3 +14,4 @@
 - [CHR-006](../events/33d49b22b5234a4684b4f1b58347c68e.json) Added finite FIFO network links and static road detours with explicit closures and reopening. The sample road cost rose from 5 to 10 minutes and returned to 5.
 - [CHR-006](../events/cf74ac2acbc1428db8878faa12798443.json) Checkpoint recorded. See associated test events for scope.
 - [CHR-007](../events/cc55a7c364ca44668ede799df459c3df.json) Opened against architecture v1 and task matrix.
+- [CHR-008](../events/b7cdd2f429654233b24a80e4cbac5b26.json) Opened against architecture v1 and task matrix.
