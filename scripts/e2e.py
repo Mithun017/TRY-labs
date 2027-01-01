@@ -213,6 +213,33 @@ def smoke():
         p.click("#clear")
         p.wait_for_selector("#example0")
         assert not p.locator("#resume").count()
+        from try_labs.graph import models
+
+        p.set_default_timeout(25000)
+        names = list(models)
+        for start in range(0, len(names), 6):
+            group = names[start : start + 6]
+            p.click("#browse")
+            p.click("#use-" + group[0])
+            for key in group[1:]:
+                p.click("#add-" + key)
+            p.click("#run")
+            expect(p.locator(".report")).to_have_count(len(group), timeout=25000)
+            with p.expect_download() as downloaded:
+                p.click("#json")
+            file = downloaded.value.path()
+            assert [n["model"] for n in json.loads(file.read_bytes())["nodes"]] == group
+            p.click("#home")
+            p.set_input_files(
+                "#files",
+                {"name": "trylabs.json", "mimeType": "application/json", "buffer": file.read_bytes()},
+            )
+            p.click("#run")
+            expect(p.locator(".report")).to_have_count(len(group), timeout=25000)
+            for i, key in enumerate(group):
+                expect(p.locator(".report").nth(i)).to_contain_text(models[key].name)
+            print("Browser replay", group, flush=True)
+            p.click("#home")
         assert not errors, errors
         print("Browser smoke passed", browser.version)
         browser.close()

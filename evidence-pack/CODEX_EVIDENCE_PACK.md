@@ -1,6 +1,6 @@
 # Trylabs · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/TRY-labs) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2027-01-01T03:15:20.925579Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
+Manual project evidence through 2027-01-01T03:22:36.322967Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
 The current display name is Trylabs. Earlier CHRONOS artifacts preserve their original identity.
 Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
@@ -9,8 +9,8 @@ Stage | Recorded actions | Latest summary
 ---|---:|---
 [Understand](stages/Understand.md) | 2 | Opened against the current architecture and task matrix.
 [Plan](stages/Plan.md) | 4 | Audited five working models and adopted Trylabs. The current checkout uses a registry but hardcodes UI ordering and treats all attachments as hardware. Planned a typed canvas in ADR 006.
-[Build](stages/Build.md) | 23 | Connected chemistry, physics and mathematics through typed canvas wires. Added a searchable home, glass surfaces, Motion transitions, sweeps, graph exports and a doubled-volume comparison.
-[Test](stages/Test.md) | 8 | Added run.bat for Windows. It starts the local Compose service, checks readiness and opens the workspace in Microsoft Edge.
+[Build](stages/Build.md) | 24 | Connected chemistry, physics and mathematics through typed canvas wires. Added a searchable home, glass surfaces, Motion transitions, sweeps, graph exports and a doubled-volume comparison.
+[Test](stages/Test.md) | 10 | All 47 canvas models across 26 subjects passed reference, changed-input, invalid-data and replay tests. The five original specialist workflows remain available.
 [Review](stages/Review.md) | 4 | Codex self-review of f57abf5 found missing domain acceptance, stale fork controls, SSE read races and cancellation that left computation running. Added discriminated CES validation, snapshot reads and time-bounded worker children.
 [Document](stages/Document.md) | 1 | Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
 [Ship](stages/Ship.md) | 3 | Published TRY labs v0.1.0. All public checksums passed. The downloaded ZIP ran all five simulations and preserved their results after restart.
@@ -20,13 +20,13 @@ The original five models run locally. The original and corrected mobile layouts 
 Stage counts include task openings and checkpoints. The event log is a partial record of visible activity. Exact per-message telemetry was unavailable. The latest tagged archive contains the authoritative revision and checksums in the companion manifest.
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 48 records
-- effort_reported · unknown · 0 keyed values across 48 records
-- input_tokens · unknown · 0 keyed values across 48 records
-- cached_input_tokens · unknown · 0 keyed values across 48 records
-- output_tokens · unknown · 0 keyed values across 48 records
-- reasoning_tokens · unknown · 0 keyed values across 48 records
-- total_tokens_reported · unknown · 0 keyed values across 48 records
+- model_reported · unknown · 0 keyed values across 51 records
+- effort_reported · unknown · 0 keyed values across 51 records
+- input_tokens · unknown · 0 keyed values across 51 records
+- cached_input_tokens · unknown · 0 keyed values across 51 records
+- output_tokens · unknown · 0 keyed values across 51 records
+- reasoning_tokens · unknown · 0 keyed values across 51 records
+- total_tokens_reported · unknown · 0 keyed values across 51 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -318,6 +318,27 @@ Related revision [c28e48d55](https://github.com/Mithun017/TRY-labs/commit/c28e48
 
 Checkpoint recorded. See associated test events for scope.
 Checkpoint revision [c28e48d55](https://github.com/Mithun017/TRY-labs/commit/c28e48d55114810e758cf7a9f4ac778368c26c5c)
+
+### [CHR-015](tasks/CHR-015.md) · Build · [2027-01-01T03:15:29.955625Z](events/974ed4e0f6ff442780bae74d408c7bcc.json)
+
+Opened against the current architecture and task matrix.
+Checkpoint revision [f9256df7f](https://github.com/Mithun017/TRY-labs/commit/f9256df7fd67db2193e07f51487755d5da9a802c)
+
+### [CHR-015](tasks/CHR-015.md) · Test · [2027-01-01T03:22:35.426656Z](events/01488862e22e459a9a0ce33410ebcd84.json)
+
+All 47 canvas models across 26 subjects passed reference, changed-input, invalid-data and replay tests. The five original specialist workflows remain available.
+Constant pressure matched the fixed-volume example and the RAM prefix matched ramp.
+Prioritized isobaric questions and added a word boundary. Added question tests across the registry.
+75 pytest tests and grouped Edge execution, JSON download, reimport and replay of all registered canvas models.
+All passed. Measured SQLite timings vary and are excluded from repeatability checks.
+Classroom scenarios only. One example per model does not establish general language coverage.
+https://github.com/Mithun017/TRY-labs/actions/runs/53080948810
+Related revision [f9256df7f](https://github.com/Mithun017/TRY-labs/commit/f9256df7fd67db2193e07f51487755d5da9a802c)
+
+### [CHR-015](tasks/CHR-015.md) · Test · [2027-01-01T03:22:36.322967Z](events/8aa2f5beec3748b99c452ea908dd8308.json)
+
+Checkpoint recorded. See associated test events for scope.
+Checkpoint revision [f9256df7f](https://github.com/Mithun017/TRY-labs/commit/f9256df7fd67db2193e07f51487755d5da9a802c)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.

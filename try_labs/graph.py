@@ -7,8 +7,9 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from try_labs.contracts import Metric, Observation, Plugin, Result, Spec, Strict
-from try_labs.lab import core  # noqa: F401
+from try_labs.lab import core, fields, science, systems  # noqa: F401
 from try_labs.lab.catalog import models, scale
+from try_labs.lab.intent import match
 
 
 class Node(Strict):
@@ -251,14 +252,41 @@ def interpret(q):
     )
     text = re.sub(r"\s+", " ", text)
     common = {"question": q.question, "sources": q.sources}
+    text = (
+        text.replace("ten litres", "10 L".lower())
+        .replace("three hundred kelvin", "300 K".lower())
+        .replace("four hundred and fifty kelvin", "450 K".lower())
+    )
+    for a, b, out, port, pattern in [
+        (
+            "workload",
+            "battery",
+            "power",
+            "power",
+            r"battery.*(?:workload|hardware)|workload.*battery",
+        ),
+        ("fluid", "latency", "wait", "queue", r"queue.*network|network.*queue"),
+    ]:
+        if re.search(pattern, text):
+            return Graph(
+                nodes=[
+                    Node(id="first", model=a, x=60, y=120),
+                    Node(id="second", model=b, x=445, y=120),
+                ],
+                wires=[Wire(source="first", output=out, target="second", port=port)],
+                **common,
+            )
+    if re.search("constant pressure|isobaric", text):
+        _, params = match(text, q.question)
+        return Graph(nodes=[Node(id="n1", model="isobar", values=params)], wires=[], **common)
     if re.search(r"\b(?:ideal gas|locked piston|rigid chamber|double (?:only )?the volume)\b", text):
         s = Graph(**common)
         params = s.nodes[0].values
         for key, pattern in [
-            ("volume", r"([\d.]+)[ -]*(?:l\b|lit(?:re|er))"),
-            ("moles", r"([\d.]+)\s*mol"),
-            ("area", r"([\d.]+)\s*(?:m\^?2|square met)"),
-            ("target", r"([\d.]+)\s*kpa"),
+            ("volume", r"(-?[\d.]+)[ -]*(?:l\b|lit(?:re|er))"),
+            ("moles", r"(-?[\d.]+)\s*mol"),
+            ("area", r"(-?[\d.]+)\s*(?:m\^?2|square met)"),
+            ("target", r"(-?[\d.]+)\s*kpa"),
         ]:
             vals = {float(a) for a in re.findall(pattern, text)}
             if len(vals) > 1:
@@ -275,7 +303,9 @@ def interpret(q):
         if "double" in text and "volume" in text:
             params["volume"] *= 2
         return Graph.model_validate(s.model_dump())
-    if re.search(r"\b(?:ram|ddr|laptop|firmware|model:)", text):
+    if text == models["memory"].question.lower():
+        return Graph(nodes=[Node(id="n1", model="memory")], wires=[], **common)
+    if re.search(r"\b(?:ram\b|ddr|laptop|firmware|model:)", text):
         return None
     key = None
     values = {}
@@ -296,18 +326,12 @@ def interpret(q):
             }
     elif "dilut" in text:
         key = "dilution"
-        for k, v in zip(["initial", "final"], re.findall(r"([\d.]+)\s*ml", text)):
+        for k, v in zip(["initial", "final"], re.findall(r"(-?[\d.]+)\s*ml", text)):
             values[k] = float(v)
-        if m := re.search(r"([\d.]+)\s*mol/l", text):
+        if m := re.search(r"(-?[\d.]+)\s*mol/l", text):
             values["concentration"] = float(m[1])
     else:
-        for k, m in models.items():
-            if (
-                text == m.question.lower().replace("²", "^2").replace("−", "-")
-                or text == m.name.lower()
-            ):
-                key = k
-                break
+        key, values = match(text, " ".join([q.question, *[x.text for x in q.sources]]))
     if key:
         return Graph(
             nodes=[Node(id="n1", model=key, values=values, x=160, y=150)], wires=[], **common

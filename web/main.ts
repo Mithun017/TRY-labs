@@ -158,7 +158,7 @@ async function home() {
   const labCards = [
     ["Mathematics", "math", "Explore functions and roots", "quadratic"],
     ["Chemistry", "chem", "Mix solutions and gases", "dilution"],
-    ["Physics", "phys", "Test forces and motion", "incline"],
+    ["Physics", "phys", "Test forces and motion", "projectile"],
   ];
   render(
     `<section class="intro"><canvas id="waves" aria-hidden="true"></canvas>
@@ -172,7 +172,7 @@ async function home() {
  <button class="primary" id="compile">Build canvas ${glyph("arrow")}</button></div><div class="row" id="keys" hidden></div>
  <input id="files" type="file" hidden multiple accept=".png,.json,.txt,.csv,audio/*"></div>
  </section>
- <div class="landing"><div class="toolbar heading"><h2>Explore labs</h2><button class="plain" id="browse">Browse all ${new Set([...catalog.map((m) => m.subject), ...labels.map((x) => x[1])]).size} labs ${glyph("arrow")}</button></div>
+ <div class="landing"><div class="toolbar heading"><h2>Explore labs</h2><button class="plain" id="browse">Browse all ${new Set(catalog.map((m) => m.subject)).size} labs ${glyph("arrow")}</button></div>
  <div class="disciplines">${labCards.map(([name, k, desc, id]) => `<button id="lab-${id}" class="discipline ${k}">${specimen(k)}<span class="symbol">${glyph(k)}</span><strong>${name}</strong><small>${desc}</small>${glyph("go")}</button>`).join("")}</div>
  <div class="toolbar heading"><h2>Connected experiment</h2><a href="/canvas" class="textlink">${glyph("canvas")} Connect labs</a></div>
  <section class="feature"><div class="mini">${["chem", "phys", "math"].map((k) => `<span class="symbol ${k}">${glyph(k)}</span>`).join("")}</div>

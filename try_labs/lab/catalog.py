@@ -13,7 +13,12 @@ conversions = {
     ("ms", "s"): 0.001,
     ("km", "m"): 1000,
     ("mm²", "m²"): 1e-6,
-    ("MPa", "Pa"): 1e6,
+    ("mm", "m"): 0.001,
+    ("ha", "m²"): 10000,
+    ("Wh", "J"): 3600,
+    ("km/s", "m/s"): 1000,
+    ("min", "s"): 60,
+    ("rad", "°"): 180 / math.pi,
     ("GB", "B"): 1e9,
 }
 conversions.update({(b, a): 1 / f for (a, b), f in conversions.items()})
@@ -65,6 +70,19 @@ class Model:
             "license": "Original Trylabs implementation",
             "runtime": "Local Python 3.12+ · CPU",
             "status": "ready",
+            "strict": True,
+            "dependencies": ["Python standard library", "Pydantic"],
+            "reference_case": f"tests/test_labs.py · {self.key}",
+            "max_samples": 1001,
+            "sample": {
+                "domain": "lab.graph",
+                "nodes": [{"id": "n1", "model": self.key, "values": self.normalize({})}],
+                "wires": [],
+            },
+            "conversions": {
+                u: {b: fac for (a, b), fac in conversions.items() if a == u}
+                for u in self.outputs.values()
+            },
             "actions": ["run", "branch", "export", "compare", "sweep"],
             "tolerance": "Reference tests use relative 1e-6, absolute 1e-8 unless stated",
         }

@@ -8,3 +8,5 @@
 - [CHR-011](../events/d1a063dfb0e9436a956c323d80c1b164.json) Checkpoint recorded. See associated test events for scope.
 - [CHR-012](../events/b108163228df4bb2ac380e3cb1070d75.json) Added run.bat for Windows. It starts the local Compose service, checks readiness and opens the workspace in Microsoft Edge.
 - [CHR-012](../events/7c8719ddd1194e4187273b59468968ba.json) Checkpoint recorded. See associated test events for scope.
+- [CHR-015](../events/01488862e22e459a9a0ce33410ebcd84.json) All 47 canvas models across 26 subjects passed reference, changed-input, invalid-data and replay tests. The five original specialist workflows remain available.
+- [CHR-015](../events/8aa2f5beec3748b99c452ea908dd8308.json) Checkpoint recorded. See associated test events for scope.

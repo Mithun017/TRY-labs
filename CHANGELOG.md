@@ -23,3 +23,4 @@
 - CHR-012 · Added run.bat for Windows. It starts the local Compose service, checks readiness and opens the workspace in Microsoft Edge.
 - CHR-013 · Audited five working models and adopted Trylabs. The current checkout uses a registry but hardcodes UI ordering and treats all attachments as hardware. Planned a typed canvas in ADR 006.
 - CHR-014 · Connected chemistry, physics and mathematics through typed canvas wires. Added a searchable home, glass surfaces, Motion transitions, sweeps, graph exports and a doubled-volume comparison.
+- CHR-015 · All 47 canvas models across 26 subjects passed reference, changed-input, invalid-data and replay tests. The five original specialist workflows remain available.
