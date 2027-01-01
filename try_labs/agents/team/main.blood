@@ -1,35 +1,421 @@
 namespace team
 
 @derive(std.Json)
-pub struct Edit { version: u64, id: u64, parents: Vec<u64>, member: u64, boss: u64 }
+pub struct Member {
+    name: str, parent: u64, kind: str, enabled: bool = true, x: u64 = 0, y: u64 = 0, folded: bool = false, active: bool = true
+}
 
-priv fn valid(parents: [u64]) -> bool {
-    if parents.len() == 0 || parents.len() > 64 { return false }
+@derive(std.Json)
+pub struct Order {
+    who: u64, job: str, deps: u64, unit: str, state: str = "queued",
+    attempt: u64 = 1, lease: u64 = 0, started: u64 = 0, ended: u64 = 0,
+    calls: u64 = 0, x: u64 = 0, y: u64 = 0, origin: u64 = 0
+}
+
+@derive(std.Json)
+pub struct State {
+    team: Vec<Member>, orders: Vec<Order>, facts: Vec<f64>, values: Vec<f64>,
+    rev: u64 = 0, hierarchy: u64 = 1, policy: u64 = 1, run: u64 = 0,
+    parent: u64 = 0, roster: u64 = 0, status: str = "idle", intent: str = "",
+    deadline: u64 = 0, decision: str = "", digest: str = "", expires: u64 = 0,
+    note: str = "", proposal: str = "", verified: bool = false, gas: bool = false,
+    reason: str = "", current: u64 = 0, limit: u64 = 16, series: Vec<f64>, check: Vec<f64>
+}
+
+@derive(std.Json)
+pub struct Request {
+    version: u64, id: str, op: str, now: u64, expected: u64, user: bool,
+    state: State, member: u64 = 0, boss: u64 = 0, facts: Vec<f64>,
+    jobs: Vec<str>, deps: Vec<u64>, units: Vec<str>, mentions: Vec<u64>,
+    body: str = "", digest: str = "", attempt: u64 = 0, index: u64 = 0
+}
+
+@derive(std.Json)
+pub struct Reply { version: u64 = 1, engine: str = "team-1.0.0", id: str, error: str, state: State }
+
+priv fn empty() -> State {
+    State { team: [], orders: [], facts: [], values: [], series: [], check: [] }
+}
+
+priv fn seed(mut s: State) {
+    let titles: Vec<str> = ["Lab Director","Intake","Scientific","Engineering","Decision sciences","Experiment","Independent review","Communication","Mathematics","Chemistry","Physics","Probability and statistics","Biology and ecology","Astronomy","Earth science and geology","Climate and environment","Geography and mapping","Electrical and electronics","Energy and batteries","Mechanical and materials engineering","Robotics and controls","Logistics and operations research","Economics and business","Agriculture and resource planning","Architecture and building science","Acoustics and sound","Social science and decision models","Computer science","Hardware","AI and machine learning","Cloud and DevOps","Networking","Data and databases","Urban transport"]
+    for i in 0..titles.len() {
+        let p: u64 = if i == 0 { 0 } else if i < 8 { 1 } else if i < 17 || i == 25 { 3 } else if i == 22 || i == 26 { 5 } else { 4 }
+        let k = if i < 8 { "Coordinator" } else if i < 11 { "Blood + local" } else { "Local solver" }
+        s.team.push(Member { name: titles[i].clone(), parent: p, kind: move k, folded: i > 0 && i < 8 })
+    }
+}
+
+priv fn project(mut s: State) -> bool {
+    let n = s.team.len()
+    if n == 0 || n > 64 { return false }
     let roots: u64 = 0
-    for i in 0..parents.len() {
-        if parents[i] == 0 { roots = roots + 1 }
-        let k = parents[i]
-        let hops: u64 = 0
+    let rows: Vec<u64> = []
+    for i in 0..n { rows.push(0) }
+    for i in 0..n {
+        if !s.team[i].active { continue }
+        if s.team[i].parent == 0 { roots = roots + 1 }
+        let k = s.team[i].parent
+        let depth: u64 = 0
         while k != 0 {
-            if k > parents.len() || hops >= parents.len() { return false }
-            k = parents[k-1]
-            hops = hops + 1
+            if k > n || depth >= n || !s.team[k-1].active { return false }
+            k = s.team[k-1].parent
+            depth = depth + 1
         }
+        s.team[i].x = 20 + depth * 228
+        s.team[i].y = 18 + rows[depth] * 75
+        rows[depth] = rows[depth] + 1
     }
     roots == 1
 }
 
-priv fn handle(text: str) -> str {
-    let q = std.json.decode<Edit>(text) ?? return "{}"
-    if q.version != 1 || q.member == 0 || q.member > q.parents.len() { return "{}" }
-    q.parents[q.member-1] = q.boss
-    if !valid(q.parents) { return "{}" }
-    std.json.encode(q)
+priv fn roster(mut s: State, q: Request) -> str {
+    if q.member == 0 || q.member > s.team.len() || q.boss > s.team.len() { return "Unknown member" }
+    let i = q.member-1
+    if !s.team[i].active { return "Archived member" }
+    if s.intent != "" && q.op != "grant" && q.op != "fold" { return "Wait for the run to finish" }
+    if q.op == "reparent" {
+        s.team[i].parent = q.boss
+    } else if q.op == "transfer" {
+        if q.member > 8 { return "Select a coordinator" }
+        for j in 0..s.team.len() {
+            if s.team[j].parent == 0 { s.team[j].parent = q.member }
+        }
+        s.team[i].parent = 0
+    } else if q.op == "archive" {
+        s.team[i].active = false
+    } else if q.op == "fold" {
+        s.team[i].folded = !s.team[i].folded
+    } else if q.op == "grant" {
+        s.team[i].enabled = !s.team[i].enabled
+        s.policy = s.policy + 1
+    } else {
+        return "Unknown roster operation"
+    }
+    if !project(mut s) { return "Cycle, orphan or missing director" }
+    if q.op != "fold" && q.op != "grant" { s.hierarchy = s.hierarchy + 1 }
+    ""
 }
 
-test "tree" {
-    assert valid([0,1,2])
-    assert !valid([0,3,2])
+priv fn worker(model: str) -> u64 {
+    match model {
+        "quadratic" | "calculus" | "triangle" | "matrix" | "circle" | "inverse" | "decay" => 9,
+        "gas" | "dilution" | "balance" | "moles" | "equilibrium" | "heat" | "ph" | "kinetics" | "isobar" | "elements" => 10,
+        "piston" | "ramp" | "projectile" | "collision" | "pendulum" | "spring" | "optics" | "field" => 11,
+        "coins" | "fit" => 12, "diversity" => 13, "orbit" => 14, "sediment" => 15,
+        "rain" => 16, "map" => 17, "dc" => 18, "battery" => 19, "stress" => 20,
+        "drive" => 21, "delivery" => 22, "business" => 23, "irrigation" => 24,
+        "building" => 25, "sound" => 26, "vote" => 27, "search" => 28,
+        "memory" | "workload" => 29, "weights" => 30, "fluid" => 31,
+        "latency" => 32, "database" => 33, "roads" => 34, _ => 0
+    }
+}
+
+priv fn allowed(s: State, who: u64) -> bool {
+    who > 0 && who <= s.team.len() && s.team[who-1].active && s.team[who-1].enabled
+}
+
+priv fn add(mut s: State, who: u64, job: str, deps: u64, unit: str) {
+    let col: u64 = 0
+    for i in 0..s.orders.len() {
+        if deps & (1 << i) != 0 && col <= s.orders[i].x { col = s.orders[i].x + 228 }
+    }
+    let row: u64 = 0
+    for a in s.orders { if a.x == col { row = row + 1 } }
+    s.orders.push(Order { who: who, job: job.clone(), deps: deps, unit: unit.clone(), x: col, y: 16 + row*96 })
+}
+
+priv fn plan(mut s: State, q: Request) -> str {
+    if s.intent != "" { return "Finish or cancel the current run" }
+    let branch = q.op == "area" || q.op == "volume"
+    let reuse = q.op == "area"
+    let old = s.run
+    let origin = if s.orders.len() > 0 { s.orders[0].origin } else { 0 }
+    if branch && (!s.verified || !s.gas) { return "Select a verified locked piston result" }
+    s.current = 0
+    if !branch {
+        s.note = ""
+        s.decision = ""
+        s.proposal = ""
+        s.digest = ""
+        s.gas = q.jobs.len() == 3 && q.jobs[0] == "gas" && q.jobs[1] == "piston" && q.jobs[2] == "inverse" && q.facts.len() == 6
+        s.facts = q.facts.clone()
+    } else {
+        let idx: u64 = if reuse { 4 } else { 0 }
+        s.facts[idx] = s.facts[idx] * 2.0
+    }
+    s.parent = if branch { old } else { 0 }
+    s.run = s.rev + 1
+    s.roster = s.hierarchy
+    s.orders.clear()
+    s.check.clear()
+    s.verified = false
+    if !reuse {
+        s.series.clear()
+        s.values.clear()
+    }
+    if s.gas {
+        for x in s.facts { if x <= 0.0 || x > 100000000.0 { return "Use positive values within the laboratory limits" } }
+        add(mut s,10,"Pressure",0,"Pa")
+        add(mut s,9,"Crossing",0,"K")
+        add(mut s,11,"Gas-side force",1,"N")
+        add(mut s,7,"Independent checks",7,"SI")
+        add(mut s,8,"Report",8,"")
+        if reuse {
+            for i in 0..2 {
+                s.orders[i].state = "reused"
+                s.orders[i].origin = if origin == 0 { old } else { origin }
+            }
+        }
+    } else {
+        if q.jobs.len() == 0 || q.jobs.len() > 16 || q.units.len() != q.jobs.len() || q.deps.len() != q.jobs.len() { return "Choose a supported canvas model" }
+        for i in 0..q.jobs.len() {
+            let who = worker(q.jobs[i])
+            if who == 0 || q.deps[i] >= 1 << i { return "Unknown model or invalid dependency" }
+            add(mut s,who,q.jobs[i],q.deps[i],q.units[i])
+        }
+    }
+    for mention in q.mentions {
+        let found = false
+        for a in s.orders { if a.who == mention { found = true } }
+        if !found { return "Mention does not match an assigned capability" }
+    }
+    if s.orders.len() > s.limit { return "Order budget exceeded" }
+    for a in s.orders { if !allowed(s,a.who) { return "Required specialist is disabled" } }
+    s.status = "queued"
+    s.intent = "dispatch"
+    s.deadline = q.now + 120000
+    s.reason = "Selected by registered model and required inputs"
+    ""
+}
+
+priv fn pressure(volume: f64, n: f64, t: f64) -> f64 { n * 8.314462618 * t / (volume / 1000.0) }
+priv fn force(p: f64, a: f64) -> f64 { p*a }
+priv fn inverse(volume: f64,n: f64,target: f64) -> f64 { target * volume / (n * 8.314462618) }
+priv fn magnitude(x: f64) -> f64 { if x < 0.0 { -x } else { x } }
+priv fn near(got: f64, want: f64) -> bool { magnitude(got-want) <= 0.000001 + 0.00000001*magnitude(want) }
+
+priv fn review(mut s: State) -> bool {
+    if s.values.len() != 6 || s.facts.len() != 6 || s.orders.len() < 3 { return false }
+    let f = s.facts.clone()
+    let k = 8314.462618 * f[1] / f[0]
+    let refs: Vec<f64> = [k*f[2], k*f[3], f[5]*1000.0/k, k*f[2]*f[4], k*f[3]*f[4], 100.0*(f[3]/f[2]-1.0)]
+    s.check = refs.clone()
+    if s.orders[0].unit != "Pa" || s.orders[1].unit != "K" || s.orders[2].unit != "N" { return false }
+    for j in 0..6 { if !near(s.values[j],refs[j]) { return false } }
+    true
+}
+
+priv fn science(mut s: State, i: u64) -> bool {
+    let f = s.facts.clone()
+    if i == 0 {
+        for j in 0..31 {
+            let t = f[2]+(f[3]-f[2])*j.to_f64()/30.0
+            s.series.push(pressure(f[0],f[1],t))
+        }
+        s.values = [s.series[0],s.series[30],0.0,0.0,0.0,0.0]
+    } else if i == 1 {
+        s.values[2] = inverse(f[0],f[1],f[5])
+    } else if i == 2 {
+        s.values[3] = force(s.values[0],f[4])
+        s.values[4] = force(s.values[1],f[4])
+        s.values[5] = 100.0*(s.values[1]/s.values[0]-1.0)
+    } else if i == 3 {
+        if !review(mut s) { return false }
+    } else {
+        let t = s.values[2]
+        let outside = (t < f[2] && t < f[3]) || (t > f[2] && t > f[3])
+        s.reason = if outside { "Target outside plotted interval" } else { "Target inside plotted interval" }
+        s.verified = true
+    }
+    true
+}
+
+priv fn terminal(mut s: State,status: str,why: str) {
+    s.intent = ""
+    s.status = status.clone()
+    s.reason = why.clone()
+}
+
+priv fn dispatch(mut s: State,q: Request) -> str {
+    let done: u64 = 0
+    let failed = false
+    for i in 0..s.orders.len() {
+        let state = s.orders[i].state.clone()
+        if state == "done" || state == "reused" { done = done | (1 << i) }
+        if state == "failed" || state == "blocked" { failed = true }
+        if state != "queued" { continue }
+        let deps = s.orders[i].deps
+        if deps & done != deps {
+            s.orders[i].state = "blocked"
+            failed = true
+            continue
+        }
+        if !allowed(s,s.orders[i].who) {
+            s.orders[i].state = "failed"
+            failed = true
+            continue
+        }
+        s.current = i
+        s.orders[i].state = "sent"
+        s.orders[i].lease = q.now + 15000
+        s.intent = "accept"
+        s.status = "running"
+        return ""
+    }
+    if failed { terminal(mut s,"partial","An order failed or a prerequisite was unavailable") }
+    else if done == (1 << s.orders.len()) - 1 {
+        s.status = "completed"
+        s.intent = ""
+    } else { return "Unfinished work" }
+    ""
+}
+
+priv fn advance(mut s: State, q: Request) -> str {
+    if q.user || s.intent == "" || s.intent != q.op { return "No matching work order" }
+    if q.op == "dispatch" {
+        if q.now > s.deadline { terminal(mut s,"expired","Run deadline exceeded")
+            return "" }
+        return dispatch(mut s,q)
+    }
+    let i = q.index
+    if i >= s.orders.len() || s.orders[i].attempt != q.attempt { return "Stale attempt" }
+    let st = s.orders[i].state.clone()
+    if q.op == "stop" && st == "stop_requested" {
+        s.orders[i].state = "cancelled"
+        terminal(mut s,"cancelled","Local worker stopped")
+        return ""
+    }
+    if st != "sent" && st != "accepted" && st != "working" { return "Order is not active" }
+    if q.now > s.orders[i].lease || q.now > s.deadline {
+        s.orders[i].state = "expired"
+        terminal(mut s,"expired","Lease expired")
+        return ""
+    }
+    if !allowed(s,s.orders[i].who) {
+        s.orders[i].state = "failed"
+        terminal(mut s,"failed","Permission revoked")
+        return ""
+    }
+    if q.op == "accept" && st == "sent" {
+        s.orders[i].state = "accepted"
+        s.orders[i].started = q.now
+        s.intent = "progress"
+    } else if q.op == "progress" && st == "accepted" {
+        s.orders[i].state = "working"
+        s.orders[i].lease = q.now + 30000
+        s.intent = if s.gas { "finish" } else { "adapter" }
+    } else if st == "working" && (q.op == "finish" || q.op == "adapter") {
+        let ok = if s.gas { science(mut s,i) } else { q.body == "ok" }
+        s.orders[i].calls = s.orders[i].calls + 1
+        s.orders[i].state = if ok { "done" } else { "failed" }
+        s.orders[i].ended = q.now
+        s.intent = "dispatch"
+        if !ok && s.gas { terminal(mut s,"disputed","Pressure to force edge or SI reference mismatch") }
+    } else { return "Invalid transition" }
+    ""
+}
+
+priv fn decide(mut s: State,q: Request) -> str {
+    if !q.user {
+        if q.op == "authorize" {
+            if s.intent != "adapter" || q.index != s.current || q.index >= s.orders.len() { return "Unknown effect" }
+            let a = s.orders[q.index].clone()
+            if !allowed(s,a.who) || a.attempt != q.attempt || a.state != "working" || q.now > a.lease || q.now > s.deadline { s.intent = "" }
+            return ""
+        }
+        return advance(mut s,q)
+    }
+    match q.op {
+        "discover" | "replay" => "",
+        "reparent" | "transfer" | "fold" | "grant" | "archive" => roster(mut s,q),
+        "budget" => {
+            if q.index < 1 || q.index > 16 { return "Use 1 to 16 orders" }
+            s.limit = q.index
+            ""
+        },
+        "submit" | "area" | "volume" => {
+            if s.decision == "pending" { return "Resolve the proposed notebook change first" }
+            plan(mut s,q)
+        },
+        "cancel" => {
+            if s.intent == "" { return "No active run" }
+            s.intent = ""
+            for a in mut s.orders {
+                if a.state == "queued" || a.state == "sent" { a.state = "cancelled" }
+                else if a.state == "working" || a.state == "accepted" {
+                    a.state = "stop_requested"
+                    s.intent = "stop"
+                }
+            }
+            s.status = if s.intent == "stop" { "stop_requested" } else { "cancelled" }
+            ""
+        },
+        "retry" => {
+            if s.intent != "" || (s.status != "partial" && s.status != "expired" && s.status != "failed") { return "No retryable failure" }
+            for a in mut s.orders {
+                if a.state == "failed" || a.state == "expired" || a.state == "blocked" {
+                    if a.attempt >= 3 { return "Retry budget exhausted" }
+                    a.attempt = a.attempt + 1
+                    a.state = "queued"
+                }
+            }
+            s.status = "queued"
+            s.intent = "dispatch"
+            s.deadline = q.now + 120000
+            ""
+        },
+        "review" => {
+            if s.status != "completed" || !s.gas || !allowed(s,7) { return "Independent review unavailable" }
+            s.verified = review(mut s)
+            if s.verified { s.reason = "Independent review passed all six SI references" }
+            else { terminal(mut s,"disputed","Pressure to force edge or SI reference mismatch") }
+            ""
+        },
+        "propose" => {
+            if s.run == 0 || q.body == "" || s.decision == "pending" || q.digest == "" { return "Select an investigation and one change" }
+            s.digest = q.digest.clone()
+            s.proposal = q.body.clone()
+            s.decision = "pending"
+            s.expires = q.now + 300000
+            ""
+        },
+        "approve" | "reject" => {
+            if s.decision != "pending" || q.digest != s.digest { return "Approval mismatch" }
+            if q.now > s.expires { s.decision = "expired" }
+            else if q.op == "reject" { s.decision = "rejected" }
+            else if !allowed(s,8) { return "Notebook access revoked" }
+            else {
+                s.note = s.proposal.clone()
+                s.decision = "applied"
+            }
+            ""
+        },
+        _ => "Unknown command"
+    }
+}
+
+test "SI fixtures" {
+    assert near(pressure(10.0,1.0,300.0),249433.87854)
+    assert near(force(pressure(10.0,1.0,450.0),0.01),3741.5081781)
+    assert near(inverse(10.0,1.0,300.0),360.817065)
+}
+
+priv fn handle(text: str) -> str {
+    let q = std.json.decode<Request>(text) ?? return "{}"
+    let s = q.state.clone()
+    if s.team.len() == 0 { seed(mut s) }
+    let err = if q.version != 1 || !project(mut s) || q.expected != s.rev { "Invalid revision or hierarchy" } else { decide(mut s,q) }
+    if err == "" && q.op != "discover" && q.op != "replay" && q.op != "authorize" { s.rev = s.rev + 1 }
+    std.json.encode(Reply { id: q.id.clone(), error: move err, state: move s })
+}
+
+test "reject opposing reporting edges" {
+    let s = empty()
+    seed(mut s)
+    assert project(mut s)
+    s.team[2].parent = 10
+    assert !project(mut s)
 }
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {

@@ -2,6 +2,7 @@
 !try_labs/
 !try_labs/**/*.py
 !try_labs/agents/planner/*.blood
+!try_labs/agents/team/*.blood
 try_labs/agents/bin/
 !web/
 !web/*.ts

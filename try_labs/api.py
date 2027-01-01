@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import Field
 
 from try_labs import providers, store
+from try_labs.agents import desk
 from try_labs.contracts import Strict
 from try_labs.graph import Graph, models
 from try_labs.plugins.physics import Change, Incline
@@ -25,10 +26,15 @@ async def life(app):
     if os.getenv("TRY_LABS_MODE", "local") != "local":
         raise RuntimeError("Hosted mode disabled")
     store.init()
-    yield
+    close = desk.start()
+    try:
+        yield
+    finally:
+        close()
 
 
 app = FastAPI(lifespan=life, version="1.1.0", title="Trylabs", docs_url=None, redoc_url=None)
+app.include_router(desk.router)
 base = "/api/v1"
 
 
@@ -285,6 +291,11 @@ def document(page: str, title: str):
 @app.get("/", include_in_schema=False)
 def workspace_page():
     return document("workspace", "Experiment workspace")
+
+
+@app.get("/team", include_in_schema=False)
+def team_page():
+    return document("team", "Scientific team")
 
 
 @app.get("/canvas", include_in_schema=False)

@@ -177,6 +177,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/team": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Query */
+        get: operations["query_api_v1_team_get"];
+        put?: never;
+        /** Command */
+        post: operations["command_api_v1_team_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/transcribe": {
         parameters: {
             query?: never;
@@ -362,6 +380,55 @@ export interface components {
              * @default 350
              */
             timeout_ms: number;
+        };
+        /** Command */
+        Command: {
+            /**
+             * Body
+             * @default
+             */
+            body: string;
+            /**
+             * Boss
+             * @default 0
+             */
+            boss: number;
+            /** Command Id */
+            command_id: string;
+            /**
+             * Digest
+             * @default
+             */
+            digest: string;
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Index
+             * @default 0
+             */
+            index: number;
+            /**
+             * Member
+             * @default 0
+             */
+            member: number;
+            /**
+             * Source Revision
+             * @default 0
+             */
+            source_revision: number;
+            spec?: components["schemas"]["Graph"] | null;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "submit" | "area" | "volume" | "review" | "retry" | "cancel" | "grant" | "reparent" | "fold" | "transfer" | "archive" | "propose" | "approve" | "reject" | "budget";
+            /**
+             * Version
+             * @default 1
+             * @constant
+             */
+            version: 1;
         };
         /** Device */
         Device: {
@@ -1216,6 +1283,71 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["Prompt"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    query_api_v1_team_get: {
+        parameters: {
+            query?: {
+                after?: number;
+                at?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    command_api_v1_team_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Command"];
             };
         };
         responses: {

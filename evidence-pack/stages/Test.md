@@ -13,3 +13,5 @@
 - [CHR-016](../events/e92c2d211fe44a3387fa87afe21a8f75.json) Verified 50 models in Edge, including CSV fitting, the periodic table and circle geometry. Reviewed light and dark layouts, playback and the locked piston comparison.
 - [CHR-020](../events/202f58c2d34548279ac7ed8b4c44e393.json) Standardized Trylabs in the launcher, metadata, reports, task links and 0.2.1 distribution. Preserved browser draft recovery and raw evidence.
 - [CHR-020](../events/df4cbda90049436a989e2629554c4515.json) Checkpoint recorded. See associated test events for scope.
+- [CHR-023](../events/30b6445915eb4588bbc139132bf1a4aa.json) Connected Blood roster, work orders, independent checks and notebook consent to the workspace journal and registered solvers.
+- [CHR-023](../events/127f11e179024540809a4e8f0fc965b6.json) Checkpoint recorded. See associated test events for scope.

@@ -1,7 +1,8 @@
-"""Build only the trusted Trylabs dependency planner. No compiler in the runtime."""
+"""Build the trusted Trylabs planner and scientific team. No compiler in the runtime."""
 
 import argparse
 import hashlib
+import json
 import os
 import platform
 import shutil
@@ -51,9 +52,10 @@ def build(root, download):
 
     def run(*args):
         return subprocess.run(
-            [compiler, *args], env=env, cwd=PACKAGE, check=True, text=True, stdout=subprocess.PIPE
+            [compiler, *args], env=env, cwd=package, check=True, text=True, stdout=subprocess.PIPE
         ).stdout
 
+    package = PACKAGE
     version = run("--version")
     if not version.startswith(f"blood {VERSION} "):
         raise SystemExit(f"Expected Blood {VERSION}. Found {version}")
@@ -69,6 +71,39 @@ def build(root, download):
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(binary, target)
     print("Verified gas schedule 1 -> 6 with", target.name)
+    package = PACKAGE.parent / "team"
+    env["BLOOD_DB"] = str(root / "team-store")
+    for command in ["check", "lint", "test"]:
+        print(run(command), flush=True)
+    binary = root / ("team" + SUFFIX)
+    print(run("build", "-o", str(binary)), flush=True)
+    probe = {
+        "version": 1,
+        "id": "build",
+        "op": "discover",
+        "now": 0,
+        "expected": 0,
+        "user": True,
+        "state": {k: [] for k in ("team", "orders", "values", "facts", "series", "check")},
+        "facts": [],
+        "jobs": [],
+        "deps": [],
+        "units": [],
+        "mentions": [],
+    }
+    response = subprocess.run(
+        [binary],
+        input=json.dumps(probe) + "\n",
+        text=True,
+        capture_output=True,
+        timeout=5,
+        check=True,
+    )
+    reply = json.loads(response.stdout)
+    if reply["engine"] != "team-1.0.0" or len(reply["state"]["team"]) != 34:
+        raise SystemExit("Team build probe failed")
+    shutil.copy2(binary, target.parent / binary.name)
+    print("Native team discovery passed")
 
 
 if __name__ == "__main__":

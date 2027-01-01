@@ -292,7 +292,10 @@ def interpret(q):
     if re.search("constant pressure|isobaric", text):
         _, params = match(text, q.question)
         return Graph(nodes=[Node(id="n1", model="isobar", values=params)], wires=[], **common)
-    if re.search(r"\b(?:ideal gas|locked piston|rigid chamber|double (?:only )?the volume)\b", text):
+    if re.search(
+        r"\b(?:ideal gas|locked piston|rigid chamber|fixed volume.{0,70}pressure|double (?:only )?the volume)\b",
+        text,
+    ):
         s = Graph(**common)
         params = s.nodes[0].values
         for key, pattern in [
