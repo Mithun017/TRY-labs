@@ -2,7 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#090B0E" />
     <title>%TITLE% · Trylabs</title>
     <meta
       name="description"
@@ -16,18 +20,20 @@
     <script type="module" src="/build/main.js"></script>
   </head>
   <body data-page="%PAGE%">
+    <a class="skip-link" href="#main">Skip to workspace</a>
     <header>
       <a id="brand" href="/"
-        ><img width="34" height="34" src="/static/mark.svg" alt="" />Trylabs</a
+        ><img width="32" height="32" src="/static/mark.svg" alt="" />Trylabs</a
       >
-      <nav>
+      <nav aria-label="Primary">
         <a id="home" href="/">Workspace</a
         ><a id="canvas" href="/canvas">Canvas</a
         ><a id="library" href="/library">Library</a>
       </nav>
-      <div class="row">
-        <small class="local"><i></i> Local engine</small
-        ><button id="theme" title="Switch theme">Theme</button
+      <div class="row header-actions">
+        <small class="local" title="Loopback CPU simulation engine"
+          ><i></i>Local engine</small
+        ><button id="theme" type="button" title="Switch theme">Theme</button
         ><a
           id="settings"
           href="/settings"
@@ -43,7 +49,7 @@
         <p>Connecting to the local engine…</p>
       </section>
     </main>
-    <dialog>
+    <dialog aria-modal="true">
       <form method="dialog">
         <button aria-label="Close" class="right">Close ×</button>
       </form>

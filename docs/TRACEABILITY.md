@@ -18,6 +18,8 @@ REQ-CANVAS | CHR-014 | A1–A10 | 013 | gas graph and visual connections | nativ
 REQ-LABS | CHR-015 | A4–A9 | 014 | catalog oracles | disable new model
 REQ-EXPLORE | CHR-016 | A1–A12 | 015 | browser, import, replay and release | prior tag
 REQ-PUBLIC2 | CHR-017 | A10–A12 | 016 | published tag, hashes, Compose restart | previous release
+REQ-OWNERUI | CHR-018 | A1 A2 | 017 | local fonts, transitions and browser replays | v0.2.0
+REQ-PLANNER | CHR-019 | A5 A7 A8 A9 | 018 | native planner, malformed results, solver parity | Python fallback
 
 Evidence for each row lives under evidence-pack/tasks/{Task}.md with event and commit links in the index. See PLAN for sequencing.
 

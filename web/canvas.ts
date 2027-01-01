@@ -18,7 +18,7 @@ import {
   type Run,
 } from "./main.js";
 import { scene, playback, sweepMap } from "./scenes.js";
-import { glyph, kind, enter } from "./visual.js";
+import { glyph, kind, enter, confirmToast } from "./visual.js";
 import type { components } from "./api";
 type Params = Record<string, number | string>;
 type Block = Required<components["schemas"]["Node"]>;
@@ -419,38 +419,40 @@ export async function loadCanvas(models: Model[]) {
   palette();
   function inspect(n: Block) {
     const m = lookup(n.model);
+    const fields = Object.entries(m.inputs)
+      .map(([k, f]) => {
+        const w = graph.wires.find((w) => w.target === n.id && w.port === k);
+        const val = n.values[k],
+          label =
+            title(k) +
+            (f.unit && f.unit !== "text" ? " · " + esc(f.unit) : "");
+        if (w)
+          return `<div class="field-box"><span class="field-label">${label}</span><button class="disconnect" id="unlink-${k}">${glyph("canvas")}${title(w.output)} ×</button></div>`;
+        if (m.id === "fit")
+          return `<label class="field-box"><span class="field-label">CSV · last row held out</span><textarea rows="6" id="p-data">${esc(val)}</textarea></label>`;
+        if (f.options)
+          return `<label class="field-box"><span class="field-label">${label}</span>${f.options.length ? `<select id="p-${k}">${f.options.map((o) => `<option ${o === val ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>` : `<input id="p-${k}" value="${esc(val)}">`}</label>`;
+        const range = Math.max(Math.abs(+val) * 2, f.step * 20);
+        return `<label class="slide"><span class="slide-head"><span>${label}</span><output id="v-${k}">${fmt(val)}</output></span><input aria-label="${label}" id="p-${k}" type="range" min="${Math.max(f.low, -range)}" max="${Math.min(f.high, range)}" step="${f.step}" value="${esc(val)}"></label>`;
+      })
+      .join("");
+    const precise = Object.entries(m.inputs)
+      .filter(
+        ([k, f]) =>
+          !f.options &&
+          !graph.wires.some((w) => w.target === n.id && w.port === k),
+      )
+      .map(
+        ([k, f]) =>
+          `<label>${title(k)} · ${esc(f.unit)}<input type="number" step="any" id="exact-${k}" value="${esc(n.values[k])}"></label>`,
+      )
+      .join("");
     $("controls").innerHTML =
-      `<div class="nodeTitle">${modelName(m)}</div><p class="formula">${esc(m.formula)}</p><small>Check assumptions · missing values use defaults</small>` +
-      Object.entries(m.inputs)
-        .map(([k, f]) => {
-          const w = graph.wires.find((w) => w.target === n.id && w.port === k);
-          const val = n.values[k],
-            label =
-              title(k) +
-              (f.unit && f.unit !== "text" ? " · " + esc(f.unit) : "");
-          if (w)
-            return `<small>${label}</small><button class="disconnect" id="unlink-${k}">${glyph("canvas")}${title(w.output)} ×</button>`;
-          if (m.id === "fit")
-            return `<label>CSV · last row held out<textarea rows="6" id="p-data">${esc(val)}</textarea></label>`;
-          if (f.options)
-            return `<label>${label}${f.options.length ? `<select id="p-${k}">${f.options.map((o) => `<option ${o === val ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>` : `<input id="p-${k}" value="${esc(val)}">`}</label>`;
-          const range = Math.max(Math.abs(+val) * 2, f.step * 20);
-          return `<label class="slide">${label}<output id="v-${k}">${fmt(val)}</output><input aria-label="${label}" id="p-${k}" type="range" min="${Math.max(f.low, -range)}" max="${Math.min(f.high, range)}" step="${f.step}" value="${esc(val)}"></label>`;
-        })
-        .join("") +
-      `<details><summary>Precise values</summary>${Object.entries(m.inputs)
-        .filter(
-          ([k, f]) =>
-            !f.options &&
-            !graph.wires.some((w) => w.target === n.id && w.port === k),
-        )
-        .map(
-          ([k, f]) =>
-            `<label>${title(k)} · ${esc(f.unit)}<input type="number" step="any" id="exact-${k}" value="${esc(n.values[k])}"></label>`,
-        )
-        .join(
-          "",
-        )}</details><p>${esc(m.limits)}</p><small>${esc(m.reference)}</small><div class="row"><button id="copyNode">Duplicate</button><button id="removeNode" ${graph.nodes.length === 1 ? "disabled" : ""}>Remove</button></div>`;
+      `<div class="inspect-head"><div class="nodeTitle">${modelName(m)}</div><p class="formula">${esc(m.formula)}</p></div>` +
+      `<div class="inspect-section"><div class="inspect-label"><span>Parameters</span><small>Defaults fill gaps</small></div><div class="inspect-fields">${fields}</div></div>` +
+      `<details class="inspect-precise"><summary>Precise values</summary>${precise}</details>` +
+      `<div class="inspect-meta"><p>${esc(m.limits)}</p><small>${esc(m.reference)}</small></div>` +
+      `<div class="inspect-actions"><button id="copyNode">Duplicate</button><button id="removeNode" ${graph.nodes.length === 1 ? "disabled" : ""}>Remove</button></div>`;
     for (const [k, f] of Object.entries(m.inputs)) {
       if ($("unlink-" + k)) {
         on("unlink-" + k, () =>
@@ -525,6 +527,7 @@ export async function loadCanvas(models: Model[]) {
         block(selected).values = { ...n.values };
         rebuild();
       }
+      confirmToast("Model duplicated", $("copyNode"));
     });
     on("removeNode", () => {
       record();
@@ -536,6 +539,7 @@ export async function loadCanvas(models: Model[]) {
       graph.objective = "";
       rebuild();
       fit();
+      confirmToast("Model removed");
     });
   }
   function sweep() {
@@ -603,11 +607,13 @@ export async function loadCanvas(models: Model[]) {
     graph = structuredClone(original);
     rebuild();
     fit();
+    confirmToast("Canvas reset", $("resetGraph"));
   });
   on("save", async () => {
     const clean = await api<Graph>("validate", graph);
     download("Trylabs-canvas.json", JSON.stringify(clean, null, 2));
     message("Template saved as JSON");
+    confirmToast("Template saved", $("save"));
   });
   $("hypothesis").oninput = () => {
     graph.hypothesis = value("hypothesis").value;
@@ -657,10 +663,15 @@ function plot(rows: Params[], previous: Params[] = [], index = 0) {
     Y = (v: number) => 180 - (155 * (v - ymin)) / (ymax - ymin || 1);
   const points = (data: Params[]) =>
     data.map((r) => X(+r[x]) + "," + Y(+r[y])).join(" ");
-  return `<figure><figcaption>${title(y)} by ${title(x)}${fit ? " · line = prediction, dots = readings" : ""}${previous.length ? " · dashed baseline" : ""}</figcaption><svg viewBox="0 0 535 220" class="plot" role="img" aria-label="${esc(y)} by ${esc(x)}. Data table below">
- ${[0, 0.25, 0.5, 0.75, 1].map((f) => `<path stroke="var(--line)" d="M74 ${180 - 155 * f}h430"/><text x="69" y="${184 - 155 * f}" text-anchor="end">${fmt(+(ymin + (ymax - ymin) * f).toPrecision(4))}</text><text x="${74 + 430 * f}" y="203" text-anchor="middle">${fmt(+(xmin + (xmax - xmin) * f).toPrecision(4))}</text>`).join("")}
- ${previous.length && previous.every((r) => typeof r[x] === "number" && typeof r[y] === "number") ? `<polyline points="${points(previous)}" fill="none" stroke="var(--gold)" stroke-dasharray="5 4" stroke-width="2.4"/>` : ""}
- <polyline fill="none" stroke="var(--blue)" stroke-width="2.7" points="${points(fit ? rows.map((r) => ({ ...r, [y]: r.predicted })).sort((a: Params, b: Params) => +a[x] - +b[x]) : rows)}"/>${rows.map((r, i) => `<circle class="dot" data-i="${i}" r="2.4" cx="${X(+r[x])}" cy="${Y(+r[y])}"><title>${esc(x)} ${fmt(r[x])} · ${esc(y)} ${fmt(r[y])}</title></circle>`).join("")}</svg>
+  const area =
+    !fit && rows.length > 1
+      ? `<polygon fill="url(#plotArea${index})" points="${X(+rows[0][x])},180 ${points(rows)} ${X(+rows[rows.length - 1][x])},180"/>`
+      : "";
+  return `<figure><figcaption>${title(y)} by ${title(x)}${fit ? " · line = prediction, dots = readings" : ""}${previous.length ? " · dashed baseline" : ""}</figcaption><svg viewBox="0 0 535 220" class="plot" role="img" aria-label="${esc(y)} by ${esc(x)}. Data table below"><defs><linearGradient id="plotArea${index}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--blue)" stop-opacity="0.22"/><stop offset="100%" stop-color="var(--blue)" stop-opacity="0"/></linearGradient></defs>
+ ${[0, 0.25, 0.5, 0.75, 1].map((f) => `<path stroke="var(--line)"${f ? ' stroke-dasharray="3 4"' : ""} d="M74 ${180 - 155 * f}h430"/><text x="69" y="${184 - 155 * f}" text-anchor="end">${fmt(+(ymin + (ymax - ymin) * f).toPrecision(4))}</text><text x="${74 + 430 * f}" y="203" text-anchor="middle">${fmt(+(xmin + (xmax - xmin) * f).toPrecision(4))}</text>`).join("")}
+ ${area}
+ ${previous.length && previous.every((r) => typeof r[x] === "number" && typeof r[y] === "number") ? `<polyline points="${points(previous)}" fill="none" stroke="var(--gold)" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>` : ""}
+ <polyline fill="none" stroke="var(--blue)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" points="${points(fit ? rows.map((r) => ({ ...r, [y]: r.predicted })).sort((a: Params, b: Params) => +a[x] - +b[x]) : rows)}"/>${rows.map((r, i) => `<circle class="dot" data-i="${i}" r="2.4" cx="${X(+r[x])}" cy="${Y(+r[y])}"><title>${esc(x)} ${fmt(r[x])} · ${esc(y)} ${fmt(r[y])}</title></circle>`).join("")}</svg>
  <input class="scrub" aria-label="Inspect sample" id="scrub${index}" type="range" min="0" max="${rows.length - 1}" value="${rows.length - 1}"><output id="read${index}"></output></figure>`;
 }
 export function results(
@@ -708,7 +719,7 @@ export function results(
       )
     : "";
   render(
-    `<div class="wrap findings"><div class="toolbar"><div><div class="kicker">Saved experiment · ${obs.length} model${obs.length === 1 ? "" : "s"}</div><h1>${esc(r.name)}</h1></div><div class="row"><button id="edit">${glyph("canvas")} Edit canvas</button>${gas ? '<button class="primary" id="double">Double volume &amp; repeat</button>' : ""}</div></div>
+    `<div class="wrap findings"><div class="toolbar"><div><div class="meta-line">Saved experiment · ${obs.length} model${obs.length === 1 ? "" : "s"}</div><h1>${esc(r.name)}</h1></div><div class="row"><button id="edit">${glyph("canvas")} Edit canvas</button>${gas ? '<button class="primary" id="double">Double volume &amp; repeat</button>' : ""}</div></div>
  <div class="row section"><button id="json">Export JSON</button><button id="csv">CSV</button><button id="print">Print</button><button id="again">Run again</button></div>
  ${s.hypothesis ? `<p>Prediction · ${esc(s.hypothesis)}</p>` : ""}${s.wires.length ? `<div class="connections">${s.wires.map((w) => `<span>${esc(s.nodes.find((n) => n.id === w.source)?.model)} · ${title(w.output)} → ${esc(s.nodes.find((n) => n.id === w.target)?.model)} · ${title(w.port)}</span>`).join("")}</div>` : ""}
  ${parent ? "<h2>Compared with " + esc(parent.name) + "</h2>" + comparison : ""}
@@ -752,9 +763,10 @@ export function results(
         "double",
       );
     });
-  on("json", () =>
-    download("Trylabs-experiment.json", JSON.stringify(s, null, 2)),
-  );
+  on("json", () => {
+    download("Trylabs-experiment.json", JSON.stringify(s, null, 2));
+    confirmToast("Exported JSON", $("json"));
+  });
   on("print", () => window.print());
   on("csv", () => {
     const rows = r.result.rows.length
@@ -781,6 +793,7 @@ export function results(
         )
         .join("\r\n"),
     );
+    confirmToast("Exported CSV", $("csv"));
   });
   obs.forEach((o, i) => {
     const slider = value("scrub" + i);
@@ -807,5 +820,5 @@ export function results(
       ),
     );
   });
-  enter(".report");
+  enter(".findings .toolbar, .findings .connections, .report");
 }

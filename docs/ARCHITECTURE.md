@@ -26,3 +26,6 @@ flowchart LR
 Rollback to the previous runtime requires a compatible backup. It cannot interpret new graph snapshots.
 
 A1 local attachments use web/media.ts and worksheet.ts. OCR and text extraction stay in the browser until the user builds a specification. The API accepts bounded text, not PDF code. The worker reports short model validation messages without stack traces. Observation rows drive native SVG scenes, reports and CSV. The scaffold command emits development files outside the import path. Provider access is optional. Reuse of dependent calculations is limited to the same sweep. New runs rebuild observations to avoid stale cross-run cache entries.
+
+## Revision 5 · isolated planning
+A1 serves owner-supplied local WOFF2 fonts. A5 keeps the limits of 16 registered nodes, 40 typed wires and an acyclic graph. A7 may invoke a fixed local planner once per graph run to determine execution batches. A8 retains numerical authority. A9 reports which planner actually supplied the schedule. No changes to CES 1.0, saved digests, SQLite migrations, user permissions or remote providers. See ADR 007.

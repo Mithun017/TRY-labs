@@ -77,13 +77,24 @@ def smoke():
         p.goto(url)
         p.wait_for_selector("#example0")
         brand()
+        fonts = p.evaluate("""async () => {
+            await document.fonts.ready;
+            const sets=Array.from(document.fonts).filter(f=>["DM Sans","Newsreader","IBM Plex Mono"].includes(f.family.replaceAll('"','')));
+            await Promise.all(sets.map(f=>f.load()));
+            return sets.filter(f=>f.status==="loaded").length;
+        }""")
+        assert fonts == 12, fonts
+        print("Loaded 12 local font faces")
         views("home")
         p.click("#theme")
+        expect(p.locator("html")).to_have_attribute("data-theme", "light")
+        expect(p.locator('meta[name="theme-color"]')).to_have_attribute("content", "#EAECF0")
         p.reload()
         p.wait_for_selector("#example0")
         assert p.locator("html").get_attribute("data-theme") == "light"
         views("light")
         p.click("#theme")
+        expect(p.locator("html")).to_have_attribute("data-theme", "dark")
         p.keyboard.press("Tab")
         assert p.evaluate("document.activeElement!==document.body")
         p.click("#outline")

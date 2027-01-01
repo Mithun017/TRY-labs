@@ -51,6 +51,17 @@ def verify():
             ),
             name,
         )
+        if name.endswith(".woff2"):
+            font = Path(name)
+            raw = font.read_bytes()
+            check(
+                font.parent == Path("web/assets/fonts")
+                and 48 <= len(raw) < 1000000
+                and raw.startswith(b"wOF2")
+                and int.from_bytes(raw[8:12], "big") == len(raw),
+                name,
+            )
+            continue
         if not name.endswith(".png"):
             scan(Path(name).read_text(encoding="utf8"))
     print("Architecture references, plugin imports and tracked text OK")

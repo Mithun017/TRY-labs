@@ -10,3 +10,4 @@ CHR-012 adds a double-click Windows launch after release. Test a stopped instanc
 
 Trylabs expansion follows ADR 006. CHR-013 verifies compatibility. CHR-014 connects the first three subjects on canvas. CHR-015 expands the model registry and independent oracles. CHR-016 covers workflows, media, visual inspection, release rehearsal and evidence. See LAB_MATRIX.md.
 CHR-017 records the annotated release tag, public download checks, packaged startup, and restart continuity after verification of the candidate. The receipt stays on main.
+CHR-018 preserves the owner interface and verifies all local fonts and browser journeys. CHR-019 isolates one native planning agent per ADR 007 and checks scheduling parity, fallback, packaging and local Docker.

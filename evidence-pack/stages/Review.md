@@ -6,3 +6,6 @@
 - [CHR-007](../events/20cee68ea37c43adb53aa331d4fe80e4.json) Checkpoint recorded. See associated test events for scope.
 - [CHR-016](../events/15212da00d0e44b5af4e6379d16f226e.json) Reviewed the connected experiment workflow and prepared the 0.2.0 candidate. A blank first video frame led to timed sampling and a successful WebM OCR retest.
 - [CHR-016](../events/690c99a5d2784d09bc3916c3ea673b7a.json) Checkpoint recorded. See associated test events for scope.
+- [CHR-018](../events/1d252ebbd74c415a94fa4e53bf51485a.json) Opened against the current architecture and task matrix.
+- [CHR-018](../events/acd98b9d61cb4c68bae6f134193cd540.json) Integrated the owner UI changes, local typography, theme transitions and canvas controls. Added font checks, licenses and independent confirmation timers.
+- [CHR-018](../events/a281e63ad5c64da1b74b4be2dfadf6b0.json) Checkpoint recorded. See associated test events for scope.

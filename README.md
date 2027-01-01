@@ -20,7 +20,11 @@ The 0.2.0 source ZIP includes the Windows launcher. If upgrading a running 0.1.0
 ## Docker quickstart
 From the extracted source or a checkout, run `docker compose up --build` and open [Trylabs](http://127.0.0.1:8719). Stop with `docker compose down`. This is a local preview. See [submission notes](docs/SUBMISSION.md) for scope, reproducibility and limitations.
 
-![Trylabs workspace](evidence-pack/artifacts/trylabs-canvas.png)
+![Trylabs workspace](evidence-pack/artifacts/owner-home-1440.png)
+
+[Canvas](evidence-pack/artifacts/owner-canvas-1440.png) · [Light theme on mobile](evidence-pack/artifacts/owner-home-390.png) · [Results](evidence-pack/artifacts/owner-result-768.png)
+
+These screenshots show the owner’s interface update on main, after the v0.2.0 release. The 12 local font files use [DM Sans](web/assets/fonts/dmsans-OFL.txt), [Newsreader](web/assets/fonts/newsreader-OFL.txt) and [IBM Plex Mono](web/assets/fonts/ibmplexmono-OFL.txt).
 
 ## Native quickstart
 Install Python 3.12, uv and Node 24 with npm. From the checkout run these commands in PowerShell or a POSIX shell. Use npm.cmd on Windows if script execution is restricted.

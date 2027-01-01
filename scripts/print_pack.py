@@ -74,7 +74,7 @@ def render(path):
         11.5,
     )
     c.drawImage(
-        "evidence-pack/artifacts/trylabs-canvas.png",
+        "evidence-pack/artifacts/owner-canvas-1440.png",
         44,
         246,
         width - 88,

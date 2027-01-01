@@ -132,7 +132,7 @@ export function playback(o: Observation, i: number) {
       const width = 140 + (100 * +s["position m"]) / (+o.inputs.amplitude || 1);
       m.innerHTML = svg(
         "Spring displacement · " + s["position m"] + " m",
-        `<path d="M32 43v66M32 76${Array.from({ length: 24 }, (_, j) => " L" + (32 + (width * (j + 1)) / 24) + " " + (j === 23 ? 76 : j % 2 ? 88 : 64)).join("")}"/><rect x="${32 + width}" y="54" width="44" height="44" fill="var(--soft)"/>`,
+        `<path d="M32 43v66M32 76${Array.from({ length: 24 }, (_, j) => " L" + (32 + (width * (j + 1)) / 24) + " " + (j === 23 ? 76 : j % 2 ? 88 : 64)).join("")}"/><rect x="${32 + width}" y="54" width="44" height="44" rx="4" fill="var(--panel)" stroke="var(--blue)"/>`,
       );
     }
   }

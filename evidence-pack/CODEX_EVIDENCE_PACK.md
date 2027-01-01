@@ -1,6 +1,6 @@
 # Trylabs · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/TRY-labs) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2027-01-01T08:36:39.173781Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
+Manual project evidence through 2027-01-01T14:02:55.854968Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
 The current display name is Trylabs. Earlier CHRONOS artifacts preserve their original identity.
 Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
@@ -9,9 +9,9 @@ Stage | Recorded actions | Latest summary
 ---|---:|---
 [Understand](stages/Understand.md) | 2 | Opened against the current architecture and task matrix.
 [Plan](stages/Plan.md) | 4 | Audited five working models and adopted Trylabs. The current checkout uses a registry but hardcodes UI ordering and treats all attachments as hardware. Planned a typed canvas in ADR 006.
-[Build](stages/Build.md) | 25 | Connected chemistry, physics and mathematics through typed canvas wires. Added a searchable home, glass surfaces, Motion transitions, sweeps, graph exports and a doubled-volume comparison.
+[Build](stages/Build.md) | 26 | Connected chemistry, physics and mathematics through typed canvas wires. Added a searchable home, glass surfaces, Motion transitions, sweeps, graph exports and a doubled-volume comparison.
 [Test](stages/Test.md) | 11 | Verified 50 models in Edge, including CSV fitting, the periodic table and circle geometry. Reviewed light and dark layouts, playback and the locked piston comparison.
-[Review](stages/Review.md) | 6 | Reviewed the connected experiment workflow and prepared the 0.2.0 candidate. A blank first video frame led to timed sampling and a successful WebM OCR retest.
+[Review](stages/Review.md) | 9 | Integrated the owner UI changes, local typography, theme transitions and canvas controls. Added font checks, licenses and independent confirmation timers.
 [Document](stages/Document.md) | 1 | Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
 [Ship](stages/Ship.md) | 6 | Published Trylabs v0.2.0 and verified all six public downloads. All 218 source files matched the rehearsal. The downloaded build retained all six default runs after restart.
 [Automate](stages/Automate.md) | 4 | The clean Windows archive passed all 80 tests and all 50 Edge replays. GitHub Linux validation, browser journeys and archive installation also passed for fa4de4e.
@@ -20,13 +20,13 @@ Trylabs supports 50 canvas models across 26 subjects alongside the five original
 Stage counts include task openings and checkpoints. The event log is a partial record of visible activity. Exact per-message telemetry was unavailable. The latest tagged archive contains the authoritative revision and checksums in the companion manifest.
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 59 records
-- effort_reported · unknown · 0 keyed values across 59 records
-- input_tokens · unknown · 0 keyed values across 59 records
-- cached_input_tokens · unknown · 0 keyed values across 59 records
-- output_tokens · unknown · 0 keyed values across 59 records
-- reasoning_tokens · unknown · 0 keyed values across 59 records
-- total_tokens_reported · unknown · 0 keyed values across 59 records
+- model_reported · unknown · 0 keyed values across 63 records
+- effort_reported · unknown · 0 keyed values across 63 records
+- input_tokens · unknown · 0 keyed values across 63 records
+- cached_input_tokens · unknown · 0 keyed values across 63 records
+- output_tokens · unknown · 0 keyed values across 63 records
+- reasoning_tokens · unknown · 0 keyed values across 63 records
+- total_tokens_reported · unknown · 0 keyed values across 63 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -399,6 +399,34 @@ Related revision [fa4de4e47](https://github.com/Mithun017/TRY-labs/commit/fa4de4
 
 Checkpoint recorded. See associated test events for scope.
 Checkpoint revision [fa4de4e47](https://github.com/Mithun017/TRY-labs/commit/fa4de4e478af89353822d1962f2d81fcdc31d044)
+
+### [CHR-018](tasks/CHR-018.md) · Review · [2027-01-01T13:58:35.387175Z](events/1d252ebbd74c415a94fa4e53bf51485a.json)
+
+Opened against the current architecture and task matrix.
+Checkpoint revision [bd0469ffd](https://github.com/Mithun017/TRY-labs/commit/bd0469ffd57daf4034fcc06ab5e1da2e31d30050)
+
+### [CHR-019](tasks/CHR-019.md) · Build · [2027-01-01T14:00:10.855611Z](events/6c8437019ea34265a7ac7f8aed237dd4.json)
+
+Opened against the current architecture and task matrix.
+Checkpoint revision [bd0469ffd](https://github.com/Mithun017/TRY-labs/commit/bd0469ffd57daf4034fcc06ab5e1da2e31d30050)
+
+### [CHR-018](tasks/CHR-018.md) · Review · [2027-01-01T14:02:55.202797Z](events/acd98b9d61cb4c68bae6f134193cd540.json)
+
+Integrated the owner UI changes, local typography, theme transitions and canvas controls. Added font checks, licenses and independent confirmation timers.
+80 pytest cases, TypeScript, Edge journeys, all fonts, responsive review
+All 12 font faces loaded. The two themes persisted. All 50 blocks replayed. Verified the gas card, save confirmation and results at 390, 768 and 1440 after motion settled.
+Windows logged two connection resets after the full browser smoke had passed. A focused rerun had no teardown error. These UI changes follow v0.2.0.
+https://github.com/Mithun017/TRY-labs/actions/runs/53114084518
+Related revision [bd0469ffd](https://github.com/Mithun017/TRY-labs/commit/bd0469ffd57daf4034fcc06ab5e1da2e31d30050)
+[Proof](artifacts/owner-home-1440.png)
+[Proof](artifacts/owner-home-390.png)
+[Proof](artifacts/owner-canvas-1440.png)
+[Proof](artifacts/owner-result-768.png)
+
+### [CHR-018](tasks/CHR-018.md) · Review · [2027-01-01T14:02:55.854968Z](events/a281e63ad5c64da1b74b4be2dfadf6b0.json)
+
+Checkpoint recorded. See associated test events for scope.
+Checkpoint revision [bd0469ffd](https://github.com/Mithun017/TRY-labs/commit/bd0469ffd57daf4034fcc06ab5e1da2e31d30050)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.

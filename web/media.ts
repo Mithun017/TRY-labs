@@ -1,4 +1,5 @@
 import { worksheet, frame as videoFrame, validateImage } from "./worksheet.js";
+import { confirmToast, glyph } from "./visual.js";
 import type { components } from "./api";
 type Source = components["schemas"]["Source"];
 type WorkerOCR = {
@@ -131,12 +132,27 @@ export function connect(
       box.append(details);
     });
   };
+  const composer = box.parentElement!;
+  let dropDeck = composer.querySelector<HTMLElement>(".drop-deck");
+  if (!dropDeck) {
+    dropDeck = document.createElement("div");
+    dropDeck.className = "drop-deck";
+    dropDeck.setAttribute("aria-hidden", "true");
+    dropDeck.innerHTML =
+      '<div><div class="drop-cards"><div class="drop-card"></div><div class="drop-card"></div><div class="drop-card">' +
+      glyph("attach") +
+      '</div></div><div class="drop-label">Drop files to stack</div></div>';
+    composer.append(dropDeck);
+  }
   const busy = (msg: string) => {
     const b = el("compile") as HTMLButtonElement;
     b.disabled = !!msg;
     b.textContent = msg || "Build canvas →";
+    composer.dataset.busy = msg ? "true" : "";
   };
   async function add(list: File[]) {
+    if (!list.length) return;
+    const before = sources.length;
     try {
       if (list.length + sources.length > 8) throw Error("Limit eight files");
       for (const f of list) {
@@ -191,6 +207,12 @@ export function connect(
         }
         redraw();
       }
+      if (sources.length > before) {
+        const added = sources.length - before;
+        confirmToast(
+          added === 1 ? sources.at(-1)!.name + " ready" : added + " files stacked",
+        );
+      }
     } catch (e) {
       notify(e);
     } finally {
@@ -205,10 +227,34 @@ export function connect(
   };
   el("capture").onclick = () => camera.click();
   files.onchange = () => add(Array.from(files.files || []));
-  const composer = box.parentElement!;
-  composer.ondragover = (e) => e.preventDefault();
+  let dragDepth = 0;
+  composer.ondragenter = (e) => {
+    if (!e.dataTransfer?.types.includes("Files")) return;
+    e.preventDefault();
+    dragDepth++;
+    composer.dataset.drag = "true";
+  };
+  composer.ondragover = (e) => {
+    e.preventDefault();
+    if (e.dataTransfer?.types.includes("Files")) {
+      composer.dataset.drag = "true";
+      const r = composer.getBoundingClientRect();
+      const shift = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
+      composer.style.setProperty("--drag-shift", shift.toFixed(3));
+    }
+  };
+  composer.ondragleave = () => {
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) {
+      delete composer.dataset.drag;
+      composer.style.removeProperty("--drag-shift");
+    }
+  };
   composer.ondrop = (e) => {
     e.preventDefault();
+    dragDepth = 0;
+    delete composer.dataset.drag;
+    composer.style.removeProperty("--drag-shift");
     add(Array.from(e.dataTransfer?.files || []));
   };
   document.onpaste = (e) => {

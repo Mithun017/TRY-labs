@@ -1,7 +1,7 @@
 import { topology } from "./scenes.js";
 import { connect } from "./media.js";
 import { arrow, repeats, icon } from "./art.js";
-import { glyph, kind, enter, waves, specimen } from "./visual.js";
+import { glyph, kind, enter, waves, specimen, confirmToast } from "./visual.js";
 import {
   makeGraph,
   loadCanvas,
@@ -274,7 +274,7 @@ async function home() {
     modal(
       `<h2>Request a model</h2><p>Save a local design brief. No data will be sent.</p><label>Question<textarea id="brief">${esc(q.value)}</textarea></label><label>Variables and units<textarea id="variables"></textarea></label><label>Proposed method and evidence<textarea id="method"></textarea></label><label>Reference cases to verify<textarea id="checks"></textarea></label><button class="primary" id="exportBrief">Download brief</button>`,
     );
-    on("exportBrief", () =>
+    on("exportBrief", () => {
       download(
         "Trylabs-model-request.json",
         JSON.stringify(
@@ -287,8 +287,9 @@ async function home() {
           null,
           2,
         ),
-      ),
-    );
+      );
+      confirmToast("Model brief downloaded", $("exportBrief"));
+    });
   }
   on("request", request);
   on("compile", async () => {
@@ -367,10 +368,16 @@ function list(rows: Entry[], full: boolean) {
         (r, i) =>
           '<div class="item">' +
           button("open" + i, esc(r.name), "plain") +
-          "<small>" +
-          esc(r.domain) +
-          " · " +
+          '<span class="pill ' +
+          (r.state === "succeeded"
+            ? "ok"
+            : ["failed", "cancelled"].includes(r.state)
+              ? "fail"
+              : "active") +
+          '">' +
           esc(r.state) +
+          "</span><small>" +
+          esc(r.domain) +
           " · " +
           new Date(r.created).toLocaleString() +
           "</small>" +
@@ -387,16 +394,23 @@ function list(rows: Entry[], full: boolean) {
     on("open" + i, () => watch(r.id));
     if (!full) return;
     const path = "runs/" + r.id;
-    async function edit(name: string, archived: boolean) {
+    async function edit(name: string, archived: boolean, note: string) {
       await api(path, { name, version: r.version, archived }, "PATCH");
       await library();
+      confirmToast(note);
     }
     on("rename" + i, () => {
       const name = prompt("Experiment name", r.name);
-      if (name) return edit(name, !!r.archived);
+      if (name) return edit(name, !!r.archived, "Experiment renamed");
     });
     on("copy" + i, async () => review((await getRun(r.id)).spec));
-    on("arc" + i, () => edit(r.name, !r.archived));
+    on("arc" + i, () =>
+      edit(
+        r.name,
+        !r.archived,
+        r.archived ? "Restored to active" : "Archived experiment",
+      ),
+    );
     on("del" + i, async () => {
       if (
         confirm(
@@ -405,6 +419,7 @@ function list(rows: Entry[], full: boolean) {
       ) {
         await api(path, undefined, "DELETE");
         await library();
+        confirmToast("Experiment deleted");
       }
     });
   });
@@ -617,7 +632,7 @@ function renderReview(s: Spec) {
     };
   }
   render(
-    '<div class="wrap"><div class="kicker">' +
+    '<div class="wrap"><div class="meta-line">' +
       esc(s.engine) +
       " · local parser</div><h1>Review experiment</h1><p>" +
       esc(s.question || "Editable synthetic example") +
@@ -693,7 +708,10 @@ function renderReview(s: Spec) {
     saveDraft(s);
     value("raw").value = JSON.stringify(s, null, 2);
   };
-  on("apply", () => review(JSON.parse(value("raw").value)));
+  on("apply", () => {
+    review(JSON.parse(value("raw").value));
+    confirmToast("Parameters applied");
+  });
   on("run", async () => {
     if (
       [...main.querySelectorAll<HTMLInputElement>("input")].some(
@@ -725,10 +743,10 @@ function watch(id: string) {
 }
 async function loadStudio(id: string) {
   render(
-    '<section class="busy"><div class="kicker">Local CPU · run history</div><h1 id="status">Opening run…</h1><div aria-live="polite" id="events"></div>' +
+    '<section class="busy"><div class="busy-head"><span class="busy-dot" aria-hidden="true"></span><div class="meta-line">Local CPU · run history</div></div><h1 id="status">Opening run…</h1><div class="busy-track" aria-hidden="true"></div><div aria-live="polite" id="events"></div><div class="row">' +
       button("cancel", "Cancel run") +
       button("retry", "Reconnect") +
-      "</section>",
+      "</div></section>",
   );
   const g = generation;
   const r = await getRun(id);
@@ -775,7 +793,7 @@ const historyHTML = (r: Run) =>
         "</b> · " +
         esc(e.detail) +
         "<br><time>" +
-        esc(e.created) +
+        esc(e.created.slice(0, 19).replace("T", " ") + " UTC") +
         "</time></p>",
     )
     .join("");
@@ -813,7 +831,7 @@ function studio(r: Run, parent: Run | null) {
     m = engine(s),
     out = r.result;
   render(
-    '<div class="studio"><div class="toolbar"><div><div class="kicker">Saved · ' +
+    '<div class="studio"><div class="toolbar"><div><div class="meta-line">Saved · ' +
       esc(s.engine) +
       " · " +
       esc(r.state) +
@@ -840,7 +858,10 @@ function studio(r: Run, parent: Run | null) {
   );
   on("edit", () => review(structuredClone(s)));
   on("print", () => window.print());
-  on("json", () => download("experiment.json", JSON.stringify(s, null, 2)));
+  on("json", () => {
+    download("experiment.json", JSON.stringify(s, null, 2));
+    confirmToast("Exported CES", $("json"));
+  });
   const csvCell = (v: unknown) =>
     '"' +
     (typeof v === "string" && /^\s*[=+\-@]/.test(v) ? "'" : "") +
@@ -854,6 +875,7 @@ function studio(r: Run, parent: Run | null) {
         .map((a) => a.map(csvCell).join(","))
         .join("\r\n"),
     );
+    confirmToast("Exported CSV", $("csv"));
   });
   $("table").parentElement!.ontoggle = () => {
     $("table").innerHTML = table(out.rows);
@@ -925,13 +947,26 @@ function studio(r: Run, parent: Run | null) {
       top =
         '<h2>Memory layout checks</h2><div class="outcomes">' +
         s
-          .devices!.map((d, i) =>
-            button(
+          .devices!.map((d, i) => {
+            const st = String(rows[i].status);
+            const cls =
+              st === "feasible"
+                ? "status-ok"
+                : st === "rejected"
+                  ? "status-fail"
+                  : "status-warn";
+            return button(
               "source" + i,
-              "<small>" + esc(d.model) + "</small>" + esc(rows[i].status),
+              "<small>" +
+                esc(d.model) +
+                '</small><span class="' +
+                cls +
+                '">' +
+                esc(st) +
+                "</span>",
               "metric",
-            ),
-          )
+            );
+          })
           .join("") +
         "</div>";
     }
@@ -990,7 +1025,7 @@ function playback(r: Run, parent: Run | null, s: Physics) {
     playing = false,
     frame = 0,
     zoom = 1;
-  const tint = other ? "#ffbd74" : "#72e5fa";
+  const tint = other ? "var(--gold)" : "var(--blue)";
   $("branch").innerHTML =
     '<h3>Fork at playback time</h3><p>Replay from start. Replace changes at and after this tick.</p><div class="fields">' +
     forces(change?.forces || s.baseline!) +
@@ -1001,6 +1036,7 @@ function playback(r: Run, parent: Run | null, s: Physics) {
   on("smooth", () => {
     value("mu_static").value = "0";
     value("mu_kinetic").value = "0";
+    confirmToast("Friction set to zero", $("smooth"));
   });
   on("fork", () =>
     submit(
@@ -1010,7 +1046,7 @@ function playback(r: Run, parent: Run | null, s: Physics) {
     ),
   );
   $("view").innerHTML =
-    '<div class="scene box"><div class="toolbar"><span class="kicker">Independent lanes</span><div>' +
+    '<div class="scene box"><div class="toolbar"><span class="meta-line">Independent lanes</span><div>' +
     button("zoom", "Zoom") +
     button("reset", "Reset view", "plain") +
     '</div></div><div id="lanes"></div><div class="row"><span class="blue">━ Baseline</span>' +
@@ -1030,28 +1066,39 @@ function playback(r: Run, parent: Run | null, s: Physics) {
   function graph() {
     const k = value("axis").value,
       peak = max(k);
-    const line = (data: RecordRow[], color: string, dash = "") =>
-      '<polyline fill="none" stroke="' +
-      color +
-      '" stroke-width="2.6" stroke-dasharray="' +
-      dash +
-      '" points="' +
+    const pts = (data: RecordRow[]) =>
       data
         .map(
           (x, i) =>
             52 + (520 * i) / last + "," + (140 - (120 * Number(x[k])) / peak),
         )
-        .join(" ") +
+        .join(" ");
+    const line = (data: RecordRow[], color: string, dash = "") =>
+      '<polyline fill="none" stroke="' +
+      color +
+      '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="' +
+      dash +
+      '" points="' +
+      pts(data) +
       '"/>';
+    const areaColor = other ? "var(--blue)" : tint;
+    const areaData = other || rows;
     $("graph").innerHTML =
-      '<svg class="chart" role="img" aria-label="Synchronized trajectories. Values available in table." viewBox="0 0 600 172"><path d="M52 12V140H572M52 80H572M52 20H572" stroke="#35485c" fill="none"/><g fill="#bbcddd" font-size="13"><text x="0" y="23">' +
+      '<svg class="chart" role="img" aria-label="Synchronized trajectories. Values available in table." viewBox="0 0 600 172"><defs><linearGradient id="graphArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' +
+      areaColor +
+      '" stop-opacity="0.22"/><stop offset="100%" stop-color="' +
+      areaColor +
+      '" stop-opacity="0"/></linearGradient></defs><path d="M52 12V140H572" stroke="var(--line)" fill="none"/><path d="M52 80H572M52 20H572" stroke="var(--line)" stroke-dasharray="3 4" fill="none"/><g fill="var(--sub)" font-size="12.5" font-family="var(--font-mono)"><text x="0" y="23">' +
       Number(peak.toPrecision(3)) +
       '</text><text x="45" y="162">0</text><text x="537" y="162">' +
       s.duration_s +
       " s</text></g>" +
-      (other ? line(other, "#72e5fa") : "") +
+      '<polygon fill="url(#graphArea)" points="52,140 ' +
+      pts(areaData) +
+      ' 572,140"/>' +
+      (other ? line(other, "var(--blue)") : "") +
       line(rows, tint, other ? "6 4" : "") +
-      '<path id="pointer" d="M0 14V140" stroke="#ffffff"/></svg>';
+      '<path id="pointer" d="M0 14V140" stroke="var(--text)" stroke-dasharray="2 3"/></svg>';
     draw();
   }
   function syncFork() {
@@ -1078,11 +1125,11 @@ function playback(r: Run, parent: Run | null, s: Physics) {
             " " +
             i * 29 +
             ')"><rect x="-13" y="-23" width="32" height="22" rx="4" fill="' +
-            (outline ? "#0b1521" : color) +
+            (outline ? "var(--panel)" : color) +
             '" stroke="' +
             color +
             '"/><text x="3" y="-8" text-anchor="middle" font-size="12" fill="' +
-            (outline ? color : "#081321") +
+            (outline ? color : "var(--on-blue)") +
             '">' +
             mass +
             "</text></g>",
@@ -1104,13 +1151,13 @@ function playback(r: Run, parent: Run | null, s: Physics) {
           i * 29 +
           "h" +
           scale +
-          '" stroke="#607c91" stroke-width="2"/>',
+          '" stroke="var(--line-strong)" stroke-width="2"/>',
       ) +
-      (other ? blocks(+other[index].position_m, "#72e5fa", true) : "") +
+      (other ? blocks(+other[index].position_m, "var(--blue)", true) : "") +
       blocks(+x.position_m, tint, false) +
       '</g><text x="15" y="' +
       (292 + lanes.length * 29) +
-      '" fill="#acbfd3" font-size="15">' +
+      '" fill="var(--sub)" font-size="14" font-family="var(--font-mono)">' +
       x.angle_deg +
       "° · " +
       fmt(length) +
@@ -1194,6 +1241,7 @@ function playback(r: Run, parent: Run | null, s: Physics) {
   stop = pause;
   syncFork();
   graph();
+  enter(".studio .toolbar, .studio .panels > *, .studio .metric");
 }
 async function settings() {
   const status = await api<{ speech: boolean; nim: boolean }>("providers");
@@ -1220,12 +1268,11 @@ async function settings() {
     sources = [];
     location.assign("/");
   });
-  on("opaque", () =>
-    localStorage.setItem(
-      "opaque",
-      String(document.body.classList.toggle("opaque")),
-    ),
-  );
+  on("opaque", () => {
+    const solid = document.body.classList.toggle("opaque");
+    localStorage.setItem("opaque", String(solid));
+    confirmToast(solid ? "Solid panels enabled" : "Glass panels enabled", $("opaque"));
+  });
 }
 function themeLabel() {
   $("theme").innerHTML = glyph(
@@ -1243,11 +1290,52 @@ document.body.classList.toggle(
   "opaque",
   localStorage.getItem("opaque") === "true",
 );
-on("theme", () => {
+function applyTheme() {
   const root = document.documentElement;
   root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
   localStorage.setItem("theme", root.dataset.theme);
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute(
+      "content",
+      root.dataset.theme === "light" ? "#EAECF0" : "#090B0E",
+    );
   themeLabel();
+}
+on("theme", () => {
+  const doc = document as Document & {
+    startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+  };
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!doc.startViewTransition || reduced) {
+    applyTheme();
+    return;
+  }
+  const rect = $("theme").getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const endRadius = Math.hypot(
+    Math.max(x, innerWidth - x),
+    Math.max(y, innerHeight - y),
+  );
+  const transition = doc.startViewTransition(applyTheme);
+  transition.ready
+    .then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 520,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          pseudoElement: "::view-transition-new(root)",
+        },
+      );
+    })
+    .catch(() => {});
 });
 window.addEventListener("pagehide", () => stop());
 async function boot() {
