@@ -1,4 +1,9 @@
-# Verification map for 0.1.0
+# Trylabs verification map
+
+## 0.2.1 candidate
+See the [owner interface](../evidence-pack/tasks/CHR-018.md), [Blood planner](PLANNER.md) and [identity review](adr/008-trylabs.md). The complete GitHub run includes a second test pass from the archived source with the Python fallback.
+
+## 0.1.0
 The release pipeline starts at .github/workflows/verify.yml. Python dependencies are in uv.lock and browser dependencies in package-lock.json. Full release revisions appear in manifest.json. Historical implementation anchors follow.
 
 Task | Source | Proof

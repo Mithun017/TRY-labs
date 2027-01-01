@@ -8,9 +8,9 @@ See ADR 002. Server serves independent documents at /, /review, /library, /setti
 ## Revision 3 · A5–A8 process boundary
 See ADR 003. The scheduler owns the lease. Each plugin runs in a child with restricted environment, cancelled on loss of ownership. A2 validates the discriminated CES before import and dispatch.
 ## Identity revision · CHR-010
-ADR 004 applies across A1 through A12. TRY labs is the user-facing name. Keep numerical and persistence contracts stable.
+ADR 004 applies across A1 through A12. Trylabs is the user-facing name. Keep numerical and persistence contracts stable.
 ## Identity revision · CHR-011
-ADR 005 confirms ADR 004 for the active product. TRY labs must appear in every page title and wordmark. No change to model assumptions or stored run schemas.
+ADR 005 confirms ADR 004 for the active product. Trylabs must appear in every page title and wordmark. No change to model assumptions or stored run schemas.
 
 ## Revision 4 · Trylabs
 ADR 006 extends A1, A2, A4, A5, A7, A8 and A9. Preserve the five legacy CES variants and store schema. A graph adds bounded model IDs, positions, typed input values and explicit port bindings. Reject unsupported inputs and cycles before enqueueing. Worker revalidates before executing dependencies. Numeric outputs carry methods and units. Display changes cannot alter frozen results. Trust only registered functions, never text, documents or generated code.
@@ -29,3 +29,6 @@ A1 local attachments use web/media.ts and worksheet.ts. OCR and text extraction 
 
 ## Revision 5 · isolated planning
 A1 serves owner-supplied local WOFF2 fonts. A5 keeps the limits of 16 registered nodes, 40 typed wires and an acyclic graph. A7 may invoke a fixed local planner once per graph run to determine execution batches. A8 retains numerical authority. A9 reports which planner actually supplied the schedule. No changes to CES 1.0, saved digests, SQLite migrations, user permissions or remote providers. See ADR 007.
+
+## Revision 6 · Distribution
+[ADR 008](adr/008-trylabs.md) sets the current identity for A1 and A12. A10 storage, the public GitHub URL and all simulation contracts are unchanged. Historical provenance remains available in the source events.

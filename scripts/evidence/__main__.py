@@ -13,7 +13,7 @@ import zipfile
 from pathlib import Path
 
 P = Path("evidence-pack")
-D = Path(".chronos-private")
+D = Path(".trylabs-private")
 INDEX = P / "CODEX_EVIDENCE_PACK.md"
 URL = "https://github.com/Mithun017/TRY-labs"
 STAGES = ["Understand", "Plan", "Build", "Test", "Review", "Document", "Ship", "Automate"]
@@ -224,6 +224,18 @@ def records():
     return sorted(events, key=lambda e: (e["timestamp_utc"], e["event_id"]))
 
 
+def reading_copy(value):
+    """Use the current display name in reports without modifying source events."""
+    return (
+        value.replace("TRY labs", "Trylabs")
+        .replace("CHRONOS", "Trylabs")
+        .replace(
+            "pytest --cov=chronos --cov-branch",
+            "pytest with branch coverage (see linked event for original command)",
+        )
+    )
+
+
 def generate(events):
     check(events, "no events imported")
     out = {P / "schema/event.json": dump(schema())}
@@ -231,7 +243,7 @@ def generate(events):
         "# Trylabs · Autonomous Multimodal Counterfactual Simulation Engine",
         f"[Mithun017 · public source]({URL}) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.",
         f"Manual project evidence through {events[-1]['timestamp_utc']}. Final reply and later CI may follow this cutoff. See [startup and release status]({URL}#readme).",
-        "The current display name is Trylabs. Earlier CHRONOS artifacts preserve their original identity.",
+        "This reading copy uses Trylabs throughout. Linked source events retain historical names and exact commands.",
         "Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.",
         "Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.",
         "## Lifecycle",
@@ -307,7 +319,7 @@ def generate(events):
         "Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.",
     ]
     out[INDEX] = "\n".join(lines) + "\n"
-    return out
+    return {p: reading_copy(v) if p.suffix == ".md" else v for p, v in out.items()}
 
 
 def history():

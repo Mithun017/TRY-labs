@@ -3,7 +3,7 @@
 ## 0.1.0 · local preview
 - CHR-001 established architecture and private evidence boundary.
 - CHR-002 · Windows sandbox denied hard links during import. Switched to no-replace rename on Windows. Repeated import kept three events.
-- CHR-003 · Implemented CHRONOS local studio, typed CES, fenced SQLite queue, worker, SSE and analytic incline. Parent at 2 s measured 2.7811 m versus 3.3121 m after friction removal at 1 s under half gravity.
+- CHR-003 · Implemented Trylabs local studio, typed CES, fenced SQLite queue, worker, SSE and analytic incline. Parent at 2 s measured 2.7811 m versus 3.3121 m after friction removal at 1 s under half gravity.
 - CHR-003 · Self-review found mobile action wrapping inside a word. Gave it a separate full-width row and reran Edge across four widths.
 - CHR-003 · Local incline delivered from browser to durable worker, validated playback and export.
 - CHR-003 · Fixed both mobile button wraps and restored Python 3.10 timestamp compatibility after formatter upgrade. Browser passed in Edge.
@@ -14,12 +14,12 @@
 - CHR-007 · Codex self-review of f57abf5 found missing domain acceptance, stale fork controls, SSE read races and cancellation that left computation running. Added discriminated CES validation, snapshot reads and time-bounded worker children.
 - CHR-008 · Configured pinned GitHub Actions for checks, scheduled regression, archive rehearsal and verified tag publication. Switched to loopback port 8719 after preflight detected 8765 was occupied.
 - CHR-008 · Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
-- CHR-010 · Owner corrected the project name to TRY labs. Renamed the existing public repository to Mithun017/TRY-labs, verified the same repository ID, fetched main, updated the package, UI and release names and preserved original evidence.
+- CHR-010 · Owner corrected the project name to Trylabs. Renamed the existing public repository to Mithun017/TRY-labs, verified the same repository ID, fetched main, updated the package, UI and release names and preserved original evidence.
 - CHR-008 · First GitHub run stopped with nine test collection errors. Standalone pytest could not resolve project imports. Added the repository root to pytest configuration and reproduced the CI invocation locally.
-- CHR-011 · Owner confirmed TRY labs as the exact display name. Automatic browser checks verify the title and wordmark on Workspace, Review, Studio, Library and Settings. The same GitHub repository is public under Mithun017/TRY-labs.
+- CHR-011 · Owner confirmed Trylabs as the exact display name. Automatic browser checks verify the title and wordmark on Workspace, Review, Studio, Library and Settings. The same GitHub repository is public under Mithun017/TRY-labs.
 - CHR-008 · Confirmed the original collection failure is resolved. GitHub passed the full Linux job, browser journeys, packaging and clean release installation.
 - CHR-008 · Verified the CPU-only preview on Windows and Linux CI. The local Compose build served all five models and retained five saved runs across restart. Added the printable companion and a public submission guide.
-- CHR-008 · Published TRY labs v0.1.0. All public checksums passed. The downloaded ZIP ran all five simulations and preserved their results after restart.
+- CHR-008 · Published Trylabs v0.1.0. All public checksums passed. The downloaded ZIP ran all five simulations and preserved their results after restart.
 
 ## 0.2.0 · connected experiments
 - CHR-012 · Added run.bat for Windows. It starts the local Compose service, checks readiness and opens the workspace in Microsoft Edge.
@@ -34,3 +34,4 @@
 ## After v0.2.0
 - CHR-018 · Integrated the owner UI changes, local typography, theme transitions and canvas controls. Added font checks, licenses and independent confirmation timers.
 - CHR-019 · Verified one Blood dependency planner with Windows and Linux builds, independent graph checks and a Python fallback.
+- CHR-020 · Standardized Trylabs in the launcher, metadata, reports, task links and 0.2.1 distribution. Preserved browser draft recovery and raw evidence.

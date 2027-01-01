@@ -47,7 +47,14 @@ def verify():
         check(
             not any(
                 x in name.split("/")
-                for x in [".chronos-private", "data", ".env", ".venv", "node_modules"]
+                for x in [
+                    ".trylabs-private",
+                    ".chronos-private",
+                    "data",
+                    ".env",
+                    ".venv",
+                    "node_modules",
+                ]
             ),
             name,
         )

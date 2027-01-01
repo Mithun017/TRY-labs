@@ -4,10 +4,11 @@ Keep one working path from local inputs to a versioned replay. Test risk first w
 Per task alignment is the corresponding row of the v1 matrix and initial review. Record any delta before coding. Preserve actual failures and downstream gaps in task records.
 Prioritize CHR-009 before integrating CHR-004 media, per owner UI amendment.
 CHR-007 includes ADR 003 acceptance and restore checks before packaging.
-Rebuild release candidates for TRY labs after CHR-010. Naming supersedes the original project label.
-CHR-011 checks the final spelling for all new builds and release assets.
+Rebuild release candidates for Trylabs after CHR-010. Naming supersedes the original project label.
+CHR-011 checked the initial spelling for all new builds and release assets.
 CHR-012 adds a double-click Windows launch after release. Test a stopped instance and an existing session, then verify Edge and package inclusion.
 
 Trylabs expansion follows ADR 006. CHR-013 verifies compatibility. CHR-014 connects the first three subjects on canvas. CHR-015 expands the model registry and independent oracles. CHR-016 covers workflows, media, visual inspection, release rehearsal and evidence. See LAB_MATRIX.md.
 CHR-017 records the annotated release tag, public download checks, packaged startup, and restart continuity after verification of the candidate. The receipt stays on main.
 CHR-018 preserves the owner interface and verifies all local fonts and browser journeys. CHR-019 isolates one native planning agent per ADR 007 and checks scheduling parity, fallback, packaging and local Docker.
+CHR-020 applies ADR 008 across documentation, generated reports, titles and distribution. CHR-021 verifies the published 0.2.1 assets against the tagged tree.

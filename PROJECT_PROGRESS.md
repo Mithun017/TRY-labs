@@ -2,7 +2,7 @@
 main, unborn at start. Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
 CHR-001 architecture v1 drafted after clean public clone. CLI 0.146.0 available, private manual capture only. No Docker daemon. Next build and verify evidence CLI.
 CHR-002 · Windows sandbox denied hard links during import. Switched to no-replace rename on Windows. Repeated import kept three events.
-CHR-003 · Implemented CHRONOS local studio, typed CES, fenced SQLite queue, worker, SSE and analytic incline. Parent at 2 s measured 2.7811 m versus 3.3121 m after friction removal at 1 s under half gravity.
+CHR-003 · Implemented Trylabs local studio, typed CES, fenced SQLite queue, worker, SSE and analytic incline. Parent at 2 s measured 2.7811 m versus 3.3121 m after friction removal at 1 s under half gravity.
 CHR-003 · Self-review found mobile action wrapping inside a word. Gave it a separate full-width row and reran Edge across four widths.
 CHR-003 · Local incline delivered from browser to durable worker, validated playback and export.
 CHR-003 · Fixed both mobile button wraps and restored Python 3.10 timestamp compatibility after formatter upgrade. Browser passed in Edge.
@@ -13,14 +13,14 @@ CHR-006 · Added finite FIFO network links and static road detours with explicit
 CHR-007 · Codex self-review of f57abf5 found missing domain acceptance, stale fork controls, SSE read races and cancellation that left computation running. Added discriminated CES validation, snapshot reads and time-bounded worker children.
 CHR-008 · Configured pinned GitHub Actions for checks, scheduled regression, archive rehearsal and verified tag publication. Switched to loopback port 8719 after preflight detected 8765 was occupied.
 CHR-008 · Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
-CHR-010 · Owner corrected the project name to TRY labs. Renamed the existing public repository to Mithun017/TRY-labs, verified the same repository ID, fetched main, updated the package, UI and release names and preserved original evidence.
+CHR-010 · Owner corrected the project name to Trylabs. Renamed the existing public repository to Mithun017/TRY-labs, verified the same repository ID, fetched main, updated the package, UI and release names and preserved original evidence.
 CHR-008 · First GitHub run stopped with nine test collection errors. Standalone pytest could not resolve project imports. Added the repository root to pytest configuration and reproduced the CI invocation locally.
-CHR-011 · Owner confirmed TRY labs as the exact display name. Automatic browser checks verify the title and wordmark on Workspace, Review, Studio, Library and Settings. The same GitHub repository is public under Mithun017/TRY-labs.
+CHR-011 · Owner confirmed Trylabs as the exact display name. Automatic browser checks verify the title and wordmark on Workspace, Review, Studio, Library and Settings. The same GitHub repository is public under Mithun017/TRY-labs.
 CHR-008 · Confirmed the original collection failure is resolved. GitHub passed the full Linux job, browser journeys, packaging and clean release installation.
 CHR-008 · Verified the CPU-only preview on Windows and Linux CI. The local Compose build served all five models and retained five saved runs across restart. Added the printable companion and a public submission guide.
 ## Release candidate · main
 Architecture v3 plus ADR 004/005. Last verified remote 2684514713460ffcdc068280f077467cf2a91c17 passed Linux CI. Release task CHR-008 active. Manual capture through the event index. Packaging adds scripts/print_pack.py, PDF, submission and verification docs. Next run uv run python -m scripts.package, scripts.rehearse and verify tag publication. Full limitations in docs/SUBMISSION.md.
-CHR-008 · Published TRY labs v0.1.0. All public checksums passed. The downloaded ZIP ran all five simulations and preserved their results after restart.
+CHR-008 · Published Trylabs v0.1.0. All public checksums passed. The downloaded ZIP ran all five simulations and preserved their results after restart.
 
 ## Public preview delivered · main · CHR-008
 The verified release revision is ab24e9e8411f89ea2d70ae4e5036d3782e5724d8. Annotated v0.1.0, GitHub runs 53021953077 and 53022248851 passed. Public download, hashes, clean Compose startup, five engines and restart checked. See docs/VERIFICATION.md. Architecture v3 and ADRs 004 and 005 unchanged. README, submission, verification, changelog and evidence updates are a separate receipt on main. The release assets retain their original cutoff. The receipt excludes its own future commit and CI result.
@@ -42,3 +42,4 @@ Architecture revision 4, main. Release v0.2.0 is fa4de4e478af89353822d1962f2d81f
 CHR-017 · Published Trylabs v0.2.0 and verified all six public downloads. All 218 source files matched the rehearsal. The downloaded build retained all six default runs after restart.
 CHR-018 · Integrated the owner UI changes, local typography, theme transitions and canvas controls. Added font checks, licenses and independent confirmation timers.
 CHR-019 · Verified one Blood dependency planner with Windows and Linux builds, independent graph checks and a Python fallback.
+CHR-020 · Standardized Trylabs in the launcher, metadata, reports, task links and 0.2.1 distribution. Preserved browser draft recovery and raw evidence.

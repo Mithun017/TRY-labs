@@ -51,3 +51,13 @@ def test_fencing(client):
     assert client.post(url + "/" + rid + "/cancel").json()["state"] == "cancelled"
     assert not store.publish(rid, 2, "validating", "cancelled")
     assert client.post(url, json=dict(data, spec={"duration_s": 1000})).status_code == 422
+
+
+def test_trylabs_identity(client):
+    rid = client.post(url, json=data).json()["id"]
+    for route in ("/", "/canvas", "/library", "/review", "/settings", "/studio/" + rid):
+        page = client.get(route)
+        assert page.status_code == 200
+        assert 'name="application-name" content="Trylabs"' in page.text
+        assert " · Trylabs</title>" in page.text
+        assert "chronos" not in page.text.lower() and "kronos" not in page.text.lower()

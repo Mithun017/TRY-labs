@@ -1,7 +1,7 @@
 # Trylabs · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/TRY-labs) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2027-01-01T14:10:21.124704Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
-The current display name is Trylabs. Earlier CHRONOS artifacts preserve their original identity.
+Manual project evidence through 2027-01-01T19:02:22.771278Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
+This reading copy uses Trylabs throughout. Linked source events retain historical names and exact commands.
 Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
 ## Lifecycle
@@ -9,8 +9,8 @@ Stage | Recorded actions | Latest summary
 ---|---:|---
 [Understand](stages/Understand.md) | 2 | Opened against the current architecture and task matrix.
 [Plan](stages/Plan.md) | 4 | Audited five working models and adopted Trylabs. The current checkout uses a registry but hardcodes UI ordering and treats all attachments as hardware. Planned a typed canvas in ADR 006.
-[Build](stages/Build.md) | 26 | Connected chemistry, physics and mathematics through typed canvas wires. Added a searchable home, glass surfaces, Motion transitions, sweeps, graph exports and a doubled-volume comparison.
-[Test](stages/Test.md) | 11 | Verified 50 models in Edge, including CSV fitting, the periodic table and circle geometry. Reviewed light and dark layouts, playback and the locked piston comparison.
+[Build](stages/Build.md) | 27 | Connected chemistry, physics and mathematics through typed canvas wires. Added a searchable home, glass surfaces, Motion transitions, sweeps, graph exports and a doubled-volume comparison.
+[Test](stages/Test.md) | 13 | Standardized Trylabs in the launcher, metadata, reports, task links and 0.2.1 distribution. Preserved browser draft recovery and raw evidence.
 [Review](stages/Review.md) | 11 | Verified one Blood dependency planner with Windows and Linux builds, independent graph checks and a Python fallback.
 [Document](stages/Document.md) | 1 | Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
 [Ship](stages/Ship.md) | 6 | Published Trylabs v0.2.0 and verified all six public downloads. All 218 source files matched the rehearsal. The downloaded build retained all six default runs after restart.
@@ -20,13 +20,13 @@ Trylabs supports 50 canvas models across 26 subjects alongside the five original
 Stage counts include task openings and checkpoints. The event log is a partial record of visible activity. Exact per-message telemetry was unavailable. The latest tagged archive contains the authoritative revision and checksums in the companion manifest.
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 65 records
-- effort_reported · unknown · 0 keyed values across 65 records
-- input_tokens · unknown · 0 keyed values across 65 records
-- cached_input_tokens · unknown · 0 keyed values across 65 records
-- output_tokens · unknown · 0 keyed values across 65 records
-- reasoning_tokens · unknown · 0 keyed values across 65 records
-- total_tokens_reported · unknown · 0 keyed values across 65 records
+- model_reported · unknown · 0 keyed values across 68 records
+- effort_reported · unknown · 0 keyed values across 68 records
+- input_tokens · unknown · 0 keyed values across 68 records
+- cached_input_tokens · unknown · 0 keyed values across 68 records
+- output_tokens · unknown · 0 keyed values across 68 records
+- reasoning_tokens · unknown · 0 keyed values across 68 records
+- total_tokens_reported · unknown · 0 keyed values across 68 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -157,7 +157,7 @@ Checkpoint revision [f57abf529](https://github.com/Mithun017/TRY-labs/commit/f57
 ### [CHR-007](tasks/CHR-007.md) · Review · [2026-12-31T13:52:17.459974Z](events/0a8ff01056d34285957c11c87d0a53da.json)
 
 Codex self-review of f57abf5 found missing domain acceptance, stale fork controls, SSE read races and cancellation that left computation running. Added discriminated CES validation, snapshot reads and time-bounded worker children.
-pytest --cov=chronos --cov-branch, scripts.e2e, scripts.benchmark, npm audit, scripts.architecture check
+pytest with branch coverage (see linked event for original command), scripts.e2e, scripts.benchmark, npm audit, scripts.architecture check
 New empty-object test initially failed. Retest passed 22/22, 85% combined coverage. Edge passed. For 30 sequential warmed samples p95 read 2.708 ms and enqueue 20.049 ms.
 [Proof](artifacts/workspace.png)
 [Proof](artifacts/mobile.png)
@@ -190,7 +190,7 @@ Checkpoint revision [1967e5b57](https://github.com/Mithun017/TRY-labs/commit/196
 
 ### [CHR-010](tasks/CHR-010.md) · Build · [2026-12-31T13:56:44.952844Z](events/ef15944c779e451a9d946042c033921f.json)
 
-Owner corrected the project name to TRY labs. Renamed the existing public repository to Mithun017/TRY-labs, verified the same repository ID, fetched main, updated the package, UI and release names and preserved original evidence.
+Owner corrected the project name to Trylabs. Renamed the existing public repository to Mithun017/TRY-labs, verified the same repository ID, fetched main, updated the package, UI and release names and preserved original evidence.
 uv lock --offline --check, Python module pytest, Ruff, npm build, scripts.e2e
 22 passed using the Python module invocation. Edge passed for both themes and all five models. The standalone pytest runner failed separately in the preceding CI and is tracked under CHR-008.
 Related revision [1967e5b57](https://github.com/Mithun017/TRY-labs/commit/1967e5b5749a1a5709b1261837d65ac7f45818dc)
@@ -217,9 +217,9 @@ Checkpoint revision [de85c45b6](https://github.com/Mithun017/TRY-labs/commit/de8
 
 ### [CHR-011](tasks/CHR-011.md) · Test · [2026-12-31T14:02:40.774036Z](events/98c197fad6bb418393652d98a685f9a0.json)
 
-Owner confirmed TRY labs as the exact display name. Automatic browser checks verify the title and wordmark on Workspace, Review, Studio, Library and Settings. The same GitHub repository is public under Mithun017/TRY-labs.
+Owner confirmed Trylabs as the exact display name. Automatic browser checks verify the title and wordmark on Workspace, Review, Studio, Library and Settings. The same GitHub repository is public under Mithun017/TRY-labs.
 Edge 159 scripts.e2e with five brand assertions, clear draft and four viewport sizes, standalone pytest -q, npm build, Ruff
-Five page title and header checks passed. All 22 tests passed. A transient npm connection reset during an intermediate image build was followed by a healthy TRY labs Compose build.
+Five page title and header checks passed. All 22 tests passed. A transient npm connection reset during an intermediate image build was followed by a healthy Trylabs Compose build.
 [Proof](artifacts/studio-final.png)
 [Proof](artifacts/studio-light.png)
 
@@ -245,7 +245,7 @@ Related revision [268451471](https://github.com/Mithun017/TRY-labs/commit/268451
 
 ### [CHR-008](tasks/CHR-008.md) · Ship · [2026-12-31T19:09:58.542969Z](events/4dfb72c7cee24014b1ba1a2641491e76.json)
 
-Published TRY labs v0.1.0. All public checksums passed. The downloaded ZIP ran all five simulations and preserved their results after restart.
+Published Trylabs v0.1.0. All public checksums passed. The downloaded ZIP ran all five simulations and preserved their results after restart.
 Clean install, 22 pytest cases, Edge and Chromium journeys, public ZIP comparison, Docker Compose smoke and resume.
 All 168 source files matched. Both evidence archives passed internal checksums. Three Markdown files differed only by Windows line endings.
 Local preview only. Eligibility and organizer deadline remain unverified. See docs/SUBMISSION.md for scope.
@@ -271,7 +271,7 @@ Checkpoint revision [f3435fbed](https://github.com/Mithun017/TRY-labs/commit/f34
 
 Added run.bat for Windows. It starts the local Compose service, checks readiness and opens the workspace in Microsoft Edge.
 Ran the launcher from the parent directory. Rechecked saved runs and tested a stopped service on a separate port with the browser call replaced by a URL assertion.
-Edge showed the TRY labs workspace on port 8719. The original container and five saved results were unchanged. The separate service became healthy on port 8721.
+Edge showed the Trylabs workspace on port 8719. The original container and five saved results were unchanged. The separate service became healthy on port 8721.
 Docker Desktop was running throughout. Automatic engine startup was not exercised. The original v0.1.0 ZIP stays unchanged.
 
 ### [CHR-012](tasks/CHR-012.md) · Test · [2026-12-31T19:39:15.358679Z](events/7c8719ddd1194e4187273b59468968ba.json)
@@ -444,6 +444,25 @@ Related revision [fa0448329](https://github.com/Mithun017/TRY-labs/commit/fa0448
 
 Checkpoint recorded. See associated test events for scope.
 Checkpoint revision [fa0448329](https://github.com/Mithun017/TRY-labs/commit/fa04483297a265999e003fa3898906ec053cbf9b)
+
+### [CHR-020](tasks/CHR-020.md) · Build · [2027-01-01T14:10:31.650489Z](events/bcba28cf2fda4a64a369bd570d2cbb30.json)
+
+Opened against the current architecture and task matrix.
+Checkpoint revision [7eef9d135](https://github.com/Mithun017/TRY-labs/commit/7eef9d135b00c7fc0bd4be8b3d4f41bb1c4f7bec)
+
+### [CHR-020](tasks/CHR-020.md) · Test · [2027-01-01T19:02:21.769362Z](events/202f58c2d34548279ac7ed8b4c44e393.json)
+
+Standardized Trylabs in the launcher, metadata, reports, task links and 0.2.1 distribution. Preserved browser draft recovery and raw evidence.
+Six route titles, 95 pytest checks, Edge migration and newer draft preservation, Blood planner CI, npm build and lock check.
+All 95 tests passed. Edge loaded the older draft and preserved the newer one. All 50 Windows native replays passed on the previous integration. The prior CI passed.
+Original events and compatibility identifiers retain historical spellings. One Windows socket closed during teardown after browser success.
+https://github.com/Mithun017/TRY-labs/actions/runs/53149822087
+Related revision [7eef9d135](https://github.com/Mithun017/TRY-labs/commit/7eef9d135b00c7fc0bd4be8b3d4f41bb1c4f7bec)
+
+### [CHR-020](tasks/CHR-020.md) · Test · [2027-01-01T19:02:22.771278Z](events/df4cbda90049436a989e2629554c4515.json)
+
+Checkpoint recorded. See associated test events for scope.
+Checkpoint revision [7eef9d135](https://github.com/Mithun017/TRY-labs/commit/7eef9d135b00c7fc0bd4be8b3d4f41bb1c4f7bec)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.

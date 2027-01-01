@@ -20,6 +20,8 @@ REQ-EXPLORE | CHR-016 | A1–A12 | 015 | browser, import, replay and release | p
 REQ-PUBLIC2 | CHR-017 | A10–A12 | 016 | published tag, hashes, Compose restart | previous release
 REQ-OWNERUI | CHR-018 | A1 A2 | 017 | local fonts, transitions and browser replays | v0.2.0
 REQ-PLANNER | CHR-019 | A5 A7 A8 A9 | 018 | native planner, malformed results, solver parity | Python fallback
+REQ-IDENTITY | CHR-020 | A1 A10 A12 | 019 | Trylabs titles, archive names, draft continuity and current task links | v0.2.0
+REQ-RECEIPT | CHR-021 | A12 | 020 | public package digest and tag run | previous receipt
 
 Evidence for each row lives under evidence-pack/tasks/{Task}.md with event and commit links in the index. See PLAN for sequencing.
 

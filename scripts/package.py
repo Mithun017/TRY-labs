@@ -20,7 +20,7 @@ def main():
     revision = git("rev-parse", "HEAD")
     version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
     root = Path("dist")
-    prefix = "TRY-labs-" + version
+    prefix = "Trylabs-" + version
     source = root / (prefix + ".zip")
     allowed = {
         "AGENTS.md",
@@ -72,6 +72,11 @@ def main():
         "version": version,
         "cutoff": events[-1]["timestamp_utc"],
         "dependencies": inventory,
+        "native_planner": {
+            "language": "Blood",
+            "version": "0.0.30",
+            "build": "scripts/build_agent.py",
+        },
         "commits": git("log", "--format=%H %s").splitlines(),
     }
     (root / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf8")

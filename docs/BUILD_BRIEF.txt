@@ -1,10 +1,12 @@
-CHRONOS | MASTER IMPLEMENTATION PROMPT FOR OPENAI CODEX
+Project copy with updated identity and repository links. The original owner prompt is preserved separately.
+
+Trylabs | MASTER IMPLEMENTATION PROMPT FOR OPENAI CODEX
 Autonomous Multimodal Counterfactual Simulation Engine
 Explore possibilities before they become reality.
 
 Owner and solo participant: Mithun M (Mithun017)
 Challenge: GeeksforGeeks × OpenAI | Build with Codex | One-Month Challenge
-Canonical repository: https://github.com/Mithun017/CHRONOS-Autonomous-Multimodal-Counterfactual-Simulation-Engine.git
+Canonical repository: https://github.com/Mithun017/TRY-labs.git
 Delivery: public source and chronological Git history, root AGENTS.md, working tests, Codex Evidence Pack, and a live URL or a verified runnable release.
 
 01 / EXECUTION MANDATE
@@ -15,11 +17,11 @@ Use this file as the project brief. Follow applicable repository and environment
 
 All development is for my individual submission. Accurately credit Codex, third-party libraries and data. Follow the challenge rules supplied here. Build new work within one month of my workshop. Look for a confirmed workshop date and deadline in the supplied challenge materials. If missing, ask once, mark the dates and eligibility unverified, and track actual timestamps while proceeding. Do not infer dates from repository creation or backdate anything. Use the organizer's exact deadline when available. Treat the schedule below as adjustable sequencing.
 
-Success means a judge can start CHRONOS from a fresh checkout, supply an image and a spoken or typed question, inspect assumptions, run several real computations, change a condition, see the result change, inspect evidence for a number, reproduce a run, and trace the feature back to Codex-assisted work in GitHub.
+Success means a judge can start Trylabs from a fresh checkout, supply an image and a spoken or typed question, inspect assumptions, run several real computations, change a condition, see the result change, inspect evidence for a number, reproduce a run, and trace the feature back to Codex-assisted work in GitHub.
 
 02 / FIRST SESSION AND EVERY RESUME
 
-1. Inspect the current directory, Git root, sanitized remote identity, active branch, status including untracked files, worktrees, existing history, open work, package manifests and available tools. Never print credentials from remote URLs. Confirm the target owner and repository. If no checkout exists and access permits, clone the canonical URL into a new directory. Handle an empty remote cleanly. If the checkout is unrelated, leave it alone. If the remote is inaccessible, use a clearly isolated CHRONOS workspace for local progress and reconcile with the real history before publishing.
+1. Inspect the current directory, Git root, sanitized remote identity, active branch, status including untracked files, worktrees, existing history, open work, package manifests and available tools. Never print credentials from remote URLs. Confirm the target owner and repository. If no checkout exists and access permits, clone the canonical URL into a new directory. Handle an empty remote cleanly. If the checkout is unrelated, leave it alone. If the remote is inaccessible, use a clearly isolated Trylabs workspace for local progress and reconcile with the real history before publishing.
 2. Read all applicable instructions, including nested AGENTS files. Read AGENTS.md, README.md, PROJECT_PROGRESS.md, CHANGELOG.md, docs/PLAN.md, docs/DECISIONS.md and evidence-pack/CODEX_EVIDENCE_PACK.md when present. Inspect existing code and tests before replacing anything. Check Git identity without disclosing personal details. Respect branch protections.
 3. Before product code, start a timestamped bootstrap evidence entry for this very request. Establish .gitignore and .dockerignore, private capture boundaries, a concise root AGENTS.md, README.md, PROJECT_PROGRESS.md, CHANGELOG.md, the evidence index and the architecture review described in section 06. Create docs/PLAN.md only after that review. Merge with existing documents. Keep a reviewed public copy of this brief in docs/BUILD_BRIEF.txt or reference an existing tracked prompt.txt without duplication. Record the initial state and any capture gaps. Apply the rules in this session even if instruction discovery only refreshes next session.
 4. Put permanent engineering rules in AGENTS.md. Include the mission, required reading order, repository map, actual setup and verification commands, UI and scientific quality bars, safe tool usage, data provenance, model configuration, evidence workflow, Git policy, definition of done, resume protocol and paths to deeper guidance. Keep this file short enough to load reliably. Validate all commands as they become available.
@@ -61,7 +63,7 @@ For each coherent unit of work:
 
 05 / CODEX EVIDENCE PACK | IMPLEMENT THIS FIRST
 
-The challenge requires a readable file documenting the lifecycle, models and capabilities. My additional requirement is the most complete available chronological record of every project-related user message, visible Codex response, time, model, reasoning effort setting, token usage, tools, decisions, problems, fixes, test results and commit. Design for collection from day one. Preserve transcripts privately and publish only safe project evidence. Keep the development record entirely separate from the CHRONOS application's runtime AI logs.
+The challenge requires a readable file documenting the lifecycle, models and capabilities. My additional requirement is the most complete available chronological record of every project-related user message, visible Codex response, time, model, reasoning effort setting, token usage, tools, decisions, problems, fixes, test results and commit. Design for collection from day one. Preserve transcripts privately and publish only safe project evidence. Keep the development record entirely separate from the Trylabs application's runtime AI logs.
 
 Create and maintain:
   evidence-pack/CODEX_EVIDENCE_PACK.md       Single readable submission file
@@ -73,7 +75,7 @@ Create and maintain:
   evidence-pack/README.md                    How collection, sanitization and export work
   scripts/evidence/                          Cross-platform collection, verification and export
   docs/EVIDENCE_CAPTURE.md                   Desktop, CLI and manual recovery instructions
-  .chronos-private/                          Ignored, local-only project capture when needed
+  .trylabs-private/                          Ignored, local-only project capture when needed
 
 Implement an evidence CLI using the standard library where practical. Provide tested equivalents of:
   python -m scripts.evidence start --task CHR-001 --stage Understand
@@ -192,15 +194,15 @@ Start with a modular monolith plus a separate worker process. Keep API, simulati
 Suggested layout, adapted to the existing checkout:
   apps/web, apps/api, apps/worker
   packages/contracts, packages/ui, packages/client
-  chronos/compiler, chronos/agents, chronos/world, chronos/registry
-  chronos/runtime, chronos/validation, chronos/optimization, chronos/providers
+  try_labs/compiler, try_labs/agents, try_labs/world, try_labs/registry
+  try_labs/runtime, try_labs/validation, try_labs/optimization, try_labs/providers
   plugins/physics, plugins/hardware, plugins/cloud, plugins/network, plugins/urban
   fixtures, tests, benchmarks, docs, scripts, evidence-pack, infra, .github/workflows
 Create directories when they have real code or documentation. Keep domain libraries free of HTTP, database, UI and provider dependencies. The API never imports an engine directly to execute expensive work. Plugins consume validated data and return typed results. The renderer never creates authoritative metrics.
 
 07 / PRODUCT CONTRACT AND AGENT COORDINATION
 
-CHRONOS turns a change someone is considering into a testable question. It determines what is held constant, what changes, which measurements matter and what evidence would make the comparison credible. The product supports modification, simulated failure, scaling, combined changes and optimization. A counterfactual here means an alternate run under explicit model assumptions. Do not infer real-world causality merely from a plausible AI explanation.
+Trylabs turns a change someone is considering into a testable question. It determines what is held constant, what changes, which measurements matter and what evidence would make the comparison credible. The product supports modification, simulated failure, scaling, combined changes and optimization. A counterfactual here means an alternate run under explicit model assumptions. Do not infer real-world causality merely from a plausible AI explanation.
 
 Deliver a single coherent workflow for all supported domains. Users can type, speak, upload several screenshots or attach a structured file, correct the extracted values, run a baseline, fork a branch, compare outcomes, change their mind and export a reproducible explanation. Route unknown problems to a transparent capability report and a supported approximation only with the user's knowledge. Never execute arbitrary natural-language instructions as host commands.
 
@@ -218,7 +220,7 @@ The compiler must normalize units, preserve the original wording, distinguish qu
 
 08 / EXPERIMENT SPECIFICATION, PLUGINS AND SCIENTIFIC METHOD
 
-Create CHRONOS Experiment Specification (CES) with a versioned JSON Schema and typed bindings. Treat it as data, never generated code. Store the normalized immutable specification and source mapping per revision. Validate ranges, finite numbers, dimensions, cross-field rules, entity ownership, intervention feasibility, permitted capabilities and execution cost before queueing.
+Create Trylabs Experiment Specification (CES) with a versioned JSON Schema and typed bindings. Treat it as data, never generated code. Store the normalized immutable specification and source mapping per revision. Validate ranges, finite numbers, dimensions, cross-field rules, entity ownership, intervention feasibility, permitted capabilities and execution cost before queueing.
 
 Example of a proposed normalized physics request, to turn into a real contract fixture:
 {
@@ -288,7 +290,7 @@ Text, live microphone, audio file, image upload, multiple attachments and struct
 Research before designing. Inspect current first-party design guidance for materials and motion, accessible contrast and focus, responsive scientific visualization and performance. Study at least three relevant products or design systems for interaction patterns, such as timeline editors, experiment notebooks and simulation studios. Record actual URLs, access dates, observations, design decisions, rejected ideas and reasons in docs/DESIGN_RESEARCH.md. Use official accessibility and browser references. If browsing is unavailable, identify unverified choices and revisit them. Create original visuals, icons and assets under suitable licenses. Never clone another product's layout or branding.
 
 Design identity
-- Make CHRONOS recognizable through a thin, split orbital mark and a continuous time axis that divides at the experiment fork. Use this motif in the wordmark, branch controls and live timeline. The interface should feel calm, tactile and precise. Avoid a generic admin template, empty marketing hero, artificial statistics, emoji icons, noisy particle fields and a grid of identical glowing cards.
+- Make Trylabs recognizable through a thin, split orbital mark and a continuous time axis that divides at the experiment fork. Use this motif in the wordmark, branch controls and live timeline. The interface should feel calm, tactile and precise. Avoid a generic admin template, empty marketing hero, artificial statistics, emoji icons, noisy particle fields and a grid of identical glowing cards.
 - Use a deep ink canvas around #080E18, raised slate surfaces, off-white text, cool cyan for the baseline and warm amber or violet for a selected branch. Reserve red for failures. Pair colors with line styles, labels and symbols. Use one licensed sans-serif family and a restrained monospaced or tabular style for measurements. Define semantic tokens for spacing, typography, elevation, color, focus and motion.
 - Implement layered liquid glass on a small number of floating surfaces such as the composer, inspector and playback dock. Use translucent tint, subtle edge highlights, background blur, controlled refraction-like highlights and soft contact shadows. Keep charts, tables and long text on stable high-contrast surfaces. Never distort text or pointer targets. Provide opaque fallbacks, reduced transparency and reduced motion. Avoid full-screen animated blur and heavy effects over WebGL.
 - Motion should communicate cause and effect. Give buttons immediate feedback, transition selection in roughly 120–180 ms and move panels in roughly 200–320 ms. On a fork, split the timeline at the selected tick while retaining the parent trace. Interpolate only display motion between real samples. Do not fabricate progress or change simulated time with decorative easing. Prefer transform and opacity. Pause offscreen work and adapt quality on weaker devices.

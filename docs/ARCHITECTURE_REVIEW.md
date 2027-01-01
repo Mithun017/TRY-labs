@@ -20,3 +20,6 @@ A ramp prompt calls experiments/compile, builds Incline, persists a browser draf
 At bd0469f the owner changed ten web files and supplied twelve WOFF2 assets. Preserve the local theme, fonts, scene, motion and keyboard controls. The tracked-file checker assumes UTF-8 outside PNG. Check WOFF2 signatures, declared length, directory and licenses before packaging. No storage or network change is needed for the presentation.
 
 Graph.layers currently performs deterministic dependency planning. Laboratory.run repeats this for each candidate. Separate this work behind a trusted native process that consumes only bounded dependencies. Keep the Python validator, fallback and scientific models. Risk areas are pre-alpha compiler behavior, packaging, timeouts, permission failures, invalid schedules and user edits during integration. See ADR 007.
+
+## CHR-020 · Identity review
+At 7eef9d1, the title and navigation already read Trylabs. Older task links use a retired GitHub URL, several summaries show earlier names, and the archive filename differs from the product name. A1 needs browser identity and draft continuity tests. A10 keeps the database and volume. A12 needs canonical task links, versioned archives and consistent reports without editing the event ledger. See ADR 008.

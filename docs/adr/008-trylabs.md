@@ -1,0 +1,3 @@
+# 008 · Trylabs naming and upgrades
+
+Use Trylabs on every product surface and new distribution. This supersedes the display rules in ADRs 004 and 005. Keep the canonical GitHub URL and the installed Compose volume and workspace cookie from ADR 006. Preserve the old draft key for read-only recovery. Old task IDs, commit subjects, original evidence JSON, snapshots and release checksums remain historical records. Publish a consistently named reading copy with links to those records. The repository copy of the owner brief reflects the new name and repository. The original prompt stays outside the checkout.

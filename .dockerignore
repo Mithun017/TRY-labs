@@ -19,5 +19,6 @@ try_labs/agents/bin/
 web/build/
 **/__pycache__/
 **/.chronos-private/
+**/.trylabs-private/
 **/.env*
 **/*.pyc

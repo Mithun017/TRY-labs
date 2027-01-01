@@ -73,12 +73,31 @@ def smoke():
                 assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), (name, w)
 
         def brand():
+            expect(p.locator('meta[name="application-name"]')).to_have_attribute("content", "Trylabs")
             assert p.title().endswith(" · Trylabs"), p.title()
             assert p.locator("#brand").inner_text().strip() == "Trylabs"
 
         p.goto(url)
         p.wait_for_selector("#example0")
         brand()
+        p.evaluate("""() => {
+            localStorage.setItem("chronos.draft", JSON.stringify({seed: 7}));
+        }""")
+        p.reload()
+        expect(p.locator("#resume")).to_be_visible()
+        assert p.evaluate('JSON.parse(localStorage.getItem("try_labs.draft")).seed') == 7
+        p.evaluate("""() => {
+            localStorage.setItem("try_labs.draft", JSON.stringify({seed: 8}));
+        }""")
+        p.reload()
+        expect(p.locator("#resume")).to_be_visible()
+        assert p.evaluate('JSON.parse(localStorage.getItem("try_labs.draft")).seed') == 8
+        p.evaluate("""() => {
+            localStorage.removeItem("try_labs.draft");
+            localStorage.removeItem("chronos.draft");
+        }""")
+        p.reload()
+        p.wait_for_selector("#example0")
         fonts = p.evaluate("""async () => {
             await document.fonts.ready;
             const sets=Array.from(document.fonts).filter(f=>["DM Sans","Newsreader","IBM Plex Mono"].includes(f.family.replaceAll('"','')));

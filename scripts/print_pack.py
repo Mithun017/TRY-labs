@@ -9,7 +9,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
-from scripts.evidence.__main__ import STAGES, URL, history, records, verify
+from scripts.evidence.__main__ import STAGES, URL, history, reading_copy, records, verify
 
 
 def render(path):
@@ -43,7 +43,7 @@ def render(path):
 
     def para(value, x, y, w, size=10.5):
         safe = escape(
-            str(value)
+            reading_copy(str(value))
             .replace("–", "-")
             .replace("—", "-")
             .replace("→", "to")
@@ -90,7 +90,7 @@ def render(path):
         500,
     )
     para(
-        "Workshop on 19 December 2026 per owner. Target before 10 January 2027. Official deadline and eligibility unverified. Earlier records retain the original working name.",
+        "Workshop on 19 December 2026 per owner. Target before 10 January 2027. Official deadline and eligibility unverified. This report uses Trylabs throughout. See linked records for historical wording.",
         44,
         145,
         500,

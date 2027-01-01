@@ -79,4 +79,4 @@ jobs:
           sha256sum -c SHA256SUMS
           test "v$(jq -r .version manifest.json)" = "$TAG"
           test "$(jq -r .revision manifest.json)" = "$GITHUB_SHA"
-          gh release create "$TAG" --verify-tag --title "Trylabs $TAG" --notes "Local CPU release. Extract the source archive, then run docker compose up --build. See README for native setup, limitations and optional speech." TRY-labs-*.zip evidence.zip manifest.json SHA256SUMS CODEX_EVIDENCE_PACK.md CODEX_EVIDENCE_PACK.pdf
+          gh release create "$TAG" --verify-tag --title "Trylabs $TAG" --notes "Local CPU release. Extract the source archive, then run docker compose up --build. See README for native setup, limitations and optional speech." Trylabs-*.zip evidence.zip manifest.json SHA256SUMS CODEX_EVIDENCE_PACK.md CODEX_EVIDENCE_PACK.pdf

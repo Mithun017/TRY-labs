@@ -1,11 +1,14 @@
-# Trylabs · local preview 0.2.0
+# Trylabs · local preview 0.2.1
 Mithun017 is the sole participant. Built with OpenAI Codex for GeeksforGeeks × OpenAI Build with Codex. Workshop date reported by owner as 19 December 2026. Owner target before 10 January 2027. No organizer deadline or formal eligibility confirmation supplied.
 
-[Public repository](https://github.com/Mithun017/TRY-labs) · [Readable Evidence Pack](https://github.com/Mithun017/TRY-labs/blob/main/evidence-pack/CODEX_EVIDENCE_PACK.md) · [Release v0.2.0](https://github.com/Mithun017/TRY-labs/releases/tag/v0.2.0) · [Download source ZIP](https://github.com/Mithun017/TRY-labs/releases/download/v0.2.0/TRY-labs-0.2.0.zip) · [Three-minute walkthrough](DEMO.md)
+[Public repository](https://github.com/Mithun017/TRY-labs) · [Readable Evidence Pack](https://github.com/Mithun017/TRY-labs/blob/main/evidence-pack/CODEX_EVIDENCE_PACK.md) · [Release v0.2.1](https://github.com/Mithun017/TRY-labs/releases/tag/v0.2.1) · [Download source ZIP](https://github.com/Mithun017/TRY-labs/releases/download/v0.2.1/Trylabs-0.2.1.zip) · [Three-minute walkthrough](DEMO.md)
 
-Extract the source ZIP and open the TRY-labs-0.2.0 directory, or use a Git checkout. On Windows double-click `run.bat` to open Edge. For a manual launch use `docker compose up --build`. Open http://127.0.0.1:8719 locally. No public server is required. See [native installation](../README.md), [offline recognition](MEDIA.md) and [recovery](OPERATIONS.md). Verify the source ZIP against SHA256SUMS. Git history, inventory and revision are in manifest.json. The standalone PDF is a concise companion. Use evidence.zip for the full linked record.
+Extract the source ZIP and open the Trylabs-0.2.1 directory, or use a Git checkout. On Windows double-click `run.bat` to open Edge. For a manual launch use `docker compose up --build`. Open http://127.0.0.1:8719 locally. No public server is required. See [native installation](../README.md), [offline recognition](MEDIA.md) and [recovery](OPERATIONS.md). Verify the source ZIP against SHA256SUMS. Git history, inventory and revision are in manifest.json. The standalone PDF is a concise companion. Use evidence.zip for the full linked record.
 
-## Publication and evidence
+## Release evidence
+The [0.2.1 release](https://github.com/Mithun017/TRY-labs/releases/tag/v0.2.1) includes the manifest, checksums, Evidence Pack and source archive. See the [verification map](VERIFICATION.md) for publication checks.
+
+## 0.2.0 publication and evidence
 The [release commit](https://github.com/Mithun017/TRY-labs/commit/fa4de4e478af89353822d1962f2d81fcdc31d044) passed [main](https://github.com/Mithun017/TRY-labs/actions/runs/53113028839) and [tag verification](https://github.com/Mithun017/TRY-labs/actions/runs/53113533459). The immutable [PDF](https://github.com/Mithun017/TRY-labs/releases/download/v0.2.0/CODEX_EVIDENCE_PACK.pdf), [full pack](https://github.com/Mithun017/TRY-labs/releases/download/v0.2.0/evidence.zip) and [manifest](https://github.com/Mithun017/TRY-labs/releases/download/v0.2.0/manifest.json) cover development through 2027-01-01T08:26:40.984977Z. See [checksums](https://github.com/Mithun017/TRY-labs/releases/download/v0.2.0/SHA256SUMS) and the [release receipt](VERIFICATION.md). The source ZIP contains the earlier release links as they stood at the packaging cutoff. Use the links on this page for 0.2.0.
 
 ## Previous published preview
