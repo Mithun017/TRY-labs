@@ -64,6 +64,7 @@ def smoke():
         )
 
         def views(name):
+            p.wait_for_timeout(700)
             for w, h in [(390, 844), (768, 1024), (1920, 1080), (1440, 900)]:
                 p.set_viewport_size({"width": w, "height": h})
                 p.screenshot(path=dest / f"{name}-{w}.png", full_page=True, animations="disabled")
@@ -169,7 +170,7 @@ def smoke():
         else:
             p.fill("#question", "What if I put 40 GB in each laptop?")
         p.click("#compile")
-        p.wait_for_selector("#target_gb")
+        p.wait_for_selector("#slide-target_gb")
         import json
 
         from try_labs.plugins.hardware import COLUMNS, devices
@@ -205,6 +206,13 @@ def smoke():
         for i in (3, 4):
             p.click("#home")
             p.click("#example" + str(i))
+            p.wait_for_selector("#pin0")
+            start = p.locator("#pin0").get_attribute("transform")
+            p.locator("#pin0").press("ArrowRight")
+            assert p.locator("#pin0").get_attribute("transform") != start
+            p.click("#link0 line:nth-child(2)")
+            expect(p.locator("#edge0")).to_be_checked()
+            p.click("#edge0")
             p.click("#run")
             p.wait_for_selector("#view table")
             assert p.locator("#view tbody tr").count() == 3
@@ -216,6 +224,91 @@ def smoke():
         from try_labs.graph import models
 
         p.set_default_timeout(25000)
+        from PIL import Image, ImageDraw, ImageFont
+        from reportlab.pdfgen.canvas import Canvas
+
+        prompt = "Ideal gas 10 L at 300 K to 450 K"
+        pdf = Canvas(str(dest / "gas.pdf"))
+        pdf.drawString(40, 700, prompt)
+        pdf.save()
+        im = Image.new("RGB", (1200, 140), "white")
+        font = ImageFont.truetype("arial.ttf" if os.name == "nt" else "DejaVuSans.ttf", 44)
+        ImageDraw.Draw(im).text((40, 40), prompt, font=font, fill="black")
+        im.save(dest / "gas.jpg", quality=96)
+        for file in ["gas.pdf", "gas.jpg", None]:
+            p.fill("#question", "" if file else prompt)
+            if file:
+                p.set_input_files("#files", dest / file)
+                p.click("#chips summary")
+                raw_text = p.input_value("#chips textarea")
+                assert "gas" in raw_text.lower(), raw_text
+                p.fill("#chips textarea", prompt)
+            p.click("#compile")
+            p.click("#run")
+            expect(p.locator(".reports")).to_contain_text("374.1508")
+            if file == "gas.jpg":
+                p.click("#edit")
+                p.click("#node-load .handle")
+                p.locator("#controls details summary").first.click()
+                p.fill("#exact-area", "0.02")
+                p.press("#exact-area", "Tab")
+                p.click("#run")
+                expect(p.locator(".reports")).to_contain_text("7,483.0164")
+                expect(p.locator(".reports")).to_contain_text("374.1508")
+            p.click("#home")
+        p.fill("#question", "Double only the volume and repeat.")
+        p.click("#compile")
+        expect(p.locator("#exact-volume")).to_have_value("20")
+        p.click("#run")
+        expect(p.locator(".reports")).to_contain_text("Outside plotted interval")
+        p.click("#home")
+        p.fill("#question", "")
+        p.set_input_files(
+            "#files",
+            {
+                "name": "sensor.csv",
+                "mimeType": "text/csv",
+                "buffer": b"time s,distance m\n0,1\n1,4\n2,7\n3,9",
+            },
+        )
+        p.wait_for_selector("#chips summary")
+        p.click("#compile")
+        p.click("#run")
+        expect(p.locator("#readout0-0 strong")).to_contain_text("3")
+        p.click("#home")
+        p.fill("#question", "Swing a pendulum")
+        p.click("#compile")
+        p.click("#run")
+        p.get_by_text("Play path", exact=True).click()
+        p.wait_for_timeout(180)
+        p.get_by_text("Pause", exact=True).click()
+        assert 0 < int(p.input_value("#scrub0")) < 120
+        p.click("#home")
+        print("PDF, JPEG, typed, area branch, follow-up, calibration and playback passed", flush=True)
+        p.fill("#question", "Explore the periodic table")
+        p.click("#compile")
+        expect(p.locator("#elements button")).to_have_count(118)
+        p.locator("#elements button").last.click()
+        p.click("#run")
+        expect(p.locator("#readout0-0 strong")).to_contain_text("118")
+        p.click("#home")
+        p.click("#lab-dilution")
+        p.locator("#controls details summary").first.click()
+        p.fill("#exact-final", "10")
+        p.press("#exact-final", "Tab")
+        p.click("#run")
+        expect(p.locator("#status")).to_have_text("failed", ignore_case=True)
+        expect(p.locator("#events")).to_contain_text("Dilution requires")
+        p.click("#home")
+        p.click("#outline")
+        p.click("#sweep summary")
+        p.select_option("#axis0", "gas.volume")
+        p.select_option("#objective", "gas.pressure")
+        p.click("#run")
+        expect(p.locator(".heat button")).to_have_count(9)
+        p.click(".heat button")
+        expect(p.locator("#cell")).to_contain_text("Row 1")
+        p.click("#home")
         names = list(models)
         for start in range(0, len(names), 6):
             group = names[start : start + 6]

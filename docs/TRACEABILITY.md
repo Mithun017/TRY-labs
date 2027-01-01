@@ -17,5 +17,6 @@ REQ-BASE2 | CHR-013 | A1–A12 | 012 | audit and brand regression | previous rel
 REQ-CANVAS | CHR-014 | A1–A10 | 013 | gas graph and visual connections | native CES
 REQ-LABS | CHR-015 | A4–A9 | 014 | catalog oracles | disable new model
 REQ-EXPLORE | CHR-016 | A1–A12 | 015 | browser, import, replay and release | prior tag
+REQ-PUBLIC2 | CHR-017 | A10–A12 | 016 | published tag, hashes, Compose restart | previous release
 
 Evidence for each row lives under evidence-pack/tasks/{Task}.md with event and commit links in the index. See PLAN for sequencing.

@@ -16,3 +16,6 @@ await copyFile(
   "node_modules/@tesseract.js-data/eng/4.0.0/eng.traineddata.gz",
   dir + "/eng.traineddata.gz",
 );
+for (const f of ["pdf.min.mjs", "pdf.worker.min.mjs", "pdf.renderer.min.mjs"])
+  await copyFile("node_modules/pdfjs-dist/build/" + f, "web/build/" + f);
+await copyFile("node_modules/pdfjs-dist/LICENSE", "web/build/pdf-license.txt");

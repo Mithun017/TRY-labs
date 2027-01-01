@@ -20,7 +20,11 @@
 - CHR-008 · Confirmed the original collection failure is resolved. GitHub passed the full Linux job, browser journeys, packaging and clean release installation.
 - CHR-008 · Verified the CPU-only preview on Windows and Linux CI. The local Compose build served all five models and retained five saved runs across restart. Added the printable companion and a public submission guide.
 - CHR-008 · Published TRY labs v0.1.0. All public checksums passed. The downloaded ZIP ran all five simulations and preserved their results after restart.
+
+## 0.2.0 · connected experiments
 - CHR-012 · Added run.bat for Windows. It starts the local Compose service, checks readiness and opens the workspace in Microsoft Edge.
 - CHR-013 · Audited five working models and adopted Trylabs. The current checkout uses a registry but hardcodes UI ordering and treats all attachments as hardware. Planned a typed canvas in ADR 006.
 - CHR-014 · Connected chemistry, physics and mathematics through typed canvas wires. Added a searchable home, glass surfaces, Motion transitions, sweeps, graph exports and a doubled-volume comparison.
 - CHR-015 · All 47 canvas models across 26 subjects passed reference, changed-input, invalid-data and replay tests. The five original specialist workflows remain available.
+- CHR-016 · Verified 50 models in Edge, including CSV fitting, the periodic table and circle geometry. Reviewed light and dark layouts, playback and the locked piston comparison.
+- CHR-016 · Reviewed the connected experiment workflow and prepared the 0.2.0 candidate. A blank first video frame led to timed sampling and a successful WebM OCR retest.

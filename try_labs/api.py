@@ -83,11 +83,17 @@ async def scope(req: Request, next_call):
         return problem(422, str(exc).splitlines()[0])
     if fresh:
         resp.set_cookie("workspace", token, httponly=True, samesite="strict", max_age=2592000)
+    if (
+        req.url.path.startswith("/build/")
+        and req.url.path.endswith(".mjs")
+        and resp.status_code == 200
+    ):
+        resp.headers["Content-Type"] = "text/javascript"
     resp.headers.update(
         {
             "Cache-Control": "no-store",
             "X-Content-Type-Options": "nosniff",
-            "Content-Security-Policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'",
+            "Content-Security-Policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'",
         }
     )
     return resp

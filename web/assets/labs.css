@@ -510,7 +510,7 @@ body .heading .plain {
 .inspector label {
   display: block;
   font-size: 13px;
-  text-transform: capitalize;
+  text-transform: none;
 }
 .inspector p {
   font-size: 13px;
@@ -653,7 +653,7 @@ body .heading .plain {
   gap: 0;
   min-height: 34px;
   padding: 4px 12px;
-  text-transform: capitalize;
+  text-transform: none;
   touch-action: none;
 }
 .port small {
@@ -779,7 +779,8 @@ input[type="range"] {
   margin-bottom: 15px;
 }
 .readings button.metric {
-  flex: 1 1 116px;
+  flex: 1 1 145px;
+  text-align: left;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -787,6 +788,8 @@ input[type="range"] {
   gap: 3px;
 }
 .readings strong {
+  text-align: left;
+  word-break: normal;
   font-size: 17px;
 }
 figure {
@@ -1088,4 +1091,119 @@ figure output {
   .scrub {
     display: none;
   }
+}
+
+.schematic {
+  display: block;
+  width: 100%;
+  max-height: 202px;
+  margin: 14px auto;
+  border-radius: 14px;
+  background: var(--soft);
+  font-size: 12px;
+}
+#quick label {
+  display: block;
+  margin: 16px 0;
+}
+#quick input {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+}
+#fields > details {
+  grid-column: 1/-1;
+}
+.heat {
+  display: grid;
+  gap: 3px;
+  padding: 10px 0;
+  overflow: auto;
+}
+.heat button {
+  padding: 0;
+  min-height: 24px;
+  border-radius: 4px;
+}
+.heat button:focus-visible,
+.heat button:hover {
+  outline: 2px solid var(--gold);
+}
+.plot .dot.current {
+  stroke: var(--bg);
+  stroke-width: 1px;
+  r: 6px;
+}
+@media (max-width: 520px) {
+  .prompt .row {
+    gap: 0;
+  }
+  .prompt .row button {
+    min-width: 30px;
+    padding: 4px;
+  }
+  .prompt .primary {
+    padding: 8px;
+    font-size: 12px;
+  }
+}
+
+.network {
+  width: 100%;
+  max-height: 320px;
+  background: var(--soft);
+  border-radius: 12px;
+  margin: 12px auto;
+  display: block;
+  user-select: none;
+}
+.network g {
+  cursor: pointer;
+}
+.network g[tabindex] {
+  cursor: grab;
+  touch-action: none;
+}
+.network g:focus circle,
+.network g:hover circle {
+  stroke: var(--gold);
+}
+.network line:first-child {
+  stroke: var(--blue);
+}
+.network .closed line:first-child {
+  stroke: var(--gold);
+  stroke-dasharray: 6 4;
+}
+.network text {
+  font-size: 12px;
+  paint-order: stroke;
+  stroke: var(--soft);
+  stroke-width: 3px;
+}
+.port span:first-letter,
+.inspector label:first-letter,
+.metric small:first-letter,
+figcaption:first-letter {
+  text-transform: uppercase;
+}
+
+#elements {
+  display: grid;
+  grid-template-columns: repeat(18, 30px);
+  grid-template-rows: repeat(9, 30px);
+  gap: 2px;
+  overflow: auto;
+  padding: 4px 2px 14px;
+  max-width: 100%;
+}
+#elements button {
+  padding: 0;
+  min-height: 30px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+#elements [aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--blue);
 }

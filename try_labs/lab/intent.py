@@ -5,6 +5,9 @@ import re
 from try_labs.lab.catalog import models
 
 aliases = {
+    "circle": r"circle|rotate a vector",
+    "elements": r"periodic table|atomic number",
+    "fit": r"sensor calibration|linear regression|fit a line",
     "isobar": r"constant pressure|isobaric",
     "calculus": r"integrat|integral|derivative|calculus",
     "triangle": r"triangle|hypotenuse",
@@ -66,6 +69,12 @@ def match(text, raw):
         return None, {}
     model = models[selected]
     values = {}
+    if selected == "elements" and (
+        m := re.search(
+            r"(?:atomic number (?:of )?|element[ =:]+)([A-Za-z]{1,2})\b", raw, re.IGNORECASE
+        )
+    ):
+        values["element"] = m[1].capitalize()
     if selected == "balance":
         eq = re.sub(r"^balance(?: the)?(?: equation)?[: ]*", "", raw.strip(), flags=re.IGNORECASE)
         if "->" in eq or "→" in eq:

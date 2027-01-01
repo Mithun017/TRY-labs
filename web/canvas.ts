@@ -17,6 +17,7 @@ import {
   value,
   type Run,
 } from "./main.js";
+import { scene, playback, sweepMap } from "./scenes.js";
 import { glyph, kind, enter } from "./visual.js";
 import type { components } from "./api";
 type Params = Record<string, number | string>;
@@ -379,6 +380,8 @@ export async function loadCanvas(models: Model[]) {
       x ?? Math.max(...graph.nodes.map((b) => b.x)) + 330,
       y ?? block(selected).y,
     );
+    n.x = Math.max(-5000, Math.min(5000, n.x));
+    n.y = Math.max(-5000, Math.min(5000, n.y));
     graph.nodes.push(n);
     selected = n.id;
     rebuild();
@@ -417,7 +420,7 @@ export async function loadCanvas(models: Model[]) {
   function inspect(n: Block) {
     const m = lookup(n.model);
     $("controls").innerHTML =
-      `<div class="nodeTitle">${modelName(m)}</div><p class="formula">${esc(m.formula)}</p>` +
+      `<div class="nodeTitle">${modelName(m)}</div><p class="formula">${esc(m.formula)}</p><small>Check assumptions · missing values use defaults</small>` +
       Object.entries(m.inputs)
         .map(([k, f]) => {
           const w = graph.wires.find((w) => w.target === n.id && w.port === k);
@@ -427,6 +430,8 @@ export async function loadCanvas(models: Model[]) {
               (f.unit && f.unit !== "text" ? " · " + esc(f.unit) : "");
           if (w)
             return `<small>${label}</small><button class="disconnect" id="unlink-${k}">${glyph("canvas")}${title(w.output)} ×</button>`;
+          if (m.id === "fit")
+            return `<label>CSV · last row held out<textarea rows="6" id="p-data">${esc(val)}</textarea></label>`;
           if (f.options)
             return `<label>${label}${f.options.length ? `<select id="p-${k}">${f.options.map((o) => `<option ${o === val ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>` : `<input id="p-${k}" value="${esc(val)}">`}</label>`;
           const range = Math.max(Math.abs(+val) * 2, f.step * 20);
@@ -469,10 +474,50 @@ export async function loadCanvas(models: Model[]) {
       if (exact)
         exact.onchange = () => {
           record();
+          if (!Number.isFinite(exact.valueAsNumber)) {
+            exact.value = String(n.values[k]);
+            return;
+          }
           n.values[k] = exact.valueAsNumber;
           persist();
           inspect(n);
         };
+    }
+    if (m.id === "elements") {
+      const picker = value("p-element");
+      picker.insertAdjacentHTML("afterend", '<div id="elements"></div>');
+      const table = $("elements");
+      for (const [j, symbol] of m.inputs.element.options!.entries()) {
+        const z = j + 1,
+          period = [2, 10, 18, 36, 54, 86, 118].findIndex((v) => z <= v) + 1;
+        const start = [0, 2, 10, 18, 36, 54, 86][period - 1],
+          rank = z - start;
+        const f = period >= 6 && rank >= 3 && rank <= 17;
+        const col = f
+          ? rank
+          : rank <= 2
+            ? z === 2
+              ? 18
+              : rank
+            : rank + (period < 4 ? 10 : period >= 6 ? -14 : 0);
+        const b = document.createElement("button");
+        b.textContent = symbol;
+        b.title = symbol + " · Z = " + z;
+        b.setAttribute("aria-label", b.title);
+        b.style.gridArea = (f ? period + 2 : period) + " / " + col;
+        b.setAttribute("aria-pressed", String(symbol === picker.value));
+        b.onclick = () => {
+          record();
+          picker.value = symbol;
+          picker.dispatchEvent(new Event("input"));
+          table
+            .querySelector("[aria-pressed=true]")
+            ?.setAttribute("aria-pressed", "false");
+          b.setAttribute("aria-pressed", "true");
+        };
+        table.append(b);
+      }
+      picker.onchange = () => inspect(n);
     }
     on("copyNode", () => {
       add(m);
@@ -528,6 +573,7 @@ export async function loadCanvas(models: Model[]) {
         graph.objective || "",
       )}</select></label><label>Desired value<input id="goal" type="number" value="${graph.goal || 0}"></label><small>Nine samples per axis. Up to 256 model evaluations.</small>`;
     $("axes").onchange = () => {
+      record();
       graph.axes = [0, 1].flatMap((i) => {
         const [node, port] = value("axis" + i).value.split(".");
         return node
@@ -594,7 +640,9 @@ function plot(rows: Params[], previous: Params[] = [], index = 0) {
   );
   if (keys.length < 2) return "";
   const [x, y] = keys;
+  const fit = y === "observed" && keys.includes("predicted");
   const all = rows.concat(
+    fit ? rows.map((r) => ({ ...r, [y]: r.predicted })) : [],
     previous.filter(
       (r) => typeof r[x] === "number" && typeof r[y] === "number",
     ),
@@ -609,10 +657,10 @@ function plot(rows: Params[], previous: Params[] = [], index = 0) {
     Y = (v: number) => 180 - (155 * (v - ymin)) / (ymax - ymin || 1);
   const points = (data: Params[]) =>
     data.map((r) => X(+r[x]) + "," + Y(+r[y])).join(" ");
-  return `<figure><figcaption>${title(y)} by ${title(x)}${previous.length ? " · dashed baseline" : ""}</figcaption><svg viewBox="0 0 535 220" class="plot" role="img" aria-label="${esc(y)} by ${esc(x)}. Data table below">
+  return `<figure><figcaption>${title(y)} by ${title(x)}${fit ? " · line = prediction, dots = readings" : ""}${previous.length ? " · dashed baseline" : ""}</figcaption><svg viewBox="0 0 535 220" class="plot" role="img" aria-label="${esc(y)} by ${esc(x)}. Data table below">
  ${[0, 0.25, 0.5, 0.75, 1].map((f) => `<path stroke="var(--line)" d="M74 ${180 - 155 * f}h430"/><text x="69" y="${184 - 155 * f}" text-anchor="end">${fmt(+(ymin + (ymax - ymin) * f).toPrecision(4))}</text><text x="${74 + 430 * f}" y="203" text-anchor="middle">${fmt(+(xmin + (xmax - xmin) * f).toPrecision(4))}</text>`).join("")}
  ${previous.length && previous.every((r) => typeof r[x] === "number" && typeof r[y] === "number") ? `<polyline points="${points(previous)}" fill="none" stroke="var(--gold)" stroke-dasharray="5 4" stroke-width="2.4"/>` : ""}
- <polyline fill="none" stroke="var(--blue)" stroke-width="2.7" points="${points(rows)}"/>${rows.map((r, i) => `<circle class="dot" data-i="${i}" r="2.4" cx="${X(+r[x])}" cy="${Y(+r[y])}"><title>${esc(x)} ${fmt(r[x])} · ${esc(y)} ${fmt(r[y])}</title></circle>`).join("")}</svg>
+ <polyline fill="none" stroke="var(--blue)" stroke-width="2.7" points="${points(fit ? rows.map((r) => ({ ...r, [y]: r.predicted })).sort((a: Params, b: Params) => +a[x] - +b[x]) : rows)}"/>${rows.map((r, i) => `<circle class="dot" data-i="${i}" r="2.4" cx="${X(+r[x])}" cy="${Y(+r[y])}"><title>${esc(x)} ${fmt(r[x])} · ${esc(y)} ${fmt(r[y])}</title></circle>`).join("")}</svg>
  <input class="scrub" aria-label="Inspect sample" id="scrub${index}" type="range" min="0" max="${rows.length - 1}" value="${rows.length - 1}"><output id="read${index}"></output></figure>`;
 }
 export function results(
@@ -639,7 +687,8 @@ export function results(
        `<button id="readout${i}-${j}" class="metric"><small>${title(k)}</small><strong>${fmt(v)} ${esc(["number", "status"].includes(m.outputs[k]) ? "" : m.outputs[k])}</strong>${old ? `<small>${old.outputs[k] === v ? "Unchanged" : "Was " + fmt(old.outputs[k])}</small>` : ""}</button>`,
    )
    .join("")}</div>
- ${plot(o.samples, old?.samples, i)}
+ ${scene(o, i)}
+ ${["moles", "database", "latency", "roads", "memory", "collision", "balance", "vote", "matrix"].includes(o.model) ? "" : plot(o.samples, old?.samples, i)}
  <p class="formula">${esc(o.method)}</p>
  <details><summary>Inputs &amp; evidence</summary>${table([o.inputs])}<p>${esc(o.assumptions)}</p><small>${esc(o.reference)}</small></details>
  ${o.samples.length ? `<details ${o.samples.length < 10 ? "open" : ""}><summary>Data table · ${o.samples.length} samples</summary>${table(o.samples)}</details>` : ""}</section>`;
@@ -663,11 +712,17 @@ export function results(
  <div class="row section"><button id="json">Export JSON</button><button id="csv">CSV</button><button id="print">Print</button><button id="again">Run again</button></div>
  ${s.hypothesis ? `<p>Prediction · ${esc(s.hypothesis)}</p>` : ""}${s.wires.length ? `<div class="connections">${s.wires.map((w) => `<span>${esc(s.nodes.find((n) => n.id === w.source)?.model)} · ${title(w.output)} → ${esc(s.nodes.find((n) => n.id === w.target)?.model)} · ${title(w.port)}</span>`).join("")}</div>` : ""}
  ${parent ? "<h2>Compared with " + esc(parent.name) + "</h2>" + comparison : ""}
- ${r.result.rows.length ? `<h2>Sweep results</h2><p>${esc(r.result.notes.join(" "))}</p>${table(r.result.rows)}` : ""}
+ ${r.result.rows.length ? `<h2>Sweep results</h2>${s.objective ? sweepMap(r.result.rows, s.objective, s.axes?.at(-1)?.count ?? 9) : ""}<p>${esc(r.result.notes.join(" "))}</p>${table(r.result.rows)}` : ""}
  <div class="reports">${cards}</div>
  <details><summary>Run history &amp; source evidence</summary>${historyHTML(r)}<pre>${esc(JSON.stringify(s, null, 2))}</pre></details>
  <label>Observations and conclusions · stored in this browser<textarea id="notes" maxlength="4096"></textarea></label></div>`,
     "canvas",
+  );
+  document.querySelectorAll<HTMLButtonElement>(".heat button").forEach(
+    (b) =>
+      (b.onclick = () => {
+        $("cell").textContent = b.title;
+      }),
   );
   const key = "trylabs.note." + r.id;
   value("notes").value = localStorage.getItem(key) || "";
@@ -741,6 +796,7 @@ export function results(
           .forEach((el, j) => el.classList.toggle("current", j === idx));
       };
       slider.oninput = update;
+      playback(o, i);
       update();
     }
     Object.entries(o.outputs).forEach(([k, v], j) =>

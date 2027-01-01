@@ -10,3 +10,4 @@
 - [CHR-012](../events/7c8719ddd1194e4187273b59468968ba.json) Checkpoint recorded. See associated test events for scope.
 - [CHR-015](../events/01488862e22e459a9a0ce33410ebcd84.json) All 47 canvas models across 26 subjects passed reference, changed-input, invalid-data and replay tests. The five original specialist workflows remain available.
 - [CHR-015](../events/8aa2f5beec3748b99c452ea908dd8308.json) Checkpoint recorded. See associated test events for scope.
+- [CHR-016](../events/e92c2d211fe44a3387fa87afe21a8f75.json) Verified 50 models in Edge, including CSV fitting, the periodic table and circle geometry. Reviewed light and dark layouts, playback and the locked piston comparison.

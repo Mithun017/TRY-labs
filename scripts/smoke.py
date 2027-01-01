@@ -27,7 +27,15 @@ def main():
             print("Restart persistence verified", len(previous["runs"]))
             return
         c.get("/health/ready").raise_for_status()
-        for path in ["/", "/library", "/settings", "/review", "/build/main.js"]:
+        for path in [
+            "/",
+            "/canvas",
+            "/build/pdf.min.mjs",
+            "/library",
+            "/settings",
+            "/review",
+            "/build/main.js",
+        ]:
             c.get(path).raise_for_status()
         runs = {}
         for i, m in enumerate(c.get("/api/v1/capabilities").raise_for_status().json()):

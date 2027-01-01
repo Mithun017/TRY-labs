@@ -8,6 +8,9 @@ from try_labs.graph import Axis, Graph, Laboratory, Node, Wire, models
 from try_labs.registry import Prompt, adapter, compile_question
 
 cases = {
+    "circle": ("y", 2, {"angle": -90}, -2),
+    "elements": ("atomic_number", 8, {"element": "Og"}, 118),
+    "fit": ("slope", 2, {"data": "x,y\n0,1\n1,4\n2,7\n3,9"}, 3),
     "quadratic": ("first", 2, {"c": 4}, 1),
     "gas": ("pressure", 374.150818, {"volume": 20}, 187.075409),
     "piston": ("net", 1986.75, {"outside": 0}, 3000),
@@ -125,3 +128,36 @@ def test_questions():
     for model in models.values():
         g = compile_question(Prompt(question=model.question))
         assert isinstance(g, Graph) and any(n.model == model.key for n in g.nodes), model.key
+
+
+def test_calibration_file():
+    from try_labs.contracts import Source
+
+    def parse(text):
+        return compile_question(
+            Prompt(question="", sources=[Source(name="trial.csv", text=text, method="Document")])
+        )
+
+    graph = parse("s,m\n0,1\n1,4\n2,7\n3,9")
+    obs = Laboratory().run(graph).observations[0]
+    assert obs.outputs == {"slope": 3, "intercept": 1, "rmse": 0, "held_out_error": -1}
+    for bad in ["0,0\n1,2", "x,y\n1,1\n1,2\n1,3\n1,4", "x,y\n0,1\n1,nan\n2,3\n3,4"]:
+        with pytest.raises(ValueError):
+            parse(bad)
+
+
+def test_scaffold(tmp_path):
+    from scripts.scaffold import scaffold
+
+    folder = scaffold("toy_distance", tmp_path)
+    assert {p.name for p in folder.iterdir()} == {
+        "model.py",
+        "example.json",
+        "test_model.py",
+        "README.md",
+    }
+    assert "toy_distance" not in models
+    with pytest.raises(FileExistsError):
+        scaffold("toy_distance", tmp_path)
+    with pytest.raises(ValueError):
+        scaffold("../escape", tmp_path)

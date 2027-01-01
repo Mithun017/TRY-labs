@@ -1,6 +1,6 @@
 # Trylabs · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/TRY-labs) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2027-01-01T03:22:36.322967Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
+Manual project evidence through 2027-01-01T08:26:40.984977Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
 The current display name is Trylabs. Earlier CHRONOS artifacts preserve their original identity.
 Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
@@ -9,24 +9,24 @@ Stage | Recorded actions | Latest summary
 ---|---:|---
 [Understand](stages/Understand.md) | 2 | Opened against the current architecture and task matrix.
 [Plan](stages/Plan.md) | 4 | Audited five working models and adopted Trylabs. The current checkout uses a registry but hardcodes UI ordering and treats all attachments as hardware. Planned a typed canvas in ADR 006.
-[Build](stages/Build.md) | 24 | Connected chemistry, physics and mathematics through typed canvas wires. Added a searchable home, glass surfaces, Motion transitions, sweeps, graph exports and a doubled-volume comparison.
-[Test](stages/Test.md) | 10 | All 47 canvas models across 26 subjects passed reference, changed-input, invalid-data and replay tests. The five original specialist workflows remain available.
-[Review](stages/Review.md) | 4 | Codex self-review of f57abf5 found missing domain acceptance, stale fork controls, SSE read races and cancellation that left computation running. Added discriminated CES validation, snapshot reads and time-bounded worker children.
+[Build](stages/Build.md) | 25 | Connected chemistry, physics and mathematics through typed canvas wires. Added a searchable home, glass surfaces, Motion transitions, sweeps, graph exports and a doubled-volume comparison.
+[Test](stages/Test.md) | 11 | Verified 50 models in Edge, including CSV fitting, the periodic table and circle geometry. Reviewed light and dark layouts, playback and the locked piston comparison.
+[Review](stages/Review.md) | 6 | Reviewed the connected experiment workflow and prepared the 0.2.0 candidate. A blank first video frame led to timed sampling and a successful WebM OCR retest.
 [Document](stages/Document.md) | 1 | Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
 [Ship](stages/Ship.md) | 3 | Published TRY labs v0.1.0. All public checksums passed. The downloaded ZIP ran all five simulations and preserved their results after restart.
 [Automate](stages/Automate.md) | 3 | Confirmed the original collection failure is resolved. GitHub passed the full Linux job, browser journeys, packaging and clean release installation.
 ## Reading the record
-The original five models run locally. The original and corrected mobile layouts appear in the CHR-003 review. CHR-004 records the OCR correction, CHR-005 reconciles requests and CHR-007 covers recovery. Later branding checks use CHR-011. Historical records retain the original names.
+Trylabs supports 50 canvas models across 26 subjects alongside the five original editors. See CHR-013 through CHR-016 and [the registry](../docs/LAB_MATRIX.md). The original and corrected mobile layouts appear in the CHR-003 review. CHR-004 records the OCR correction, CHR-005 reconciles requests and CHR-007 covers recovery. Later branding checks use CHR-011. Historical records retain the original names.
 Stage counts include task openings and checkpoints. The event log is a partial record of visible activity. Exact per-message telemetry was unavailable. The latest tagged archive contains the authoritative revision and checksums in the companion manifest.
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 51 records
-- effort_reported · unknown · 0 keyed values across 51 records
-- input_tokens · unknown · 0 keyed values across 51 records
-- cached_input_tokens · unknown · 0 keyed values across 51 records
-- output_tokens · unknown · 0 keyed values across 51 records
-- reasoning_tokens · unknown · 0 keyed values across 51 records
-- total_tokens_reported · unknown · 0 keyed values across 51 records
+- model_reported · unknown · 0 keyed values across 55 records
+- effort_reported · unknown · 0 keyed values across 55 records
+- input_tokens · unknown · 0 keyed values across 55 records
+- cached_input_tokens · unknown · 0 keyed values across 55 records
+- output_tokens · unknown · 0 keyed values across 55 records
+- reasoning_tokens · unknown · 0 keyed values across 55 records
+- total_tokens_reported · unknown · 0 keyed values across 55 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -339,6 +339,38 @@ Related revision [f9256df7f](https://github.com/Mithun017/TRY-labs/commit/f9256d
 
 Checkpoint recorded. See associated test events for scope.
 Checkpoint revision [f9256df7f](https://github.com/Mithun017/TRY-labs/commit/f9256df7fd67db2193e07f51487755d5da9a802c)
+
+### [CHR-016](tasks/CHR-016.md) · Build · [2027-01-01T03:22:43.622850Z](events/645bf510359b40b2b6ec637d6622bb88.json)
+
+Opened against the current architecture and task matrix.
+Checkpoint revision [dc4ecd936](https://github.com/Mithun017/TRY-labs/commit/dc4ecd93642f3f0118af2cfd571d98b0cc45d751)
+
+### [CHR-016](tasks/CHR-016.md) · Test · [2027-01-01T08:26:28.946815Z](events/e92c2d211fe44a3387fa87afe21a8f75.json)
+
+Verified 50 models in Edge, including CSV fitting, the periodic table and circle geometry. Reviewed light and dark layouts, playback and the locked piston comparison.
+The PDF reader was blocked by the Windows MIME mapping. An invalid dilution failed without an actionable message.
+Serve mjs as JavaScript and return bounded calculation errors.
+pytest, scripts.e2e, npm audit, TypeScript, scaffold sample_trip, Docker Compose and scripts.smoke --resume
+80 tests passed. All 50 canvas models replayed. Corrected JPEG, PDF and typed gas agreed. A failed dilution did not block a sweep. Five old run digests matched.
+Synthetic inputs. Speech used a local recorded fixture. Live devices and optional NIM were not exercised. CI URL covers the earlier 47-model increment.
+https://github.com/Mithun017/TRY-labs/actions/runs/53081705809
+Related revision [dc4ecd936](https://github.com/Mithun017/TRY-labs/commit/dc4ecd93642f3f0118af2cfd571d98b0cc45d751)
+[Proof](artifacts/trylabs-home.png)
+[Proof](artifacts/trylabs-canvas.png)
+[Proof](artifacts/trylabs-compact.png)
+[Proof](artifacts/trylabs-light.png)
+
+### [CHR-016](tasks/CHR-016.md) · Review · [2027-01-01T08:26:39.772495Z](events/15212da00d0e44b5af4e6379d16f226e.json)
+
+Reviewed the connected experiment workflow and prepared the 0.2.0 candidate. A blank first video frame led to timed sampling and a successful WebM OCR retest.
+Synthetic WebM in Edge and Docker on 8719, restart digest comparison
+OCR chip showed a 0.50 s frame. Service healthy with 50 canvas models across 26 subjects. Five saved runs still matched.
+Clip sampling reads one frame. Only code and synthetic evidence are included. Tag publication and independent archive verification follow this cutoff.
+
+### [CHR-016](tasks/CHR-016.md) · Review · [2027-01-01T08:26:40.984977Z](events/690c99a5d2784d09bc3916c3ea673b7a.json)
+
+Checkpoint recorded. See associated test events for scope.
+Checkpoint revision [dc4ecd936](https://github.com/Mithun017/TRY-labs/commit/dc4ecd93642f3f0118af2cfd571d98b0cc45d751)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.

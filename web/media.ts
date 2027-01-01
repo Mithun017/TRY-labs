@@ -1,3 +1,4 @@
+import { worksheet, frame as videoFrame, validateImage } from "./worksheet.js";
 import type { components } from "./api";
 type Source = components["schemas"]["Source"];
 type WorkerOCR = {
@@ -24,15 +25,7 @@ const root = location.origin + "/build/ocr";
 let engine: Promise<WorkerOCR> | undefined;
 const previews = new Map<string, string>();
 async function ocr(f: File) {
-  const head = new DataView(await f.slice(0, 32).arrayBuffer());
-  if (
-    head.byteLength < 32 ||
-    head.getUint32(0) !== 0x89504e47 ||
-    head.getUint32(4) !== 0x0d0a1a0a ||
-    head.getUint32(12) !== 0x49484452 ||
-    head.getUint32(16) * head.getUint32(20) > 6000000
-  )
-    throw Error("Use a PNG screenshot up to six megapixels.");
+  await validateImage(f);
   if (!engine) {
     engine = (async () => {
       if (typeof Tesseract === "undefined")
@@ -154,13 +147,25 @@ export function connect(
           use(await decode(f));
           continue;
         }
-        if (f.type.startsWith("image/")) {
+        const video = f.type.startsWith("video/");
+        if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) {
+          busy("Reading worksheet…");
+          const pages = await worksheet(f);
+          if (pages.length + sources.length > 8)
+            throw Error("Limit eight sources, including PDF pages");
+          sources.push(...pages);
+        } else if (video || f.type.startsWith("image/")) {
           busy("Reading " + f.name + "…");
-          const text = await ocr(f);
+          const sample = video ? await videoFrame(f) : null;
+          const text = await ocr(sample?.image ?? f);
+          if (text.length > 4096)
+            throw Error("Image text exceeds 4096 characters");
           if (!text) throw Error("No text detected");
           sources.push({
             name: f.name,
-            method: "Local OCR · check values",
+            method: sample
+              ? "Frame at " + sample.time.toFixed(2) + " s · OCR · verify"
+              : "Local OCR · check values",
             text,
             verified: false,
           });
@@ -193,6 +198,12 @@ export function connect(
       files.value = "";
     }
   }
+  const camera = el("photo") as HTMLInputElement;
+  camera.onchange = () => {
+    add(Array.from(camera.files || []));
+    camera.value = "";
+  };
+  el("capture").onclick = () => camera.click();
   files.onchange = () => add(Array.from(files.files || []));
   const composer = box.parentElement!;
   composer.ondragover = (e) => e.preventDefault();

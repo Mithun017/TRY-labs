@@ -8,6 +8,10 @@ from try_labs.contracts import Result
 from try_labs.registry import REGISTRY, adapter
 
 
+class InputError(ValueError):
+    pass
+
+
 def compute(rid, attempt, raw, timeout=60):
     env = {
         k: v
@@ -27,6 +31,8 @@ def compute(rid, attempt, raw, timeout=60):
             while True:
                 try:
                     out, _ = proc.communicate(data, timeout=0.5)
+                    if proc.returncode == 3 and len(out) <= 640:
+                        raise InputError(out.decode())
                     if proc.returncode or len(out) > 2000000:
                         raise RuntimeError("Child failed")
                     return Result.model_validate_json(out)
@@ -60,6 +66,8 @@ def work():
         p = REGISTRY[s.domain]
         p.validate_result(s, r)
         store.publish(rid, attempt, "succeeded", " · ".join(r.checks), p.export(r))
+    except InputError as exc:
+        store.publish(rid, attempt, "failed", str(exc))
     except Exception as exc:  # noqa: BLE001 - contain trusted plugin failures
         store.publish(
             rid, attempt, "failed", f"Calculation failed ({type(exc).__name__}). Check input limits."

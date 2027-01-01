@@ -11,7 +11,7 @@ lines = [
     prefix,
     "",
     "## Registry",
-    f"{len(models)} canvas models across {len({m.subject for m in models.values()})} subjects. In addition, the five original studies have dedicated editors. The ramp and laptop blocks reuse those same engines. Every key below is available through GET /api/v1/labs and /canvas, routed through try_labs/graph.py. Inputs are editable defaults within declared bounds. The equation describes the calculation. See tests/test_labs.py for a reference and a counterexample per key, scripts/e2e.py for browser export and reimport, and evidence-pack/tasks/CHR-015.md for verification status.",
+    f"{len(models)} canvas models across {len({m.subject for m in models.values()})} subjects. In addition, the five original studies have dedicated editors. The ramp and laptop blocks reuse those same engines. Every key below is available through GET /api/v1/labs and /canvas, routed through try_labs/graph.py. Inputs are editable defaults within declared bounds. The equation describes the calculation. See tests/test_labs.py for a reference and a counterexample per key, scripts/e2e.py for browser export and reimport, and evidence-pack/tasks/CHR-015.md and CHR-016.md for verification status.",
     "",
     "Subject | Versioned key | Example | Input units | Method | Assumptions and source",
     "---|---|---|---|---|---",

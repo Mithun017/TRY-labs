@@ -257,6 +257,13 @@ def interpret(q):
         .replace("three hundred kelvin", "300 K".lower())
         .replace("four hundred and fifty kelvin", "450 K".lower())
     )
+    csv_sources = [x for x in q.sources if x.name.lower().endswith(".csv")]
+    if csv_sources and csv_sources[0].text.partition("\n")[0].count(",") == 1:
+        if len(q.sources) != 1:
+            raise ValueError("Use one calibration CSV at a time")
+        data = csv_sources[0].text
+        models["fit"].calculate({"data": data}, 42)
+        return Graph(nodes=[Node(id="n1", model="fit", values={"data": data})], wires=[], **common)
     for a, b, out, port, pattern in [
         (
             "workload",

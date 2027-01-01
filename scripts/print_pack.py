@@ -65,7 +65,7 @@ def render(path):
         return y - h
 
     page("OVERVIEW")
-    text(44, 734, "Counterfactual simulation studio", 26, ink, "Helvetica-Bold")
+    text(44, 734, "Connected simulation studio", 26, ink, "Helvetica-Bold")
     para(
         "The solo participant defined the product and revised its presentation. Codex implemented local solvers, a multi-page interface, browser checks and release automation. Results describe synthetic models under explicit assumptions.",
         44,
@@ -74,7 +74,7 @@ def render(path):
         11.5,
     )
     c.drawImage(
-        "evidence-pack/artifacts/studio-final.png",
+        "evidence-pack/artifacts/trylabs-canvas.png",
         44,
         246,
         width - 88,
@@ -84,7 +84,7 @@ def render(path):
     )
     text(44, 218, "Reproduce the experiment", 14, teal, "Helvetica-Bold")
     para(
-        "Extract the source ZIP, run docker compose up --build and open http://127.0.0.1:8719. Choose Inclined plane, run it, select one second, remove friction and fork. The parent and branch keep their common pre-fork motion.",
+        "Extract the source ZIP, run docker compose up --build and open http://127.0.0.1:8719. Open the gas and locked piston canvas. Follow the pressure and slope wires, then run. Double the volume and compare the new pressure curve to the original.",
         44,
         201,
         500,

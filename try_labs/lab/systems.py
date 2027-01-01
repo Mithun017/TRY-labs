@@ -286,3 +286,50 @@ def ramp(angle, gravity, friction, duration, seed):
     result = p.run(s)
     p.validate_result(s, result)
     return [result.metrics[0].value, result.metrics[1].value], result.rows, result.checks
+
+
+@register(
+    "fit",
+    "Sensor calibration",
+    "Probability and statistics",
+    "Fit a line to sensor readings",
+    {"data": choice("time s,distance m\n0,1\n1,3\n2,5\n3,7")},
+    {"slope": "y/x", "intercept": "y", "rmse": "y", "held_out_error": "y"},
+    "Least squares · y = slope × x + intercept. Last row reserved for validation.",
+    "Two numeric columns with headers and 4–100 observations. Units follow the headers. Assumes a linear response, no causal inference.",
+    "Ordinary least squares normal equations",
+)
+def fit(data, seed):
+    import csv
+    from statistics import linear_regression
+
+    try:
+        header, *raw = list(csv.reader(data.strip().splitlines(), strict=True))
+        x_name, y_name = [v.strip() for v in header]
+        pairs = [(float(x), float(y)) for x, y in raw]
+        if not (
+            4 <= len(pairs) <= 100
+            and all(0 < len(k) <= 60 for k in (x_name, y_name))
+            and all(abs(v) <= 1e12 for row in pairs for v in row)
+        ):
+            raise ValueError
+        slope, intercept = linear_regression(*zip(*pairs[:-1], strict=True))
+    except (ValueError, csv.Error, ArithmeticError) as exc:
+        raise ValueError(
+            "Use two CSV headers, 4–100 numeric pairs and varying training x values"
+        ) from exc
+    rows = []
+    for x, y in pairs:
+        pred = intercept + slope * x
+        rows.append(
+            {"x": x, "observed": y, "predicted": pred, "residual": y - pred, "set": "training"}
+        )
+    rows[-1]["set"] = "validation"
+    rmse = math.sqrt(sum(r["residual"] ** 2 for r in rows[:-1]) / (len(rows) - 1))
+    return (
+        [slope, intercept, rmse, rows[-1]["residual"]],
+        rows,
+        [
+            f"x = {x_name} · y = {y_name}. Residual = observed − predicted. RMSE uses training rows only."
+        ],
+    )

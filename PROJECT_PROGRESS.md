@@ -30,3 +30,8 @@ CHR-012 · Added run.bat for Windows. It starts the local Compose service, check
 CHR-013 · Audited five working models and adopted Trylabs. The current checkout uses a registry but hardcodes UI ordering and treats all attachments as hardware. Planned a typed canvas in ADR 006.
 CHR-014 · Connected chemistry, physics and mathematics through typed canvas wires. Added a searchable home, glass surfaces, Motion transitions, sweeps, graph exports and a doubled-volume comparison.
 CHR-015 · All 47 canvas models across 26 subjects passed reference, changed-input, invalid-data and replay tests. The five original specialist workflows remain available.
+
+## Trylabs 0.2.0 candidate
+On main after dc4ecd9, architecture revision 4 and ADR 006. CHR-016 adds calibration, elements, geometry, media, playback and validation. See docs/LAB_MATRIX.md, docs/VERIFICATION.md and evidence-pack/tasks/CHR-016.md. Resume with `git fetch origin main`, `git status -sb`, `python -m scripts.evidence verify` and `uv run python -m scripts.e2e`. Next gate is Linux packaging and the CHR-017 tag receipt. Keep prior tag immutable. No challenge submission or hosted deployment.
+CHR-016 · Verified 50 models in Edge, including CSV fitting, the periodic table and circle geometry. Reviewed light and dark layouts, playback and the locked piston comparison.
+CHR-016 · Reviewed the connected experiment workflow and prepared the 0.2.0 candidate. A blank first video frame led to timed sampling and a successful WebM OCR retest.

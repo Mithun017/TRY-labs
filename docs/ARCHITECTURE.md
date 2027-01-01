@@ -24,3 +24,5 @@ flowchart LR
   Studio --> Canvas
 ```
 Rollback to the previous runtime requires a compatible backup. It cannot interpret new graph snapshots.
+
+A1 local attachments use web/media.ts and worksheet.ts. OCR and text extraction stay in the browser until the user builds a specification. The API accepts bounded text, not PDF code. The worker reports short model validation messages without stack traces. Observation rows drive native SVG scenes, reports and CSV. The scaffold command emits development files outside the import path. Provider access is optional. Reuse of dependent calculations is limited to the same sweep. New runs rebuild observations to avoid stale cross-run cache entries.

@@ -1,3 +1,4 @@
+import { topology } from "./scenes.js";
 import { connect } from "./media.js";
 import { arrow, repeats, icon } from "./art.js";
 import { glyph, kind, enter, waves, specimen } from "./visual.js";
@@ -92,7 +93,11 @@ const esc = (v: unknown) =>
 const pretty = (v: unknown) => esc(JSON.stringify(v, null, 2));
 const fmt = (x: unknown) =>
   typeof x === "number"
-    ? Number(x.toFixed(4)).toLocaleString("en-US", { maximumFractionDigits: 4 })
+    ? x !== 0 && (Math.abs(x) < 0.0001 || Math.abs(x) >= 1e8)
+      ? x.toExponential(3)
+      : Number(x.toFixed(4)).toLocaleString("en-US", {
+          maximumFractionDigits: 4,
+        })
     : esc(x);
 const title = (s: string) => esc(s.replaceAll("_", " "));
 const button = (id: string, text: string, cls = "") =>
@@ -166,11 +171,11 @@ async function home() {
  <p>Describe an experiment, connect models and run a simulation.</p></div>
  <div class="prompt"><textarea id="question" aria-label="Experiment question" rows="2" maxlength="2000" placeholder="Ask a question or describe what you want to test…"></textarea>
  <div class="row" id="chips"></div><div class="toolbar"><div class="row">
- <button title="Attach images, audio, JSON or data" id="attach">${glyph("attach")}<span>Attach</span></button>
+ <button title="Attach image, PDF, short clip, audio, CSV, TXT or JSON" id="attach">${glyph("attach")}<span>Attach</span></button>
  <button title="Record a question" id="voice">${glyph("voice")}<span>Voice</span></button>
- <button id="symbols" title="Equation keyboard" aria-label="Equation keyboard">ƒx</button></div>
+ <button id="capture" aria-label="Camera photo" title="Camera photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h4l2-3h6l2 3h4v15H3z"/><circle cx="12" cy="13" r="4"/></svg></button> <button id="symbols" title="Equation keyboard" aria-label="Equation keyboard">ƒx</button></div>
  <button class="primary" id="compile">Build canvas ${glyph("arrow")}</button></div><div class="row" id="keys" hidden></div>
- <input id="files" type="file" hidden multiple accept=".png,.json,.txt,.csv,audio/*"></div>
+ <input type="file" hidden id="photo" accept="image/jpeg,image/png" capture="environment"> <input id="files" type="file" hidden multiple accept=".png,.jpg,.jpeg,.pdf,.json,.txt,.csv,audio/*,video/mp4,video/webm"></div>
  </section>
  <div class="landing"><div class="toolbar heading"><h2>Explore labs</h2><button class="plain" id="browse">Browse all ${new Set(catalog.map((m) => m.subject)).size} labs ${glyph("arrow")}</button></div>
  <div class="disciplines">${labCards.map(([name, k, desc, id]) => `<button id="lab-${id}" class="discipline ${k}">${specimen(k)}<span class="symbol">${glyph(k)}</span><strong>${name}</strong><small>${desc}</small>${glyph("go")}</button>`).join("")}</div>
@@ -179,7 +184,7 @@ async function home() {
  <div class="about"><h2>Gas &amp; locked piston</h2><small>Heat a sealed gas from 300 K to 450 K. Compare pressure and force.</small></div>
  <button id="outline">Open canvas</button><button id="demo" class="primary">${glyph("run")} Run experiment</button></section>
  <div class="toolbar heading"><h2>Lab catalog</h2><input id="find" type="search" aria-label="Search labs" placeholder="Search labs and models"></div>
- <div class="models" id="matches"></div><button class="plain" id="more">Show all models ↓</button>
+ <div class="models" id="matches"></div><div class="row"><button class="plain" id="more">Show all models ↓</button><button class="plain" id="request">Request a model</button></div>
  <div class="toolbar heading"><h2>Recent runs</h2><div class="row">${localStorage.getItem(draft) ? button("resume", "Resume draft") : ""}${button("all", "View library →", "plain")}</div></div><section id="list"></section></div>`,
     "home",
   );
@@ -265,16 +270,66 @@ async function home() {
     };
     $("keys").append(b);
   }
+  function request() {
+    modal(
+      `<h2>Request a model</h2><p>Save a local design brief. No data will be sent.</p><label>Question<textarea id="brief">${esc(q.value)}</textarea></label><label>Variables and units<textarea id="variables"></textarea></label><label>Proposed method and evidence<textarea id="method"></textarea></label><label>Reference cases to verify<textarea id="checks"></textarea></label><button class="primary" id="exportBrief">Download brief</button>`,
+    );
+    on("exportBrief", () =>
+      download(
+        "Trylabs-model-request.json",
+        JSON.stringify(
+          Object.fromEntries(
+            ["brief", "variables", "method", "checks"].map((k) => [
+              k,
+              value(k).value,
+            ]),
+          ),
+          null,
+          2,
+        ),
+      ),
+    );
+  }
+  on("request", request);
   on("compile", async () => {
     if (!q.value.trim() && !sources.length) {
       location.assign("/canvas");
       return;
     }
-    const s = await api<Spec>("experiments/compile", {
-      question: q.value,
-      sources,
-    });
-    await review(s);
+    if (
+      !sources.length &&
+      /^double (only )?the volume( and repeat)?[.!?]*$/i.test(q.value.trim())
+    ) {
+      for (const entry of entries
+        .filter(
+          (e) =>
+            !e.archived && e.domain === "lab.graph" && e.state === "succeeded",
+        )
+        .slice(0, 20)) {
+        const { spec } = await getRun(entry.id);
+        if (spec.domain !== "lab.graph") continue;
+        const n = spec.nodes.find((n) => n.model === "gas");
+        if (!n) continue;
+        if (spec.wires.some((w) => w.target === n.id && w.port === "volume"))
+          throw Error("Change the connected volume source on the canvas");
+        n.values.volume = 2 * Number(n.values.volume);
+        spec.question = q.value;
+        saveDraft(await api<Graph>("validate", spec));
+        location.assign("/canvas?parent=" + entry.id);
+        return;
+      }
+      throw Error("Run a gas experiment before doubling its volume.");
+    }
+    try {
+      const s = await api<Spec>("experiments/compile", {
+        question: q.value,
+        sources,
+      });
+      await review(s);
+    } catch (e) {
+      if (String(e).includes("Unsupported question")) return request();
+      throw e;
+    }
   });
   on("attach", () => $("files").click());
   api<{ nim: boolean }>("providers")
@@ -411,6 +466,7 @@ function renderReview(s: Spec) {
     read = () => {};
   if (s.domain === "urban.roads" || s.domain === "network.links") {
     fields =
+      '<div id="topology" style="grid-column:1/-1"></div>' +
       field("start", "Origin", s.start, "text") +
       field("destination", "Destination", s.destination, "text") +
       '<div class="device"><h3>Closed links</h3><p>Toggle edges. Change the graph in advanced edit.</p>' +
@@ -567,7 +623,7 @@ function renderReview(s: Spec) {
       esc(s.question || "Editable synthetic example") +
       '</p><div class="grid"><section class="box">' +
       field("name", "Experiment name", labels[engines.indexOf(m)][0], "text") +
-      '<h2 class="section">Conditions</h2><div class="fields" id="fields">' +
+      '<h2 class="section">Conditions</h2><div id="quick"></div><div class="fields" id="fields">' +
       fields +
       '</div></section><section><div class="box"><h2>Model assumptions</h2>' +
       m.assumptions.map((v) => "<p>" + esc(v) + "</p>").join("") +
@@ -587,6 +643,51 @@ function renderReview(s: Spec) {
       "</details></section></div></div>",
   );
   saveDraft(s);
+  if (s.domain === "network.links" || s.domain === "urban.roads")
+    topology(s.edges!, s.domain === "network.links" ? "ms" : "min");
+  const ranges: [string, string, number, number, number][] = [
+    ["gravity_m_s2", "Gravity · m/s²", 0, 100, 0.001],
+    ["angle_deg", "Ramp angle · °", 0, 90, 0.1],
+    ["duration", "Duration · s", 0.1, 30, 0.1],
+    ["rpm", "Requests per minute", 0, 100000, 1],
+    ["replicas", "Replicas", 1, 32, 1],
+    ["loss", "Replicas lost", 0, 32, 1],
+    ["target_gb", "Memory target · GB", 1, 256, 1],
+  ];
+  const advanced = document.createElement("details");
+  advanced.innerHTML =
+    "<summary>Precise values &amp; advanced settings</summary>";
+  const grid = document.createElement("div");
+  grid.className = "fields";
+  advanced.append(grid);
+  for (const el of Array.from($("fields").children)) {
+    if (
+      el.tagName === "LABEL" &&
+      !el.classList.contains("edge") &&
+      el.querySelector('input[type="number"]')
+    )
+      grid.append(el);
+  }
+  if (grid.childElementCount) $("fields").append(advanced);
+  for (const [key, label, min, max, step] of ranges) {
+    const orig = value(key);
+    if (!orig) continue;
+    $("quick").insertAdjacentHTML(
+      "beforeend",
+      `<label class="slide">${label}<output id="tag-${key}"></output><input type="range" min="${min}" max="${max}" step="${step}" id="slide-${key}"></label>`,
+    );
+    const range = value("slide-" + key);
+    const sync = () => {
+      range.value = orig.value;
+      $("tag-" + key).textContent = orig.value;
+    };
+    orig.addEventListener("input", sync);
+    sync();
+    range.oninput = () => {
+      orig.value = range.value;
+      orig.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+  }
   $("fields").oninput = () => {
     read();
     saveDraft(s);
