@@ -15,6 +15,7 @@ from pydantic import Field
 
 from try_labs import providers, store
 from try_labs.contracts import Strict
+from try_labs.graph import Graph, models
 from try_labs.plugins.physics import Change, Incline
 from try_labs.registry import CES, REGISTRY, Prompt, compile_question
 
@@ -121,6 +122,11 @@ def suggestion(q: Prompt):
     return providers.suggest(q.question)
 
 
+@app.get(base + "/labs")
+def labs():
+    return [m.describe() for m in models.values()]
+
+
 @app.get(base + "/capabilities")
 def capabilities():
     return [p.manifest() for p in REGISTRY.values()]
@@ -140,11 +146,20 @@ class Submit(Strict):
     name: str = Field(min_length=1, max_length=80)
     key: str = Field(min_length=8, max_length=80)
     spec: CES
+    parent: str | None = Field(default=None, pattern="^[a-f0-9]{32}$")
 
 
 @app.post(base + "/runs", status_code=202)
 def submit(req: Request, b: Submit):
-    return {"id": store.enqueue(req.state.owner, b.name, b.key, b.spec)}
+    if b.parent:
+        parent = load(req, b.parent)
+        if (
+            not isinstance(b.spec, Graph)
+            or parent["spec"]["domain"] != "lab.graph"
+            or parent["state"] != "succeeded"
+        ):
+            raise ValueError("Choose a saved graph to branch")
+    return {"id": store.enqueue(req.state.owner, b.name, b.key, b.spec, b.parent)}
 
 
 @app.get(base + "/runs")
@@ -264,6 +279,11 @@ def document(page: str, title: str):
 @app.get("/", include_in_schema=False)
 def workspace_page():
     return document("workspace", "Experiment workspace")
+
+
+@app.get("/canvas", include_in_schema=False)
+def canvas_page():
+    return document("canvas", "Experiment canvas")
 
 
 @app.get("/review", include_in_schema=False)

@@ -20,3 +20,6 @@
 - [CHR-010](../events/8cef09243d1e43fc855e7056393d1b62.json) Checkpoint recorded. See associated test events for scope.
 - [CHR-011](../events/e1c9562e09534f44bd396c9dca5a6867.json) Opened against the current architecture and task matrix.
 - [CHR-012](../events/6277e65590d646abafd4c42dbea22b84.json) Opened against the current architecture and task matrix.
+- [CHR-014](../events/b752f487132a42678adedf26c3269bd9.json) Opened against the current architecture and task matrix.
+- [CHR-014](../events/82f7e13671b84ee1b3ee578a32695e3d.json) Connected chemistry, physics and mathematics through typed canvas wires. Added a searchable home, glass surfaces, Motion transitions, sweeps, graph exports and a doubled-volume comparison.
+- [CHR-014](../events/945496a5b5664384a78c0abad499c92a.json) Checkpoint recorded. See associated test events for scope.

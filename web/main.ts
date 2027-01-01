@@ -1,5 +1,15 @@
 import { connect } from "./media.js";
-import { arrow, cover, orbit, repeats, icon } from "./art.js";
+import { arrow, repeats, icon } from "./art.js";
+import { glyph, kind, enter, waves, specimen } from "./visual.js";
+import {
+  makeGraph,
+  loadCanvas,
+  results,
+  type Model,
+  type Graph,
+  type Observation,
+} from "./canvas.js";
+let catalog: Model[] = [];
 import type { components } from "./api";
 type Physics = components["schemas"]["Incline"];
 type Forces = components["schemas"]["Forces"];
@@ -7,6 +17,7 @@ type Source = components["schemas"]["Source"];
 type Hardware = components["schemas"]["Hardware"];
 type Cloud = components["schemas"]["Cloud"];
 type Spec =
+  | Graph
   | Physics
   | Hardware
   | Cloud
@@ -21,6 +32,7 @@ type Metric = {
   category: string;
 };
 type Output = {
+  observations?: Observation[];
   metrics: Metric[];
   rows: RecordRow[];
   notes: string[];
@@ -109,7 +121,7 @@ function render(html: string, active = "") {
   main.innerHTML = html;
   main.focus();
   window.scrollTo(0, 0);
-  for (const k of ["library", "home", "settings"])
+  for (const k of ["library", "home", "settings", "canvas"])
     $(k).classList.toggle("active", k === active);
 }
 async function api<T>(
@@ -142,63 +154,127 @@ async function refresh() {
   entries = await api<Entry[]>("runs");
 }
 async function home() {
-  const g = generation;
   await refresh();
-  if (g !== generation) return;
+  const labCards = [
+    ["Mathematics", "math", "Explore functions and roots", "quadratic"],
+    ["Chemistry", "chem", "Mix solutions and gases", "dilution"],
+    ["Physics", "phys", "Test forces and motion", "incline"],
+  ];
   render(
-    '<div class="wrap"><div class="hero">' +
-      orbit +
-      '<div class="kicker">Counterfactual simulation studio</div><h1>Experiment workspace</h1><p>Describe a change, verify the inputs and compare outcomes.</p></div><section class="glass composer"><textarea id="question" aria-label="Experiment question" placeholder="What if I halve gravity on a ramp with three blocks?"></textarea><div class="row" id="chips"></div><div class="toolbar"><div class="row">' +
-      button(
-        "attach",
-        icon(
-          "M20 12 11 21a6 6 0 0 1-8-8L14 2a4 4 0 0 1 6 6L9 19a2 2 0 0 1-3-3L16 6",
-        ) + " Attach",
-      ) +
-      button(
-        "voice",
-        icon(
-          "M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M8 22h8",
-        ) + " Voice",
-      ) +
-      "</div>" +
-      button("compile", "Review experiment " + arrow, "primary") +
-      '</div><input id="files" type="file" hidden multiple accept=".png,.json,.txt,.csv,audio/*"></section><div class="toolbar section"><h2>Reference experiments</h2>' +
-      (localStorage.getItem(draft)
-        ? button("resume", "Resume draft")
-        : "<small>Editable examples</small>") +
-      '</div><div class="examples">' +
-      engines
-        .map(
-          (m, i) =>
-            '<button class="example" id="example' +
-            i +
-            '">' +
-            cover(i) +
-            '<div><span class="kicker">' +
-            labels[i][1] +
-            "</span><strong>" +
-            labels[i][0] +
-            ' <span class="right">↗</span></strong><small>' +
-            labels[i][2] +
-            "</small></div></button>",
-        )
-        .join("") +
-      '</div><div class="toolbar section"><h2>Recent runs</h2>' +
-      button("all", "View library →", "plain") +
-      '</div><section id="list"></section></div>',
+    `<section class="intro"><canvas id="waves" aria-hidden="true"></canvas>
+ <div class="welcome"><h1>What will you <em>explore?</em></h1>
+ <p>Describe an experiment, connect models and run a simulation.</p></div>
+ <div class="prompt"><textarea id="question" aria-label="Experiment question" rows="2" maxlength="2000" placeholder="Ask a question or describe what you want to test…"></textarea>
+ <div class="row" id="chips"></div><div class="toolbar"><div class="row">
+ <button title="Attach images, audio, JSON or data" id="attach">${glyph("attach")}<span>Attach</span></button>
+ <button title="Record a question" id="voice">${glyph("voice")}<span>Voice</span></button>
+ <button id="symbols" title="Equation keyboard" aria-label="Equation keyboard">ƒx</button></div>
+ <button class="primary" id="compile">Build canvas ${glyph("arrow")}</button></div><div class="row" id="keys" hidden></div>
+ <input id="files" type="file" hidden multiple accept=".png,.json,.txt,.csv,audio/*"></div>
+ </section>
+ <div class="landing"><div class="toolbar heading"><h2>Explore labs</h2><button class="plain" id="browse">Browse all ${new Set([...catalog.map((m) => m.subject), ...labels.map((x) => x[1])]).size} labs ${glyph("arrow")}</button></div>
+ <div class="disciplines">${labCards.map(([name, k, desc, id]) => `<button id="lab-${id}" class="discipline ${k}">${specimen(k)}<span class="symbol">${glyph(k)}</span><strong>${name}</strong><small>${desc}</small>${glyph("go")}</button>`).join("")}</div>
+ <div class="toolbar heading"><h2>Connected experiment</h2><a href="/canvas" class="textlink">${glyph("canvas")} Connect labs</a></div>
+ <section class="feature"><div class="mini">${["chem", "phys", "math"].map((k) => `<span class="symbol ${k}">${glyph(k)}</span>`).join("")}</div>
+ <div class="about"><h2>Gas &amp; locked piston</h2><small>Heat a sealed gas from 300 K to 450 K. Compare pressure and force.</small></div>
+ <button id="outline">Open canvas</button><button id="demo" class="primary">${glyph("run")} Run experiment</button></section>
+ <div class="toolbar heading"><h2>Lab catalog</h2><input id="find" type="search" aria-label="Search labs" placeholder="Search labs and models"></div>
+ <div class="models" id="matches"></div><button class="plain" id="more">Show all models ↓</button>
+ <div class="toolbar heading"><h2>Recent runs</h2><div class="row">${localStorage.getItem(draft) ? button("resume", "Resume draft") : ""}${button("all", "View library →", "plain")}</div></div><section id="list"></section></div>`,
     "home",
   );
+  waves();
+  enter(".welcome,.prompt,.discipline,.feature");
+  const gas = () =>
+    structuredClone(engines.find((m) => m.domain === "lab.graph")!.defaults);
+  on("outline", () => review(gas()));
+  on("demo", () =>
+    submit("runs", { name: "Gas & locked piston", spec: gas() }, "demo"),
+  );
+  let more = false;
+  const display = () => {
+    const query = value("find").value.trim().toLowerCase();
+    const rows = [
+      ...labels.map(([name, subject, question], i) => ({
+        name,
+        subject,
+        question,
+        id: "example" + i,
+        open: () => review(structuredClone(engines[i].defaults)),
+      })),
+      ...catalog.map((m) => ({
+        ...m,
+        id: "use-" + m.id,
+        open: () => review(makeGraph(m)),
+      })),
+    ];
+    const filtered = rows.filter((m) =>
+      (m.subject + " " + m.name + " " + m.question)
+        .toLowerCase()
+        .includes(query),
+    );
+    $("matches").innerHTML =
+      filtered
+        .slice(0, query || more ? undefined : 8)
+        .map(
+          (m) =>
+            `<button id="${m.id}"><span class="symbol ${kind(m.subject)}">${glyph(kind(m.subject))}</span><span><small>${esc(m.subject)}</small><strong>${esc(m.name)}</strong></span></button>`,
+        )
+        .join("") || "<p>No matching model. Try a subject name.</p>";
+    for (const m of filtered) if ($(m.id)) on(m.id, m.open);
+    $("more").hidden = !!query || more || rows.length <= 8;
+  };
+  display();
+  $("find").oninput = display;
+  on("more", () => {
+    more = true;
+    display();
+  });
+  on("browse", () => {
+    more = true;
+    value("find").value = "";
+    display();
+    $("find").focus();
+    $("find").scrollIntoView({ block: "center" });
+  });
+  for (const [, , , id] of labCards)
+    on("lab-" + id, () =>
+      id === "incline"
+        ? review(structuredClone(engines[0].defaults))
+        : review(makeGraph(catalog.find((m) => m.id === id)!)),
+    );
   const q = $<HTMLTextAreaElement>("question");
   q.value = localStorage.getItem("question") || "";
   q.oninput = () => localStorage.setItem("question", q.value);
+  q.onkeydown = (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      $("compile").click();
+    }
+  };
+  on("symbols", () => {
+    $("keys").hidden = !$("keys").hidden;
+  });
+  for (const key of ["x", "²", "−", "+", "=", "(", ")", "°"]) {
+    const b = document.createElement("button");
+    b.textContent = key;
+    b.onclick = () => {
+      q.setRangeText(key, q.selectionStart, q.selectionEnd, "end");
+      q.focus();
+      q.dispatchEvent(new Event("input"));
+    };
+    $("keys").append(b);
+  }
   on("compile", async () => {
-    const n = generation;
+    if (!q.value.trim() && !sources.length) {
+      location.assign("/canvas");
+      return;
+    }
     const s = await api<Spec>("experiments/compile", {
       question: q.value,
       sources,
     });
-    if (n === generation) review(s);
+    await review(s);
   });
   on("attach", () => $("files").click());
   api<{ nim: boolean }>("providers")
@@ -227,9 +303,6 @@ async function home() {
   if ($("resume"))
     on("resume", () => review(JSON.parse(localStorage.getItem(draft)!)));
   on("all", () => location.assign("/library"));
-  engines.forEach((m, i) =>
-    on("example" + i, () => review(structuredClone(m.defaults))),
-  );
   list(entries.filter((e) => !e.archived).slice(0, 3), false);
 }
 function list(rows: Entry[], full: boolean) {
@@ -330,7 +403,7 @@ async function review(s: Spec) {
   if (!engine(s) || s.schema_version !== "1.0") throw Error("Unsupported CES");
   const clean = await api<Spec>("validate", s);
   saveDraft(clean);
-  location.assign("/review");
+  location.assign(s.domain === "lab.graph" ? "/canvas" : "/review");
 }
 function renderReview(s: Spec) {
   const m = engine(s);
@@ -631,6 +704,10 @@ function table(rows: RecordRow[]) {
   );
 }
 function studio(r: Run, parent: Run | null) {
+  if (r.spec.domain === "lab.graph") {
+    results(r as Run & { spec: Graph }, parent, catalog);
+    return;
+  }
   const s = r.spec,
     m = engine(s),
     out = r.result;
@@ -1050,11 +1127,16 @@ async function settings() {
   );
 }
 function themeLabel() {
-  $("theme").textContent =
+  $("theme").innerHTML = glyph(
+    document.documentElement.dataset.theme === "light" ? "moon" : "sun",
+  );
+  $("theme").title =
     document.documentElement.dataset.theme === "light"
       ? "Dark mode"
       : "Light mode";
 }
+for (const k of ["home", "canvas", "library", "settings"])
+  $(k).insertAdjacentHTML("afterbegin", glyph(k));
 themeLabel();
 document.body.classList.toggle(
   "opaque",
@@ -1068,8 +1150,13 @@ on("theme", () => {
 });
 window.addEventListener("pagehide", () => stop());
 async function boot() {
-  engines = await api<Manifest[]>("capabilities");
+  [engines, catalog] = await Promise.all([
+    api<Manifest[]>("capabilities"),
+    api<Model[]>("labs"),
+  ]);
   switch (document.body.dataset.page) {
+    case "canvas":
+      return loadCanvas(catalog);
     case "workspace":
       return home();
     case "library":
@@ -1084,10 +1171,36 @@ async function boot() {
         );
         return;
       }
-      return renderReview(JSON.parse(v));
+      const current = JSON.parse(v);
+      if (current.domain === "lab.graph") return location.assign("/canvas");
+      return renderReview(current);
     }
     case "studio":
       return loadStudio(location.pathname.split("/").at(-1)!);
   }
 }
 boot().catch(error);
+
+export {
+  $,
+  esc,
+  api,
+  button,
+  fmt,
+  title,
+  submit,
+  modal,
+  on,
+  render,
+  download,
+  table,
+  saveDraft,
+  draft,
+  historyHTML,
+  error,
+  getRun,
+  review,
+  value,
+  type Run,
+  type Spec,
+};

@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/labs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Labs */
+        get: operations["labs_api_v1_labs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/providers": {
         parameters: {
             query?: never;
@@ -232,6 +249,22 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Axis */
+        Axis: {
+            /**
+             * Count
+             * @default 9
+             */
+            count: number;
+            /** End */
+            end: number;
+            /** Node */
+            node: string;
+            /** Port */
+            port: string;
+            /** Start */
+            start: number;
+        };
         /** Change */
         Change: {
             /** At S */
@@ -427,6 +460,59 @@ export interface components {
             change: components["schemas"]["Change"];
             /** Key */
             key: string;
+        };
+        /** Graph */
+        Graph: {
+            /** Axes */
+            axes?: components["schemas"]["Axis"][];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            domain: "lab.graph";
+            /**
+             * Engine
+             * @default graph.v1
+             * @constant
+             */
+            engine: "graph.v1";
+            /**
+             * Goal
+             * @default 0
+             */
+            goal: number;
+            /**
+             * Hypothesis
+             * @default
+             */
+            hypothesis: string;
+            /** Nodes */
+            nodes?: components["schemas"]["Node"][];
+            /**
+             * Objective
+             * @default
+             */
+            objective: string;
+            /**
+             * Question
+             * @default
+             */
+            question: string;
+            /**
+             * Schema Version
+             * @default 1.0
+             * @constant
+             */
+            schema_version: "1.0";
+            /**
+             * Seed
+             * @default 42
+             */
+            seed: number;
+            /** Sources */
+            sources?: components["schemas"]["Source"][];
+            /** Wires */
+            wires?: components["schemas"]["Wire"][];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -640,6 +726,33 @@ export interface components {
              */
             start: string;
         };
+        /** Node */
+        Node: {
+            /** Id */
+            id: string;
+            /** Model */
+            model: string;
+            /** Values */
+            values?: {
+                [key: string]: number | string;
+            };
+            /**
+             * Version
+             * @default 1.0
+             * @constant
+             */
+            version: "1.0";
+            /**
+             * X
+             * @default 0
+             */
+            x: number;
+            /**
+             * Y
+             * @default 0
+             */
+            y: number;
+        };
         /** Prompt */
         Prompt: {
             /** Question */
@@ -667,8 +780,10 @@ export interface components {
             key: string;
             /** Name */
             name: string;
+            /** Parent */
+            parent?: string | null;
             /** Spec */
-            spec: components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"] | components["schemas"]["Network"] | components["schemas"]["Urban"];
+            spec: components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"] | components["schemas"]["Network"] | components["schemas"]["Urban"] | components["schemas"]["Graph"];
         };
         /** Urban */
         Urban: {
@@ -729,6 +844,17 @@ export interface components {
             /** Error Type */
             type: string;
         };
+        /** Wire */
+        Wire: {
+            /** Output */
+            output: string;
+            /** Port */
+            port: string;
+            /** Source */
+            source: string;
+            /** Target */
+            target: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -777,7 +903,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"] | components["schemas"]["Network"] | components["schemas"]["Urban"];
+                    "application/json": components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"] | components["schemas"]["Network"] | components["schemas"]["Urban"] | components["schemas"]["Graph"];
                 };
             };
             /** @description Validation Error */
@@ -787,6 +913,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    labs_api_v1_labs_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
         };
@@ -1135,7 +1281,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"] | components["schemas"]["Network"] | components["schemas"]["Urban"];
+                "application/json": components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"] | components["schemas"]["Network"] | components["schemas"]["Urban"] | components["schemas"]["Graph"];
             };
         };
         responses: {
@@ -1145,7 +1291,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"] | components["schemas"]["Network"] | components["schemas"]["Urban"];
+                    "application/json": components["schemas"]["Incline"] | components["schemas"]["Hardware"] | components["schemas"]["Cloud"] | components["schemas"]["Network"] | components["schemas"]["Urban"] | components["schemas"]["Graph"];
                 };
             };
             /** @description Validation Error */

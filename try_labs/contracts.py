@@ -29,7 +29,20 @@ class Metric(Strict):
     category: Literal["calculated", "simulated", "unavailable"] = "simulated"
 
 
+class Observation(Strict):
+    node: str
+    model: str
+    inputs: dict[str, float | str]
+    outputs: dict[str, float | str]
+    samples: list[dict[str, float | str]]
+    notes: list[str]
+    method: str
+    reference: str
+    assumptions: str
+
+
 class Result(Strict):
+    observations: list[Observation] = Field(default_factory=list)
     metrics: list[Metric]
     checks: list[str]
     rows: list[dict[str, float | str]] = Field(default_factory=list)

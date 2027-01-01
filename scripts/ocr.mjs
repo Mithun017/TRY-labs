@@ -1,4 +1,5 @@
 import { mkdir, copyFile, readdir } from "node:fs/promises";
+await copyFile("node_modules/motion/dist/motion.js", "web/build/motion.js");
 const dir = "web/build/ocr";
 await mkdir(dir, { recursive: true });
 for (const file of [

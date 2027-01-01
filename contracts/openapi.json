@@ -1,6 +1,42 @@
 {
   "components": {
     "schemas": {
+      "Axis": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "default": 9,
+            "maximum": 25.0,
+            "minimum": 2.0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "end": {
+            "title": "End",
+            "type": "number"
+          },
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "port": {
+            "title": "Port",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "number"
+          }
+        },
+        "required": [
+          "node",
+          "port",
+          "start",
+          "end"
+        ],
+        "title": "Axis",
+        "type": "object"
+      },
       "Change": {
         "additionalProperties": false,
         "properties": {
@@ -415,6 +451,94 @@
         "title": "Fork",
         "type": "object"
       },
+      "Graph": {
+        "additionalProperties": false,
+        "properties": {
+          "axes": {
+            "items": {
+              "$ref": "#/components/schemas/Axis"
+            },
+            "maxItems": 2,
+            "title": "Axes",
+            "type": "array"
+          },
+          "domain": {
+            "const": "lab.graph",
+            "default": "lab.graph",
+            "title": "Domain",
+            "type": "string"
+          },
+          "engine": {
+            "const": "graph.v1",
+            "default": "graph.v1",
+            "title": "Engine",
+            "type": "string"
+          },
+          "goal": {
+            "default": 0,
+            "title": "Goal",
+            "type": "number"
+          },
+          "hypothesis": {
+            "default": "",
+            "maxLength": 1000,
+            "title": "Hypothesis",
+            "type": "string"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/Node"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Nodes",
+            "type": "array"
+          },
+          "objective": {
+            "default": "",
+            "maxLength": 100,
+            "title": "Objective",
+            "type": "string"
+          },
+          "question": {
+            "default": "",
+            "maxLength": 2000,
+            "title": "Question",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "seed": {
+            "default": 42,
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "maxItems": 10,
+            "title": "Sources",
+            "type": "array"
+          },
+          "wires": {
+            "items": {
+              "$ref": "#/components/schemas/Wire"
+            },
+            "maxItems": 40,
+            "title": "Wires",
+            "type": "array"
+          }
+        },
+        "title": "Graph",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -750,6 +874,65 @@
         "title": "Network",
         "type": "object"
       },
+      "Node": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[a-z][a-z0-9]{0,23}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "model": {
+            "maxLength": 45,
+            "title": "Model",
+            "type": "string"
+          },
+          "values": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "maxProperties": 24,
+            "title": "Values",
+            "type": "object"
+          },
+          "version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Version",
+            "type": "string"
+          },
+          "x": {
+            "default": 0,
+            "maximum": 5000.0,
+            "minimum": -5000.0,
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "default": 0,
+            "maximum": 5000.0,
+            "minimum": -5000.0,
+            "title": "Y",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "model"
+        ],
+        "title": "Node",
+        "type": "object"
+      },
       "Prompt": {
         "additionalProperties": false,
         "properties": {
@@ -820,11 +1003,24 @@
             "title": "Name",
             "type": "string"
           },
+          "parent": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{32}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent"
+          },
           "spec": {
             "discriminator": {
               "mapping": {
                 "cloud.queue": "#/components/schemas/Cloud",
                 "hardware.memory": "#/components/schemas/Hardware",
+                "lab.graph": "#/components/schemas/Graph",
                 "network.links": "#/components/schemas/Network",
                 "physics.incline": "#/components/schemas/Incline",
                 "urban.roads": "#/components/schemas/Urban"
@@ -846,6 +1042,9 @@
               },
               {
                 "$ref": "#/components/schemas/Urban"
+              },
+              {
+                "$ref": "#/components/schemas/Graph"
               }
             ],
             "title": "Spec"
@@ -973,6 +1172,35 @@
         ],
         "title": "ValidationError",
         "type": "object"
+      },
+      "Wire": {
+        "additionalProperties": false,
+        "properties": {
+          "output": {
+            "title": "Output",
+            "type": "string"
+          },
+          "port": {
+            "title": "Port",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "output",
+          "target",
+          "port"
+        ],
+        "title": "Wire",
+        "type": "object"
       }
     }
   },
@@ -1020,6 +1248,7 @@
                     "mapping": {
                       "cloud.queue": "#/components/schemas/Cloud",
                       "hardware.memory": "#/components/schemas/Hardware",
+                      "lab.graph": "#/components/schemas/Graph",
                       "network.links": "#/components/schemas/Network",
                       "physics.incline": "#/components/schemas/Incline",
                       "urban.roads": "#/components/schemas/Urban"
@@ -1041,6 +1270,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/Urban"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Graph"
                     }
                   ],
                   "title": "Response Compile Spec Api V1 Experiments Compile Post"
@@ -1061,6 +1293,22 @@
           }
         },
         "summary": "Compile Spec"
+      }
+    },
+    "/api/v1/labs": {
+      "get": {
+        "operationId": "labs_api_v1_labs_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Labs"
       }
     },
     "/api/v1/providers": {
@@ -1462,6 +1710,7 @@
                   "mapping": {
                     "cloud.queue": "#/components/schemas/Cloud",
                     "hardware.memory": "#/components/schemas/Hardware",
+                    "lab.graph": "#/components/schemas/Graph",
                     "network.links": "#/components/schemas/Network",
                     "physics.incline": "#/components/schemas/Incline",
                     "urban.roads": "#/components/schemas/Urban"
@@ -1483,6 +1732,9 @@
                   },
                   {
                     "$ref": "#/components/schemas/Urban"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Graph"
                   }
                 ],
                 "title": "Spec"
@@ -1500,6 +1752,7 @@
                     "mapping": {
                       "cloud.queue": "#/components/schemas/Cloud",
                       "hardware.memory": "#/components/schemas/Hardware",
+                      "lab.graph": "#/components/schemas/Graph",
                       "network.links": "#/components/schemas/Network",
                       "physics.incline": "#/components/schemas/Incline",
                       "urban.roads": "#/components/schemas/Urban"
@@ -1521,6 +1774,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/Urban"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Graph"
                     }
                   ],
                   "title": "Response Validate Import Api V1 Validate Post"

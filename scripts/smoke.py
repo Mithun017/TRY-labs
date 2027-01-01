@@ -48,7 +48,7 @@ def main():
                 assert abs(r["result"]["rows"][200]["position_m"] - 9.81) < 1e-8
             runs[rid] = r["digest"]
             print(m["id"], "OK")
-        assert len(runs) == 5
+        assert len(runs) == 6
         receipt.write_text(json.dumps({"cookie": c.cookies["workspace"], "runs": runs}))
 
 

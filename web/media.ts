@@ -80,7 +80,10 @@ async function decode(blob: Blob) {
     );
     const r = await fetch("/api/v1/transcribe", {
       method: "POST",
-      headers: { "X-Try-Labs": "1", "Content-Type": "application/octet-stream" },
+      headers: {
+        "X-Try-Labs": "1",
+        "Content-Type": "application/octet-stream",
+      },
       body: samples,
     });
     const data = await r.json();
@@ -138,7 +141,7 @@ export function connect(
   const busy = (msg: string) => {
     const b = el("compile") as HTMLButtonElement;
     b.disabled = !!msg;
-    b.textContent = msg || "Review experiment →";
+    b.textContent = msg || "Build canvas →";
   };
   async function add(list: File[]) {
     try {

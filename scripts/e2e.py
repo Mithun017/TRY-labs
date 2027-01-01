@@ -66,7 +66,7 @@ def smoke():
         def views(name):
             for w, h in [(390, 844), (768, 1024), (1920, 1080), (1440, 900)]:
                 p.set_viewport_size({"width": w, "height": h})
-                p.screenshot(path=dest / f"{name}-{w}.png", full_page=True)
+                p.screenshot(path=dest / f"{name}-{w}.png", full_page=True, animations="disabled")
                 assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), (name, w)
 
         def brand():
@@ -85,6 +85,28 @@ def smoke():
         p.click("#theme")
         p.keyboard.press("Tab")
         assert p.evaluate("document.activeElement!==document.body")
+        p.click("#outline")
+        p.wait_for_selector(".block")
+        brand()
+        views("canvas")
+        assert p.locator("#wires .line").count() == 2
+        p.click("#node-load .handle")
+        p.click("#unlink-pressure")
+        p.locator("#o-gas-pressure").drag_to(p.locator("#i-load-pressure"))
+        expect(p.locator("#wires .line")).to_have_count(2)
+        p.click("#run")
+        p.wait_for_selector("#double")
+        expect(p.locator(".reports")).to_contain_text("374.1508")
+        views("results")
+        p.click("#double")
+        p.wait_for_selector("#double")
+        expect(p.locator(".reports")).to_contain_text("Outside plotted interval")
+        p.click("#home")
+        for example in ("quadratic", "dilution"):
+            p.click("#lab-" + example)
+            p.click("#run")
+            p.wait_for_selector(".report")
+            p.click("#home")
         p.click("#settings")
         p.wait_for_selector("#opaque")
         brand()
@@ -124,7 +146,7 @@ def smoke():
         p.click("#library")
         p.wait_for_selector("#open1")
         brand()
-        assert p.locator(".item").count() == 2
+        assert p.locator(".item").count() == 6
         p.once("dialog", lambda d: d.accept("Long name " + "x" * 70))
         p.click("#rename0")
         p.wait_for_selector("#open0:has-text('Long name')")
