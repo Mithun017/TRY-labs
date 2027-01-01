@@ -32,3 +32,4 @@ A1 serves owner-supplied local WOFF2 fonts. A5 keeps the limits of 16 registered
 
 ## Revision 6 · Distribution
 [ADR 008](adr/008-trylabs.md) sets the current identity for A1 and A12. A10 storage, the public GitHub URL and all simulation contracts are unchanged. Historical provenance remains available in the source events.
+Revision 7 adds A1 Team, A2 private command transport, A7 native Blood decisions and A10 additive journals. See ADR 009 and [the five team diagrams](architecture/team-review.md).

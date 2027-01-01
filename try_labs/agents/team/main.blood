@@ -1,0 +1,55 @@
+namespace team
+
+@derive(std.Json)
+pub struct Edit { version: u64, id: u64, parents: Vec<u64>, member: u64, boss: u64 }
+
+priv fn valid(parents: [u64]) -> bool {
+    if parents.len() == 0 || parents.len() > 64 { return false }
+    let roots: u64 = 0
+    for i in 0..parents.len() {
+        if parents[i] == 0 { roots = roots + 1 }
+        let k = parents[i]
+        let hops: u64 = 0
+        while k != 0 {
+            if k > parents.len() || hops >= parents.len() { return false }
+            k = parents[k-1]
+            hops = hops + 1
+        }
+    }
+    roots == 1
+}
+
+priv fn handle(text: str) -> str {
+    let q = std.json.decode<Edit>(text) ?? return "{}"
+    if q.version != 1 || q.member == 0 || q.member > q.parents.len() { return "{}" }
+    q.parents[q.member-1] = q.boss
+    if !valid(q.parents) { return "{}" }
+    std.json.encode(q)
+}
+
+test "tree" {
+    assert valid([0,1,2])
+    assert !valid([0,3,2])
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let buf = std.bytes.Bytes.new()
+    let line = std.bytes.Bytes.new()
+    while true {
+        buf.clear()
+        let n = std.sys.Stdio.read_in(mut buf)?
+        if n == 0 { return }
+        for i in 0..n {
+            let c = buf.view_of()[i]
+            if c == 10 {
+                let text = line.to_str() ?? ""
+                let reply = handle(text)
+                std.sys.Stdio.write_out("$reply\n")?
+                line.clear()
+            } else {
+                if line.len() >= 65536 { return }
+                line.push_byte(c)
+            }
+        }
+    }
+}

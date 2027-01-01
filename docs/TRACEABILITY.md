@@ -22,6 +22,9 @@ REQ-OWNERUI | CHR-018 | A1 A2 | 017 | local fonts, transitions and browser repla
 REQ-PLANNER | CHR-019 | A5 A7 A8 A9 | 018 | native planner, malformed results, solver parity | Python fallback
 REQ-IDENTITY | CHR-020 | A1 A10 A12 | 019 | Trylabs titles, archive names, draft continuity and current task links | v0.2.0
 REQ-RECEIPT | CHR-021 | A12 | 020 | public package digest and tag run | previous receipt
+TEAM-1 | CHR-022 | A2 A7 | 020 | native round trip and audit | no schema change
+TEAM-2 | CHR-023 | A1 A7 A10 | 022 | tree cycles, policy, state fencing, leases, precision, replay and approvals | additive journal
+TEAM-3 | CHR-024 | A1 A12 | 023 | browser demo, benchmark, fresh build | earlier image
 
 Evidence for each row lives under evidence-pack/tasks/{Task}.md with event and commit links in the index. See PLAN for sequencing.
 
