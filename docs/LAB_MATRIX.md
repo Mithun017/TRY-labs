@@ -5,7 +5,7 @@ CHR-013 | 012 | five original engines | / | registry.py | tests and scripts/e2e.
 CHR-014 | 013 | algebra, dilution, gas, pressure load, inverse | /canvas | graph.py and lab/core.py | tests/test_graph.py | evidence-pack/tasks/CHR-014.md | graph reference tests and Edge demo exercised
 CHR-015 | 014 | core and 23 catalog subjects | /canvas | lab models | tests/test_labs.py | evidence-pack/tasks/CHR-015.md | all 47 reference pairs and Edge replays passed
 CHR-016 | 015 | comparisons, tools, media, delivery | /studio and / | API, worker | scripts/e2e.py, archive | evidence-pack/tasks/CHR-016.md | 80 tests, 50 Edge replays, Docker restart passed
-CHR-017 | 016 | public distribution | release | Compose | archive smoke | see VERIFICATION.md | pending tag
+CHR-017 | 016 | public distribution | release | Compose | archive smoke | see VERIFICATION.md | public hashes and six restart digests verified
 
 ## Registry
 50 canvas models across 26 subjects. In addition, the five original studies have dedicated editors. The ramp and laptop blocks reuse those same engines. Every key below is available through GET /api/v1/labs and /canvas, routed through try_labs/graph.py. Inputs are editable defaults within declared bounds. The equation describes the calculation. See tests/test_labs.py for a reference and a counterexample per key, scripts/e2e.py for browser export and reimport, and evidence-pack/tasks/CHR-015.md and CHR-016.md for verification status.

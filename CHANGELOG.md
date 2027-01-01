@@ -28,3 +28,5 @@
 - CHR-015 · All 47 canvas models across 26 subjects passed reference, changed-input, invalid-data and replay tests. The five original specialist workflows remain available.
 - CHR-016 · Verified 50 models in Edge, including CSV fitting, the periodic table and circle geometry. Reviewed light and dark layouts, playback and the locked piston comparison.
 - CHR-016 · Reviewed the connected experiment workflow and prepared the 0.2.0 candidate. A blank first video frame led to timed sampling and a successful WebM OCR retest.
+- CHR-017 · The clean Windows archive passed all 80 tests and all 50 Edge replays. GitHub Linux validation, browser journeys and archive installation also passed for fa4de4e.
+- CHR-017 · Published Trylabs v0.2.0 and verified all six public downloads. All 218 source files matched the rehearsal. The downloaded build retained all six default runs after restart.

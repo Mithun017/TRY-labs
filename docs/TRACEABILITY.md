@@ -20,3 +20,15 @@ REQ-EXPLORE | CHR-016 | A1–A12 | 015 | browser, import, replay and release | p
 REQ-PUBLIC2 | CHR-017 | A10–A12 | 016 | published tag, hashes, Compose restart | previous release
 
 Evidence for each row lives under evidence-pack/tasks/{Task}.md with event and commit links in the index. See PLAN for sequencing.
+
+## Scope at the 0.2.0 checkpoint
+Read [LAB_MATRIX](LAB_MATRIX.md) for the tested boundaries of each registered calculation. The subject label is a discovery aid. It does not establish a general-purpose solver for the whole discipline.
+
+Area | Working behavior | Remaining scope
+---|---|---
+Question and evidence | English templates, named input values, reviewed image text, PDF text, sampled frames, sensor CSV, optional dictation | General diagram interpretation, multilingual prompts, robust conflict detection beyond supported fields, original-media archive
+Composition | Directed graph, declared conversions, seeded runs, reuse inside a sweep, two axes and discrete target search | Coupled feedback, arbitrary formulas, continuous optimization, uncertainty propagation, dependency caching across separate runs
+Science | Bounded math, chemistry and physics exercises, element symbols and Z, five molecular projections, sampled motion, original incline | General computer algebra, unrestricted molecules, adaptive numerical tolerances, research-grade simulation
+Other subjects | Reference and contrasting cases in every catalog subject, local SQLite measurements, synthetic topologies and workloads | More models within each discipline, traffic microsimulation, geographic datasets, hardware benchmarks, calibrated external forecasts
+Teaching and inspection | Prediction, browser-local notes, input values, methods, assumptions, tables, plots, metric inspection, JSON replay | Adaptive lessons, fully general per-value derivations, portable notes, full accessibility audit
+Operations | Local workspace cookies, bounded worker, SQLite persistence, synthetic backups and clean-install verification | Hosted identity, distributed scheduling, public upload isolation, paid provider verification, account telemetry and challenge eligibility

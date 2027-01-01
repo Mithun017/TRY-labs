@@ -1,6 +1,6 @@
 # Trylabs
 
-[Public repository](https://github.com/Mithun017/TRY-labs) · [Verified v0.1.0 preview](https://github.com/Mithun017/TRY-labs/releases/tag/v0.1.0) · [Download source ZIP](https://github.com/Mithun017/TRY-labs/releases/download/v0.1.0/TRY-labs-0.1.0.zip) · [Evidence Pack](evidence-pack/CODEX_EVIDENCE_PACK.md)
+[Public repository](https://github.com/Mithun017/TRY-labs) · [Verified v0.2.0 preview](https://github.com/Mithun017/TRY-labs/releases/tag/v0.2.0) · [Download source ZIP](https://github.com/Mithun017/TRY-labs/releases/download/v0.2.0/TRY-labs-0.2.0.zip) · [Evidence Pack](evidence-pack/CODEX_EVIDENCE_PACK.md)
 
 Trylabs is a local simulation studio by Mithun017 with OpenAI Codex. Write a question, connect model outputs to inputs, run the experiment and compare a change with the original. [Browse 50 models in 26 subjects](docs/LAB_MATRIX.md). The five original specialist editors are still available. Earlier records keep the working name CHRONOS.
 
@@ -15,7 +15,7 @@ The local compiler uses bounded English templates. Review defaults and extracted
 ## Windows quickstart
 In the current checkout, double-click `run.bat`. It starts Docker Desktop if needed, waits for Trylabs to become healthy, then opens Microsoft Edge. The first build needs internet access. Repeat launches reuse the existing image and saved runs. After updating source code, run `docker compose up -d --build --wait` to refresh the image. Stop the service with `docker compose stop`.
 
-The original v0.1.0 ZIP predates the launcher. Use the [current checkout](https://github.com/Mithun017/TRY-labs/archive/refs/heads/main.zip) for double-click startup.
+The 0.2.0 source ZIP includes the Windows launcher. If upgrading a running 0.1.0 installation, rebuild once with the command above. [Release verification](docs/VERIFICATION.md) · [Evidence PDF](https://github.com/Mithun017/TRY-labs/releases/download/v0.2.0/CODEX_EVIDENCE_PACK.pdf)
 
 ## Docker quickstart
 From the extracted source or a checkout, run `docker compose up --build` and open [Trylabs](http://127.0.0.1:8719). Stop with `docker compose down`. This is a local preview. See [submission notes](docs/SUBMISSION.md) for scope, reproducibility and limitations.
