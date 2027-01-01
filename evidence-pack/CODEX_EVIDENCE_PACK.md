@@ -1,6 +1,6 @@
 # Trylabs · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/TRY-labs) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2027-01-01T14:02:55.854968Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
+Manual project evidence through 2027-01-01T14:10:21.124704Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
 The current display name is Trylabs. Earlier CHRONOS artifacts preserve their original identity.
 Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
@@ -11,7 +11,7 @@ Stage | Recorded actions | Latest summary
 [Plan](stages/Plan.md) | 4 | Audited five working models and adopted Trylabs. The current checkout uses a registry but hardcodes UI ordering and treats all attachments as hardware. Planned a typed canvas in ADR 006.
 [Build](stages/Build.md) | 26 | Connected chemistry, physics and mathematics through typed canvas wires. Added a searchable home, glass surfaces, Motion transitions, sweeps, graph exports and a doubled-volume comparison.
 [Test](stages/Test.md) | 11 | Verified 50 models in Edge, including CSV fitting, the periodic table and circle geometry. Reviewed light and dark layouts, playback and the locked piston comparison.
-[Review](stages/Review.md) | 9 | Integrated the owner UI changes, local typography, theme transitions and canvas controls. Added font checks, licenses and independent confirmation timers.
+[Review](stages/Review.md) | 11 | Verified one Blood dependency planner with Windows and Linux builds, independent graph checks and a Python fallback.
 [Document](stages/Document.md) | 1 | Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
 [Ship](stages/Ship.md) | 6 | Published Trylabs v0.2.0 and verified all six public downloads. All 218 source files matched the rehearsal. The downloaded build retained all six default runs after restart.
 [Automate](stages/Automate.md) | 4 | The clean Windows archive passed all 80 tests and all 50 Edge replays. GitHub Linux validation, browser journeys and archive installation also passed for fa4de4e.
@@ -20,13 +20,13 @@ Trylabs supports 50 canvas models across 26 subjects alongside the five original
 Stage counts include task openings and checkpoints. The event log is a partial record of visible activity. Exact per-message telemetry was unavailable. The latest tagged archive contains the authoritative revision and checksums in the companion manifest.
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 63 records
-- effort_reported · unknown · 0 keyed values across 63 records
-- input_tokens · unknown · 0 keyed values across 63 records
-- cached_input_tokens · unknown · 0 keyed values across 63 records
-- output_tokens · unknown · 0 keyed values across 63 records
-- reasoning_tokens · unknown · 0 keyed values across 63 records
-- total_tokens_reported · unknown · 0 keyed values across 63 records
+- model_reported · unknown · 0 keyed values across 65 records
+- effort_reported · unknown · 0 keyed values across 65 records
+- input_tokens · unknown · 0 keyed values across 65 records
+- cached_input_tokens · unknown · 0 keyed values across 65 records
+- output_tokens · unknown · 0 keyed values across 65 records
+- reasoning_tokens · unknown · 0 keyed values across 65 records
+- total_tokens_reported · unknown · 0 keyed values across 65 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -427,6 +427,23 @@ Related revision [bd0469ffd](https://github.com/Mithun017/TRY-labs/commit/bd0469
 
 Checkpoint recorded. See associated test events for scope.
 Checkpoint revision [bd0469ffd](https://github.com/Mithun017/TRY-labs/commit/bd0469ffd57daf4034fcc06ab5e1da2e31d30050)
+
+### [CHR-019](tasks/CHR-019.md) · Review · [2027-01-01T14:10:19.892685Z](events/07a2c6e002bd4fb2a23d4d293c4e58c9.json)
+
+Verified one Blood dependency planner with Windows and Linux builds, independent graph checks and a Python fallback.
+Linux archive layout differed. Initial Windows LLVM setup was cancelled and the first native link lacked Visual Studio paths.
+Locate the compiler in the verified archive. Retried LLVM with owner consent and used the x64 developer environment.
+Blood check, lint, VM and native tests, graphlib oracle, pytest, Edge, Docker persistence and prior UI CI.
+Three Blood tests and 94 Python tests passed. Edge showed two rounds and 374.1508 kPa in Docker. Five saved digests survived rebuild. The owner UI commit passed on GitHub.
+Only graph scheduling uses Blood. No speed claim. The current commit requires separate CI.
+https://github.com/Mithun017/TRY-labs/actions/runs/53148963428
+Related revision [fa0448329](https://github.com/Mithun017/TRY-labs/commit/fa04483297a265999e003fa3898906ec053cbf9b)
+[Proof](artifacts/blood-verified.png)
+
+### [CHR-019](tasks/CHR-019.md) · Review · [2027-01-01T14:10:21.124704Z](events/cff25b91f8b34a028534633878014acf.json)
+
+Checkpoint recorded. See associated test events for scope.
+Checkpoint revision [fa0448329](https://github.com/Mithun017/TRY-labs/commit/fa04483297a265999e003fa3898906ec053cbf9b)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.

@@ -41,6 +41,7 @@ jobs:
           uv run python -m scripts.lab_matrix --check
           ./node_modules/.bin/openapi-typescript contracts/openapi.json -o web/api.d.ts
           git diff --exit-code
+          uv run --locked python -m scripts.build_agent --fetch
           uv run pytest --cov=try_labs --cov-branch
           uv run python -m scripts.benchmark
       - name: Browser journeys

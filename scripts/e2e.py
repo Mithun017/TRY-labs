@@ -11,6 +11,8 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
+from try_labs.agents.plan import BINARY
+
 
 @contextmanager
 def service(db):
@@ -109,6 +111,8 @@ def smoke():
         p.click("#run")
         p.wait_for_selector("#double")
         expect(p.locator(".reports")).to_contain_text("374.1508")
+        planner = "Blood 0.0.30" if BINARY.is_file() else "Python"
+        expect(p.locator("#planner")).to_have_text(f"Planner · {planner} · 2 rounds")
         views("results")
         p.click("#double")
         p.wait_for_selector("#double")

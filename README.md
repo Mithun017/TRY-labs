@@ -26,6 +26,9 @@ From the extracted source or a checkout, run `docker compose up --build` and ope
 
 These screenshots show the owner’s interface update on main, after the v0.2.0 release. The 12 local font files use [DM Sans](web/assets/fonts/dmsans-OFL.txt), [Newsreader](web/assets/fonts/newsreader-OFL.txt) and [IBM Plex Mono](web/assets/fonts/ibmplexmono-OFL.txt).
 
+## Planner
+Docker includes the [Blood execution planner](docs/PLANNER.md). The saved result shows which planner ran and how many rounds were needed. Native installations can use Python alone.
+
 ## Native quickstart
 Install Python 3.12, uv and Node 24 with npm. From the checkout run these commands in PowerShell or a POSIX shell. Use npm.cmd on Windows if script execution is restricted.
 

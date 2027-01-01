@@ -33,3 +33,4 @@
 
 ## After v0.2.0
 - CHR-018 · Integrated the owner UI changes, local typography, theme transitions and canvas controls. Added font checks, licenses and independent confirmation timers.
+- CHR-019 · Verified one Blood dependency planner with Windows and Linux builds, independent graph checks and a Python fallback.

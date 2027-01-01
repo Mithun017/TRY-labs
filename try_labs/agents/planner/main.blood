@@ -1,0 +1,63 @@
+namespace planner
+
+// Nodes are sorted by stable ID. Each bit denotes one completed predecessor.
+priv fn batches(inputs: [u64]) -> Option<Vec<u64>> {
+    if inputs.len() == 0 || inputs.len() > 16 { return .None }
+    let target: u64 = (1 << inputs.len()) - 1
+    let done: u64 = 0
+    let plan: Vec<u64> = []
+    while done != target {
+        let ready: u64 = 0
+        for i in 0..inputs.len() {
+            let bit: u64 = 1 << i
+            if (done & bit) == 0 && (done & inputs[i]) == inputs[i] {
+                ready = ready | bit
+            }
+        }
+        if ready == 0 { return .None }
+        plan.push(ready)
+        done = done | ready
+    }
+    .Some(move plan)
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio } fails { std.sys.IoError } {
+    let args = std.os.args()
+    if args.len() > 16 { return 2 }
+    let inputs: Vec<u64> = []
+    for arg in args {
+        if arg.len() > 5 { return 2 }
+        let mask = std.num.parse_u64(arg) ?? 65536
+        if mask > 65535 { return 2 }
+        inputs.push(mask)
+    }
+    let .Some(steps) = batches(inputs) else { return 2 }
+    for step in steps {
+        std.sys.Stdio.write_out("$step\n")?
+    }
+    0
+}
+
+test "gas feeds two independent measurements" {
+    let .Some(steps) = batches([0, 1, 1]) else {
+        assert false
+        return
+    }
+    assert steps.len() == 2
+    assert steps[0] == 1 && steps[1] == 6
+}
+
+test "fan in waits for both predecessors" {
+    let .Some(steps) = batches([6, 0, 0]) else {
+        assert false
+        return
+    }
+    assert steps.len() == 2
+    assert steps[0] == 6 && steps[1] == 1
+}
+
+test "cycles and unknown predecessors have no plan" {
+    assert batches([2, 1]) is .None
+    assert batches([4, 0]) is .None
+    assert batches([]) is .None
+}

@@ -705,6 +705,7 @@ export function results(
  ${o.samples.length ? `<details ${o.samples.length < 10 ? "open" : ""}><summary>Data table · ${o.samples.length} samples</summary>${table(o.samples)}</details>` : ""}</section>`;
     })
     .join("");
+  const planner = r.result.checks.find((c) => c.startsWith("Planner · "));
   const comparison = parent
     ? table(
         obs.flatMap((o) =>
@@ -720,7 +721,7 @@ export function results(
     : "";
   render(
     `<div class="wrap findings"><div class="toolbar"><div><div class="meta-line">Saved experiment · ${obs.length} model${obs.length === 1 ? "" : "s"}</div><h1>${esc(r.name)}</h1></div><div class="row"><button id="edit">${glyph("canvas")} Edit canvas</button>${gas ? '<button class="primary" id="double">Double volume &amp; repeat</button>' : ""}</div></div>
- <div class="row section"><button id="json">Export JSON</button><button id="csv">CSV</button><button id="print">Print</button><button id="again">Run again</button></div>
+ <div class="row section"><button id="json">Export JSON</button><button id="csv">CSV</button><button id="print">Print</button><button id="again">Run again</button>${planner ? `<small id="planner">${esc(planner)}</small>` : ""}</div>
  ${s.hypothesis ? `<p>Prediction · ${esc(s.hypothesis)}</p>` : ""}${s.wires.length ? `<div class="connections">${s.wires.map((w) => `<span>${esc(s.nodes.find((n) => n.id === w.source)?.model)} · ${title(w.output)} → ${esc(s.nodes.find((n) => n.id === w.target)?.model)} · ${title(w.port)}</span>`).join("")}</div>` : ""}
  ${parent ? "<h2>Compared with " + esc(parent.name) + "</h2>" + comparison : ""}
  ${r.result.rows.length ? `<h2>Sweep results</h2>${s.objective ? sweepMap(r.result.rows, s.objective, s.axes?.at(-1)?.count ?? 9) : ""}<p>${esc(r.result.notes.join(" "))}</p>${table(r.result.rows)}` : ""}

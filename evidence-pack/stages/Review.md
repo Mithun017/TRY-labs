@@ -9,3 +9,5 @@
 - [CHR-018](../events/1d252ebbd74c415a94fa4e53bf51485a.json) Opened against the current architecture and task matrix.
 - [CHR-018](../events/acd98b9d61cb4c68bae6f134193cd540.json) Integrated the owner UI changes, local typography, theme transitions and canvas controls. Added font checks, licenses and independent confirmation timers.
 - [CHR-018](../events/a281e63ad5c64da1b74b4be2dfadf6b0.json) Checkpoint recorded. See associated test events for scope.
+- [CHR-019](../events/07a2c6e002bd4fb2a23d4d293c4e58c9.json) Verified one Blood dependency planner with Windows and Linux builds, independent graph checks and a Python fallback.
+- [CHR-019](../events/cff25b91f8b34a028534633878014acf.json) Checkpoint recorded. See associated test events for scope.

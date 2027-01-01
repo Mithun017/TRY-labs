@@ -1,12 +1,15 @@
 **
 !try_labs/
 !try_labs/**/*.py
+!try_labs/agents/planner/*.blood
+try_labs/agents/bin/
 !web/
 !web/*.ts
 !web/*.html
 !web/assets/
 !scripts/
 !scripts/dev.py
+!scripts/build_agent.py
 !scripts/__init__.py
 !scripts/ocr.mjs
 !pyproject.toml

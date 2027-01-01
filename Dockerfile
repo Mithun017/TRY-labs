@@ -6,7 +6,15 @@ COPY web web
 COPY scripts/ocr.mjs scripts/ocr.mjs
 RUN npm run build
 
-FROM python:3.12-slim-bookworm
+FROM python:3.12-slim-bookworm AS planner
+WORKDIR /src
+RUN apt-get update && apt-get install -y --no-install-recommends clang-16 libc6-dev
+ENV BLOOD_CC=/usr/bin/clang-16
+COPY scripts/build_agent.py scripts/
+COPY try_labs/agents/planner/ try_labs/agents/planner/
+RUN python scripts/build_agent.py --fetch
+
+FROM python:3.12-slim-bookworm AS runtime
 COPY --from=ghcr.io/astral-sh/uv:0.7.19 /uv /usr/local/bin/uv
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
@@ -18,3 +26,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/app/.venv/bin:${PATH}"
 USER studio
 EXPOSE 8719
 CMD ["python","-m","scripts.dev"]
+
+FROM runtime AS connected
+COPY --from=planner /src/try_labs/agents/bin/planner /app/try_labs/agents/bin/planner

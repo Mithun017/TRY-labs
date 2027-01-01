@@ -6,6 +6,7 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 
+from try_labs.agents.plan import schedule
 from try_labs.contracts import Metric, Observation, Plugin, Result, Spec, Strict
 from try_labs.lab import core, fields, science, systems  # noqa: F401
 from try_labs.lab.catalog import models, scale
@@ -109,7 +110,7 @@ class Graph(Spec):
         return self
 
 
-def execute(s, overrides=None, cache=None):
+def execute(s, overrides=None, cache=None, plan=None):
     completed = {}
     overrides = overrides or {}
     cache = {} if cache is None else cache
@@ -164,7 +165,7 @@ def execute(s, overrides=None, cache=None):
         return ob
 
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for layer in s.layers():
+        for layer in plan or s.layers():
             batch = list(pool.map(step, layer)) if len(layer) > 1 else [step(layer[0])]
             completed.update({o.node: o for o in batch})
     return [completed[n.id] for n in s.nodes]
@@ -182,7 +183,8 @@ class Laboratory(Plugin):
         from itertools import product
 
         cache = {}
-        obs = execute(s, cache=cache)
+        plan, planner = schedule(s)
+        obs = execute(s, cache=cache, plan=plan)
         metrics = [
             Metric(
                 name=f"{o.node}.{k}",
@@ -210,7 +212,7 @@ class Laboratory(Plugin):
                     settings.setdefault(a.node, {})[a.port] = v
                     row[a.node + "." + a.port + " input"] = v
                 try:
-                    test = execute(s, settings, cache)
+                    test = execute(s, settings, cache, plan)
                     row.update({f"{o.node}.{k}": v for o in test for k, v in o.outputs.items()})
                     row["status"] = "valid"
                     if s.objective and isinstance(row[s.objective], float):
@@ -233,7 +235,11 @@ class Laboratory(Plugin):
             observations=obs,
             rows=rows,
             notes=notes,
-            checks=["Typed acyclic graph", "Input bounds and finite results"],
+            checks=[
+                "Typed acyclic graph",
+                "Input bounds and finite results",
+                f"Planner · {planner} · {len(plan)} " + ("round" if len(plan) == 1 else "rounds"),
+            ],
         )
 
     def validate_result(self, s, r):
