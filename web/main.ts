@@ -126,7 +126,14 @@ function render(html: string, active = "") {
   main.innerHTML = html;
   main.focus();
   window.scrollTo(0, 0);
-  for (const k of ["library", "home", "settings", "canvas", "team"])
+  for (const k of [
+    "library",
+    "home",
+    "workspace",
+    "settings",
+    "canvas",
+    "team",
+  ])
     $(k).classList.toggle("active", k === active);
 }
 async function api<T>(
@@ -158,7 +165,7 @@ function saveDraft(s: Spec) {
 async function refresh() {
   entries = await api<Entry[]>("runs");
 }
-async function home() {
+async function workspace() {
   await refresh();
   const labCards = [
     ["Mathematics", "math", "Explore functions and roots", "quadratic"],
@@ -167,7 +174,7 @@ async function home() {
   ];
   render(
     `<section class="intro"><canvas id="waves" aria-hidden="true"></canvas>
- <div class="welcome"><h1>What will you <em>explore?</em></h1>
+ <div class="welcome"><h1>Experiment <em>workspace</em></h1>
  <p>Describe an experiment, connect models and run a simulation.</p></div>
  <div class="prompt"><textarea id="question" aria-label="Experiment question" rows="2" maxlength="2000" placeholder="Ask a question or describe what you want to test…"></textarea>
  <div class="row" id="chips"></div><div class="toolbar"><div class="row">
@@ -177,6 +184,7 @@ async function home() {
  <button class="primary" id="compile">Build canvas ${glyph("arrow")}</button></div><div class="row" id="keys" hidden></div>
  <input type="file" hidden id="photo" accept="image/jpeg,image/png" capture="environment"> <input id="files" type="file" hidden multiple accept=".png,.jpg,.jpeg,.pdf,.json,.txt,.csv,audio/*,video/mp4,video/webm"></div>
  </section>
+ <div id="handoff" aria-live="polite" hidden></div>
  <div class="landing"><div class="toolbar heading"><h2>Explore labs</h2><button class="plain" id="browse">Browse all ${new Set(catalog.map((m) => m.subject)).size} labs ${glyph("arrow")}</button></div>
  <div class="disciplines">${labCards.map(([name, k, desc, id]) => `<button id="lab-${id}" class="discipline ${k}">${specimen(k)}<span class="symbol">${glyph(k)}</span><strong>${name}</strong><small>${desc}</small>${glyph("go")}</button>`).join("")}</div>
  <div class="toolbar heading"><h2>Connected experiment</h2><a href="/canvas" class="textlink">${glyph("canvas")} Connect labs</a></div>
@@ -186,7 +194,7 @@ async function home() {
  <div class="toolbar heading"><h2>Lab catalog</h2><input id="find" type="search" aria-label="Search labs" placeholder="Search labs and models"></div>
  <div class="models" id="matches"></div><div class="row"><button class="plain" id="more">Show all models ↓</button><button class="plain" id="request">Request a model</button></div>
  <div class="toolbar heading"><h2>Recent runs</h2><div class="row">${localStorage.getItem(draft) ? button("resume", "Resume draft") : ""}${button("all", "View library →", "plain")}</div></div><section id="list"></section></div>`,
-    "home",
+    "workspace",
   );
   waves();
   enter(".welcome,.prompt,.discipline,.feature");
@@ -249,8 +257,19 @@ async function home() {
         : review(makeGraph(catalog.find((m) => m.id === id)!)),
     );
   const q = $<HTMLTextAreaElement>("question");
-  q.value = localStorage.getItem("question") || "";
-  q.oninput = () => localStorage.setItem("question", q.value);
+  const incoming = sessionStorage.getItem("trylabs.explore");
+  sessionStorage.removeItem("trylabs.explore");
+  q.value = incoming ?? localStorage.getItem("question") ?? "";
+  const panel = $("handoff");
+  let changed = false;
+  function invalidatePlan() {
+    changed = true;
+    panel.hidden = true;
+  }
+  q.oninput = () => {
+    invalidatePlan();
+    localStorage.setItem("question", q.value);
+  };
   q.onkeydown = (e) => {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
       e.preventDefault();
@@ -348,18 +367,69 @@ async function home() {
             if (
               q.value === original &&
               confirm("Use this suggestion?\n" + r.text)
-            )
+            ) {
               q.value = r.text;
+              q.dispatchEvent(new Event("input"));
+            }
           }
         });
       }
     })
     .catch(error);
-  connect(sources, (data) => review(data as Spec).catch(error), error);
+  connect(
+    sources,
+    (data) => review(data as Spec).catch(error),
+    error,
+    invalidatePlan,
+  );
   if ($("resume"))
     on("resume", () => review(JSON.parse(localStorage.getItem(draft)!)));
   on("all", () => location.assign("/library"));
   list(entries.filter((e) => !e.archived).slice(0, 3), false);
+  if (incoming) {
+    panel.hidden = false;
+    panel.textContent = "Checking your question against available models…";
+    q.focus({ preventScroll: true });
+    if (
+      /^double (only )?the volume( and repeat)?[.!?]*$/i.test(incoming.trim())
+    ) {
+      panel.textContent =
+        "Choose Build canvas to double the volume of your last gas experiment.";
+      return;
+    }
+    try {
+      const spec = await api<Spec>("experiments/compile", {
+        question: incoming,
+        sources: [],
+      });
+      if (changed || q.value !== incoming) return;
+      const names =
+        spec.domain === "lab.graph"
+          ? spec.nodes.map(
+              (n) => catalog.find((m) => m.id === n.model)?.name ?? n.model,
+            )
+          : [
+              labels[engines.findIndex((e) => e.domain === spec.domain)]?.[0] ??
+                spec.domain,
+            ];
+      panel.innerHTML = `<div><small>Experiment outline</small><strong>${names.map(esc).join(" · ")}</strong></div><div class="row"><button id="view-plan">${spec.domain === "lab.graph" ? "Edit canvas" : "Review inputs"}</button><button id="run-plan" class="primary">${glyph("run")} Run experiment</button></div>`;
+      on("view-plan", () => review(spec));
+      on("run-plan", () =>
+        submit(
+          "runs",
+          { name: incoming.trim().slice(0, 60), spec },
+          "run-plan",
+        ),
+      );
+      enter("#handoff > div");
+    } catch (e) {
+      if (!changed)
+        panel.textContent =
+          e instanceof Error
+            ? e.message
+            : "Edit your question or choose a model below.";
+    }
+  }
 }
 function list(rows: Entry[], full: boolean) {
   $("list").innerHTML =
@@ -1266,12 +1336,15 @@ async function settings() {
     localStorage.removeItem(previousDraft);
     localStorage.removeItem("question");
     sources = [];
-    location.assign("/");
+    location.assign("/workspace");
   });
   on("opaque", () => {
     const solid = document.body.classList.toggle("opaque");
     localStorage.setItem("opaque", String(solid));
-    confirmToast(solid ? "Solid panels enabled" : "Glass panels enabled", $("opaque"));
+    confirmToast(
+      solid ? "Solid panels enabled" : "Glass panels enabled",
+      $("opaque"),
+    );
   });
 }
 function themeLabel() {
@@ -1283,7 +1356,7 @@ function themeLabel() {
       ? "Dark mode"
       : "Light mode";
 }
-for (const k of ["home", "canvas", "team", "library", "settings"])
+for (const k of ["home", "workspace", "canvas", "team", "library", "settings"])
   $(k).insertAdjacentHTML("afterbegin", glyph(k));
 themeLabel();
 document.body.classList.toggle(
@@ -1348,8 +1421,10 @@ async function boot() {
       return (await import("./team.js")).desk(catalog);
     case "canvas":
       return loadCanvas(catalog);
+    case "home":
+      return (await import("./home.js")).home();
     case "workspace":
-      return home();
+      return workspace();
     case "library":
       return library();
     case "settings":
@@ -1358,7 +1433,7 @@ async function boot() {
       const v = localStorage.getItem(draft);
       if (!v) {
         render(
-          '<section class="wrap"><h1>No draft</h1><a href="/">Create an experiment</a></section>',
+          '<section class="wrap"><h1>No draft</h1><a href="/workspace">Create an experiment</a></section>',
         );
         return;
       }

@@ -91,6 +91,7 @@ export function connect(
   sources: Source[],
   load: (data: unknown) => void,
   notify: (e: unknown) => void,
+  onChange?: () => void,
 ) {
   const el = (id: string) => document.getElementById(id)!;
   const q = el("question") as HTMLTextAreaElement,
@@ -152,6 +153,7 @@ export function connect(
   };
   async function add(list: File[]) {
     if (!list.length) return;
+    onChange?.();
     const before = sources.length;
     try {
       if (list.length + sources.length > 8) throw Error("Limit eight files");

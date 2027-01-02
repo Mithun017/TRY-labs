@@ -13,3 +13,5 @@
 - [CHR-019](../events/cff25b91f8b34a028534633878014acf.json) Checkpoint recorded. See associated test events for scope.
 - [CHR-024](../events/28c4f23338dc4bc5ab40bea8b97e6458.json) Shipped the local Team interface for review with dependency inspection, replay, comparisons, scoped notebook edits and a measured native workflow.
 - [CHR-024](../events/29e1dfddb9b54bfcaced49ca48740b6f.json) Checkpoint recorded. See associated test events for scope.
+- [CHR-026](../events/2615f53d7d4445378a7b4aab326cd094.json) Home explains Trylabs above a bottom composer. Enter opens an editable Workspace outline. The local checkout and launcher now use TRYLABS.
+- [CHR-026](../events/dde102c61a254655bf0ee4a6fc29cb45.json) Checkpoint recorded. See associated test events for scope.

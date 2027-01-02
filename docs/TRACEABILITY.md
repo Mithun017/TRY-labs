@@ -27,6 +27,8 @@ TEAM-2 | CHR-023 | A1 A7 A10 | 022 | tree cycles, policy, state fencing, leases,
 TEAM-3 | CHR-024 | A1 A12 | 023 | browser demo, benchmark, fresh build | earlier image
 TEAM-4 | CHR-025 | A12 | 024 | clean archive, public hashes and CI receipts | previous preview
 REQ-HOME | CHR-026 | A1 A2 | 025 | Home prompt handoff, direct workspace, reduced motion, responsive navigation | 0.3.0
+REQ-CONNECTIONS | CHR-027 | A1 A2 A11 | 026 | key isolation, fallback, remaining usage and agent graph | local only
+REQ-HOME-SHIP | CHR-028 | A12 | 027 | verify clean archive, public hashes and release checks | 0.3.0
 
 Evidence for each row lives under evidence-pack/tasks/{Task}.md with event and commit links in the index. See PLAN for sequencing.
 

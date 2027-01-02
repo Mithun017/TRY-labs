@@ -29,6 +29,8 @@ def main():
         c.get("/health/ready").raise_for_status()
         for path in [
             "/",
+            "/workspace",
+            "/team",
             "/canvas",
             "/build/pdf.min.mjs",
             "/library",

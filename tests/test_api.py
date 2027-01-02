@@ -55,7 +55,16 @@ def test_fencing(client):
 
 def test_trylabs_identity(client):
     rid = client.post(url, json=data).json()["id"]
-    for route in ("/", "/canvas", "/library", "/review", "/settings", "/studio/" + rid):
+    for route in (
+        "/",
+        "/workspace",
+        "/team",
+        "/canvas",
+        "/library",
+        "/review",
+        "/settings",
+        "/studio/" + rid,
+    ):
         page = client.get(route)
         assert page.status_code == 200
         assert 'name="application-name" content="Trylabs"' in page.text

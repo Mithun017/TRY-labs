@@ -3,7 +3,8 @@ declare const Motion: {
   animate: (el: Element, props: unknown, opts: unknown) => unknown;
 };
 const paths: Record<string, string> = {
-  home: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  home: "M3 10 12 2l9 8v11h-6v-7H9v7H3z",
+  workspace: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   canvas: "M3 3h6v6H3zM15 15h6v6h-6zM9 6h5q4 0 4 4v5M9 6h2M6 9v5q0 4 4 4h5",
   team: "M12 8a3 3 0 1 0 0-6 3 3 0 1 0 0 6M12 8v5M5 17v-4h14v4M2 17h6v5H2zM16 17h6v5h-6z",
   library: "M4 4v16M9 4v16M14 5l5 15",

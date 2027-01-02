@@ -289,6 +289,11 @@ def document(page: str, title: str):
 
 
 @app.get("/", include_in_schema=False)
+def home_page():
+    return document("home", "Home")
+
+
+@app.get("/workspace", include_in_schema=False)
 def workspace_page():
     return document("workspace", "Experiment workspace")
 

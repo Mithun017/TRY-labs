@@ -15,3 +15,4 @@ CHR-020 applies ADR 008 across documentation, generated reports, titles and dist
 Team milestones follow ADR 009. CHR-022 reviews provenance and exercises the private protocol. CHR-023 covers roster, atomic decisions, dispatch, native science and notebook tests. CHR-024 verifies UI, browser replay, measurement, deployment and evidence. Acceptance and migration boundaries appear in TRACEABILITY. Proof lives under evidence-pack/tasks/ per ID.
 CHR-025 checks the Team release from a clean archive and records publication and public checksums after the candidate checks pass.
 CHR-026 adds Home before Workspace per ADR 010. Check one-time question transfer, local compilation, edit and run, direct navigation and reduced motion. No database migration. See evidence-pack/tasks/CHR-026.md.
+CHR-028 verifies the Home release from a clean archive, including persistence, CI and published files.

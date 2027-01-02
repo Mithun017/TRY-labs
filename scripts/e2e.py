@@ -78,6 +78,10 @@ def smoke():
             assert p.locator("#brand").inner_text().strip() == "Trylabs"
 
         p.goto(url)
+        p.wait_for_selector("#explore")
+        brand()
+        views("home")
+        p.click("#workspace")
         p.wait_for_selector("#example0")
         brand()
         p.evaluate("""() => {
@@ -106,7 +110,7 @@ def smoke():
         }""")
         assert fonts == 12, fonts
         print("Loaded 12 local font faces")
-        views("home")
+        views("workspace")
         p.click("#theme")
         expect(p.locator("html")).to_have_attribute("data-theme", "light")
         expect(p.locator('meta[name="theme-color"]')).to_have_attribute("content", "#EAECF0")
@@ -136,17 +140,17 @@ def smoke():
         p.click("#double")
         p.wait_for_selector("#double")
         expect(p.locator(".reports")).to_contain_text("Outside plotted interval")
-        p.click("#home")
+        p.click("#workspace")
         for example in ("quadratic", "dilution"):
             p.click("#lab-" + example)
             p.click("#run")
             p.wait_for_selector(".report")
-            p.click("#home")
+            p.click("#workspace")
         p.click("#settings")
         p.wait_for_selector("#opaque")
         brand()
         p.click("#opaque")
-        p.click("#home")
+        p.click("#workspace")
         p.wait_for_selector("#example0")
         p.fill("#question", "Three blocks on a ramp. Halve gravity.")
         p.click("#compile")
@@ -188,14 +192,14 @@ def smoke():
         p.set_viewport_size({"width": 390, "height": 844})
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         p.set_viewport_size({"width": 1440, "height": 900})
-        p.click("#home")
+        p.click("#workspace")
         p.set_input_files(
             "#files",
             {"name": "experiment.json", "mimeType": "application/json", "buffer": saved.read_bytes()},
         )
         p.click("#run")
         p.wait_for_selector("#tick")
-        p.click("#home")
+        p.click("#workspace")
         p.set_input_files("#files", [str(f) for f in sorted(Path("fixtures").glob("*.png"))])
         p.wait_for_selector("#chips details:nth-child(4)", timeout=45000)
         if (dest / "speech.wav").exists():
@@ -231,14 +235,14 @@ def smoke():
         assert p.locator("#view tbody td:nth-child(4)").all_text_contents() == statuses[:3] + [
             "feasible"
         ]
-        p.click("#home")
+        p.click("#workspace")
         p.click("#example2")
         p.click("#run")
         p.wait_for_selector("#view table")
         assert p.locator("#view tbody tr").count() == 9
         p.screenshot(path=dest / "cloud.png", full_page=True)
         for i in (3, 4):
-            p.click("#home")
+            p.click("#workspace")
             p.click("#example" + str(i))
             p.wait_for_selector("#pin0")
             start = p.locator("#pin0").get_attribute("transform")
@@ -289,13 +293,13 @@ def smoke():
                 p.click("#run")
                 expect(p.locator(".reports")).to_contain_text("7,483.0164")
                 expect(p.locator(".reports")).to_contain_text("374.1508")
-            p.click("#home")
+            p.click("#workspace")
         p.fill("#question", "Double only the volume and repeat.")
         p.click("#compile")
         expect(p.locator("#exact-volume")).to_have_value("20")
         p.click("#run")
         expect(p.locator(".reports")).to_contain_text("Outside plotted interval")
-        p.click("#home")
+        p.click("#workspace")
         p.fill("#question", "")
         p.set_input_files(
             "#files",
@@ -309,7 +313,7 @@ def smoke():
         p.click("#compile")
         p.click("#run")
         expect(p.locator("#readout0-0 strong")).to_contain_text("3")
-        p.click("#home")
+        p.click("#workspace")
         p.fill("#question", "Swing a pendulum")
         p.click("#compile")
         p.click("#run")
@@ -317,7 +321,7 @@ def smoke():
         p.wait_for_timeout(180)
         p.get_by_text("Pause", exact=True).click()
         assert 0 < int(p.input_value("#scrub0")) < 120
-        p.click("#home")
+        p.click("#workspace")
         print("PDF, JPEG, typed, area branch, follow-up, calibration and playback passed", flush=True)
         p.fill("#question", "Explore the periodic table")
         p.click("#compile")
@@ -325,7 +329,7 @@ def smoke():
         p.locator("#elements button").last.click()
         p.click("#run")
         expect(p.locator("#readout0-0 strong")).to_contain_text("118")
-        p.click("#home")
+        p.click("#workspace")
         p.click("#lab-dilution")
         p.locator("#controls details summary").first.click()
         p.fill("#exact-final", "10")
@@ -333,7 +337,7 @@ def smoke():
         p.click("#run")
         expect(p.locator("#status")).to_have_text("failed", ignore_case=True)
         expect(p.locator("#events")).to_contain_text("Dilution requires")
-        p.click("#home")
+        p.click("#workspace")
         p.click("#outline")
         p.click("#sweep summary")
         p.select_option("#axis0", "gas.volume")
@@ -342,7 +346,7 @@ def smoke():
         expect(p.locator(".heat button")).to_have_count(9)
         p.click(".heat button")
         expect(p.locator("#cell")).to_contain_text("Row 1")
-        p.click("#home")
+        p.click("#workspace")
         names = list(models)
         for start in range(0, len(names), 6):
             group = names[start : start + 6]
@@ -356,7 +360,7 @@ def smoke():
                 p.click("#json")
             file = downloaded.value.path()
             assert [n["model"] for n in json.loads(file.read_bytes())["nodes"]] == group
-            p.click("#home")
+            p.click("#workspace")
             p.set_input_files(
                 "#files",
                 {"name": "trylabs.json", "mimeType": "application/json", "buffer": file.read_bytes()},
@@ -366,7 +370,7 @@ def smoke():
             for i, key in enumerate(group):
                 expect(p.locator(".report").nth(i)).to_contain_text(models[key].name)
             print("Browser replay", group, flush=True)
-            p.click("#home")
+            p.click("#workspace")
         assert not errors, errors
         print("Browser smoke passed", browser.version)
         browser.close()

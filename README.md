@@ -1,8 +1,14 @@
 # Trylabs
 
-[Public repository](https://github.com/Mithun017/TRY-labs) · [v0.3.0 preview](https://github.com/Mithun017/TRY-labs/releases/tag/v0.3.0) · [Download source ZIP](https://github.com/Mithun017/TRY-labs/releases/download/v0.3.0/Trylabs-0.3.0.zip) · [Evidence Pack](evidence-pack/CODEX_EVIDENCE_PACK.md)
+[Public repository](https://github.com/Mithun017/TRY-labs) · [v0.3.1 preview](https://github.com/Mithun017/TRY-labs/releases/tag/v0.3.1) · [Download source ZIP](https://github.com/Mithun017/TRY-labs/releases/download/v0.3.1/Trylabs-0.3.1.zip) · [Evidence Pack](evidence-pack/CODEX_EVIDENCE_PACK.md)
 
 Trylabs is a local simulation studio by Mithun017 with OpenAI Codex. Write a question, connect model outputs to inputs, run the experiment and compare a change with the original. [Browse 50 models in 26 subjects](docs/LAB_MATRIX.md). The five original specialist editors are still available.
+
+## Start with a question
+
+Open [Home](http://127.0.0.1:8719/) and type a question or choose **Heat a gas**. Press Enter or select **Open in Workspace**. Shift+Enter adds a line. The question travels once within this tab and stays out of the URL. Inspect the suggested models, then choose **Edit canvas**, **Review inputs** or **Run experiment** as available. Editing the question or attaching a file clears the proposed outline. Select **Build canvas** to check the new inputs. You can also go straight to [Workspace](http://127.0.0.1:8719/workspace) for files, voice, examples or a saved draft.
+
+[![Home with a sample question and pressure comparison](evidence-pack/artifacts/entry-home.png)](evidence-pack/artifacts/entry-home.png)
 
 ## Scientific team
 
@@ -19,7 +25,7 @@ The local compiler uses bounded English templates. Review defaults and extracted
 ## Windows quickstart
 In the current checkout, double-click `run.bat`. It starts Docker Desktop if needed, waits for Trylabs to become healthy, then opens Microsoft Edge. The first build needs internet access. Repeat launches reuse the existing image and saved runs. After updating source code, run `docker compose up -d --build --wait` to refresh the image. Stop the service with `docker compose stop`.
 
-The 0.3.0 source ZIP includes the Windows launcher. If upgrading an earlier installation, rebuild once with the command above. [Release verification](docs/VERIFICATION.md) · [Evidence PDF](https://github.com/Mithun017/TRY-labs/releases/download/v0.3.0/CODEX_EVIDENCE_PACK.pdf)
+The 0.3.1 source ZIP includes the Windows launcher. If upgrading an earlier installation, rebuild once with the command above. [Release verification](docs/VERIFICATION.md) · [Evidence PDF](https://github.com/Mithun017/TRY-labs/releases/download/v0.3.1/CODEX_EVIDENCE_PACK.pdf)
 
 ## Docker quickstart
 From the extracted source or a checkout, run `docker compose up --build` and open [Trylabs](http://127.0.0.1:8719). Stop with `docker compose down`. This is a local preview. See [submission notes](docs/SUBMISSION.md) for scope, reproducibility and limitations.
@@ -43,13 +49,13 @@ npm run build
 uv run --locked python -m scripts.dev
 ```
 
-Open http://127.0.0.1:8719 and choose Inclined plane → Run simulation. Select one second, Remove friction, Fork run. Compare the synchronized traces. Stop with Ctrl+C. The first install needs the network. Local calculations use no API keys. Keep the workspace cookie to reopen saved runs. The database is data/local.sqlite. This edition is loopback only.
+Open http://127.0.0.1:8719/workspace and choose Inclined plane → Run simulation. Select one second, Remove friction, Fork run. Compare the synchronized traces. Stop with Ctrl+C. The first install needs the network. Local calculations use no API keys. Keep the workspace cookie to reopen saved runs. The database is data/local.sqlite. This edition is loopback only.
 
 ## Checks
-Run npm run lint, uv run pytest, uv run ruff check try_labs scripts tests and uv run python -m scripts.e2e. Edge on Windows or Playwright Chromium on Linux (uv run playwright install chromium). Evidence uses python -m scripts.evidence verify.
+Run npm run lint, uv run pytest, uv run ruff check try_labs scripts tests and uv run python -m scripts.e2e. Check the entry flow with `uv run python -m scripts.home_browser`. Edge on Windows or Playwright Chromium on Linux (uv run playwright install chromium). Evidence uses python -m scripts.evidence verify.
 [Architecture](docs/ARCHITECTURE.md) · [Build brief](docs/BUILD_BRIEF.txt) · [Evidence](evidence-pack/CODEX_EVIDENCE_PACK.md) · [Model](docs/CONTRACT.md)
 ## Multi-page UI
-Use the theme switch in the header. Workspace, Canvas, Review, Studio, Library and Settings each load a separate document. Bookmark a studio URL in the same workspace.
+Use the theme switch in the header. Home, Workspace, Canvas, Team, Review, Studio, Library and Settings each load a separate document. Bookmark a studio URL in the same workspace.
 [OCR, speech, optional NVIDIA and memory models](docs/MEDIA.md)
 ## Distribution
 See [release and Compose instructions](docs/RELEASE.md), [walkthrough](docs/DEMO.md), [plugin and API guide](docs/PLUGINS.md), [cloud model](docs/CLOUD.md), [routing](docs/ROUTES.md), [operations](docs/OPERATIONS.md) and [performance](docs/PERFORMANCE.md).

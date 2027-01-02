@@ -1,0 +1,278 @@
+body[data-page="home"] {
+  background:
+    radial-gradient(
+      ellipse 75% 480px at 50% 70px,
+      color-mix(in srgb, var(--blue) 9%, transparent),
+      transparent 75%
+    ),
+    var(--ink);
+}
+.front {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.front #waves {
+  opacity: 0.45;
+}
+.front-content {
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+@media (min-height: 531px) {
+  body[data-page="home"] {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  body[data-page="home"] main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  body[data-page="home"] header,
+  .front .composer {
+    flex-shrink: 0;
+  }
+}
+.front .composer {
+  position: relative;
+  z-index: 4;
+  margin-top: auto;
+  padding: 8px var(--pad) max(20px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--ink) 42%);
+}
+.front .prompt #question {
+  min-height: 54px;
+  max-height: 27svh;
+}
+.front .intro {
+  padding: clamp(22px, 3.6vh, 66px) 20px 20px;
+  margin: 0;
+}
+.front .welcome h1 {
+  font-size: clamp(38px, 4.7vw, 68px);
+  letter-spacing: -0.049em;
+}
+.front .welcome p {
+  max-width: 63ch;
+  line-height: 1.6;
+  color: var(--sub);
+  margin: 12px auto 0;
+}
+.front .textlink {
+  font-size: 13px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.front .ideas {
+  justify-content: center;
+  margin: 13px auto 0;
+  gap: 9px;
+}
+.front .ideas button {
+  font-weight: 500;
+  font-size: 13px;
+  min-height: 34px;
+  padding: 6px 14px;
+  background: color-mix(in srgb, var(--panel) 66%, transparent);
+}
+.front .inside,
+.front .paths {
+  max-width: 990px;
+  width: calc(100% - 2 * var(--pad));
+  margin: 0 auto;
+  display: grid;
+  align-items: center;
+  gap: 68px;
+  border-top: 1px solid var(--line-strong);
+  padding: 16px 0;
+}
+.front .inside {
+  grid-template-columns: 1.15fr 1fr;
+}
+.front .inside h2 {
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 530;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.front .inside p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 15px 0;
+  color: var(--sub);
+}
+.front .inside button {
+  padding-left: 0;
+  color: var(--accent);
+}
+.front figure {
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: var(--glass-rim);
+}
+.front figcaption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 550;
+}
+.front figure svg {
+  width: 100%;
+  display: block;
+  margin: 9px 0 11px;
+  font:
+    12px "IBM Plex Mono",
+    monospace;
+}
+.front figure .row {
+  font-size: 12px;
+  gap: 16px;
+}
+.front figure .row span:before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  border-top: 2px solid var(--accent);
+  vertical-align: middle;
+  margin-right: 7px;
+}
+.front figure .row span + span:before {
+  border-top: 2px dashed var(--gold);
+}
+.front figure small {
+  margin-left: auto;
+  color: var(--sub);
+  font-size: 12px;
+}
+.front .paths {
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  margin-bottom: 0;
+}
+.front .paths a {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 7px 10px;
+  text-decoration: none;
+  color: var(--text);
+  line-height: 1.5;
+}
+.front .paths a:hover strong,
+.front .paths svg {
+  color: var(--accent);
+}
+.front .paths span {
+  grid-column: 2;
+  color: var(--sub);
+  font-size: 14px;
+}
+#handoff:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 820px;
+  width: calc(100% - 36px);
+  margin: 2px auto 34px;
+  padding: 18px 22px;
+  background: var(--glass);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+}
+#handoff strong {
+  display: block;
+  margin-top: 5px;
+}
+#handoff small {
+  color: var(--accent);
+}
+@media (max-width: 1060px) {
+  header nav a {
+    padding-inline: 10px;
+  }
+  header .local {
+    display: none;
+  }
+}
+@media (max-width: 920px) {
+  header nav a svg {
+    display: none;
+  }
+  header nav a {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 730px) {
+  .front .intro {
+    padding: 24px 15px 16px;
+  }
+  .front .welcome p {
+    font-size: 15px;
+    max-width: 38ch;
+    margin: 12px auto 0;
+  }
+  .front .inside,
+  .front .paths {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 18px 0;
+  }
+  .front .composer {
+    padding: 10px 14px max(13px, env(safe-area-inset-bottom));
+  }
+  .front .prompt .toolbar {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .front .prompt .primary {
+    width: 100%;
+    min-width: 0;
+  }
+  .front .ideas {
+    gap: 5px;
+  }
+  .front .ideas button {
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+  .front figure {
+    padding: 15px;
+  }
+  header nav a {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 5px 4px;
+    font-size: clamp(11px, 3.2vw, 13px);
+  }
+}
+@media (max-height: 530px) {
+  .front .composer {
+    position: relative;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-page="workspace"] main {
+    animation: workspace-enter 340ms cubic-bezier(0.22, 0.7, 0.3, 1);
+  }
+  @keyframes workspace-enter {
+    from {
+      opacity: 0.12;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
