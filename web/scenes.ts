@@ -1,5 +1,6 @@
 import type { Observation } from "./canvas.js";
 import { $, esc, fmt, value } from "./main.js";
+import { onLeave } from "./visual.js";
 type Data = Record<string, number | string>;
 const svg = (label: string, content: string) =>
   `<svg class="schematic" viewBox="0 0 360 152" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title><g stroke-width="2" fill="none" stroke="var(--blue)" stroke-linejoin="round">${content}</g></svg>`;
@@ -170,8 +171,13 @@ export function playback(o: Observation, i: number) {
     paint();
   });
   paint();
-  document.addEventListener("visibilitychange", () => {
+  const onVis = () => {
     if (document.hidden) pause();
+  };
+  document.addEventListener("visibilitychange", onVis);
+  onLeave(() => {
+    pause();
+    document.removeEventListener("visibilitychange", onVis);
   });
 }
 export function sweepMap(rows: Data[], key: string, cols: number) {

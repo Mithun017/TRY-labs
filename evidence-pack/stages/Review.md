@@ -17,3 +17,6 @@
 - [CHR-026](../events/dde102c61a254655bf0ee4a6fc29cb45.json) Checkpoint recorded. See associated test events for scope.
 - [CHR-027](../events/8c88394f6ba34caea8db969e435386be.json) Added ordered API fallback, metering and a graph for Team assignments, reviews and simulations. Home CI passed.
 - [CHR-027](../events/9ffe0e0e4bb546ea9032894ea3281f93.json) Checkpoint recorded. See associated test events for scope.
+- [CHR-029](../events/63576c9b36e34aaba37ddcadd3744441.json) Opened against the current architecture and task matrix.
+- [CHR-029](../events/39ef408a7286453bb7b68ea72301470e.json) Reviewed owner UI changes across 14 files. Kept the new graph layout, zoom, navigation glide, themes and cleanup. Restored per-page Trylabs titles and document navigation.
+- [CHR-029](../events/6412bc40fc3c40fb8cffd16c8b9b2290.json) Checkpoint recorded. See associated test events for scope.

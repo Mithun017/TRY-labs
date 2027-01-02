@@ -1,6 +1,6 @@
 # Trylabs · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/TRY-labs) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2027-01-02T12:13:48.102416Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
+Manual project evidence through 2027-01-02T12:15:19.493907Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
 This reading copy uses Trylabs throughout. Linked source events retain historical names and exact commands.
 Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
@@ -11,7 +11,7 @@ Stage | Recorded actions | Latest summary
 [Plan](stages/Plan.md) | 4 | Audited five working models and adopted Trylabs. The current checkout uses a registry but hardcodes UI ordering and treats all attachments as hardware. Planned a typed canvas in ADR 006.
 [Build](stages/Build.md) | 34 | Traced the ramp and reviewed the pinned reference. Compiled a Blood team process and verified edits over JSON lines.
 [Test](stages/Test.md) | 15 | Connected Blood roster, work orders, independent checks and notebook consent to the workspace journal and registered solvers.
-[Review](stages/Review.md) | 17 | Added ordered API fallback, metering and a graph for Team assignments, reviews and simulations. Home CI passed.
+[Review](stages/Review.md) | 20 | Reviewed owner UI changes across 14 files. Kept the new graph layout, zoom, navigation glide, themes and cleanup. Restored per-page Trylabs titles and document navigation.
 [Document](stages/Document.md) | 1 | Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
 [Ship](stages/Ship.md) | 15 | Published Trylabs 0.3.1 and verified all 333 public source files against the tag.
 [Automate](stages/Automate.md) | 4 | The clean Windows archive passed all 80 tests and all 50 Edge replays. GitHub Linux validation, browser journeys and archive installation also passed for fa4de4e.
@@ -20,13 +20,13 @@ The [scientific team](../docs/team/README.md) adds native Blood orchestration, S
 Stage counts include task openings and checkpoints. The event log is a partial record of visible activity. Exact per-message telemetry was unavailable. The latest tagged archive contains the authoritative revision and checksums in the companion manifest.
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 92 records
-- effort_reported · unknown · 0 keyed values across 92 records
-- input_tokens · unknown · 0 keyed values across 92 records
-- cached_input_tokens · unknown · 0 keyed values across 92 records
-- output_tokens · unknown · 0 keyed values across 92 records
-- reasoning_tokens · unknown · 0 keyed values across 92 records
-- total_tokens_reported · unknown · 0 keyed values across 92 records
+- model_reported · unknown · 0 keyed values across 95 records
+- effort_reported · unknown · 0 keyed values across 95 records
+- input_tokens · unknown · 0 keyed values across 95 records
+- cached_input_tokens · unknown · 0 keyed values across 95 records
+- output_tokens · unknown · 0 keyed values across 95 records
+- reasoning_tokens · unknown · 0 keyed values across 95 records
+- total_tokens_reported · unknown · 0 keyed values across 95 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -634,6 +634,25 @@ Related revision [1dce583cc](https://github.com/Mithun017/TRY-labs/commit/1dce58
 
 Checkpoint recorded. See associated test events for scope.
 Checkpoint revision [1dce583cc](https://github.com/Mithun017/TRY-labs/commit/1dce583cc962d1253c7aefa015e017274212567d)
+
+### [CHR-029](tasks/CHR-029.md) · Review · [2027-01-02T12:13:58.682752Z](events/63576c9b36e34aaba37ddcadd3744441.json)
+
+Opened against the current architecture and task matrix.
+Checkpoint revision [d1fb83d02](https://github.com/Mithun017/TRY-labs/commit/d1fb83d02fa23b1fb9d03853211da7bf0be20762)
+
+### [CHR-029](tasks/CHR-029.md) · Review · [2027-01-02T12:15:18.841925Z](events/39ef408a7286453bb7b68ea72301470e.json)
+
+Reviewed owner UI changes across 14 files. Kept the new graph layout, zoom, navigation glide, themes and cleanup. Restored per-page Trylabs titles and document navigation.
+TypeScript build and Edge Home, Team and connections journeys.
+All three journeys passed. Inspected the revised graph with a real local run.
+An isolated test server reported a Windows socket reset during navigation. Browser assertions passed.
+Related revision [d1fb83d02](https://github.com/Mithun017/TRY-labs/commit/d1fb83d02fa23b1fb9d03853211da7bf0be20762)
+[Proof](artifacts/owner-graph.png)
+
+### [CHR-029](tasks/CHR-029.md) · Review · [2027-01-02T12:15:19.493907Z](events/6412bc40fc3c40fb8cffd16c8b9b2290.json)
+
+Checkpoint recorded. See associated test events for scope.
+Checkpoint revision [d1fb83d02](https://github.com/Mithun017/TRY-labs/commit/d1fb83d02fa23b1fb9d03853211da7bf0be20762)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.

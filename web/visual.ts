@@ -62,6 +62,22 @@ export function enter(selector: string) {
   });
 }
 
+let leaveHooks: (() => void)[] = [];
+
+export function onLeave(fn: () => void) {
+  leaveHooks.push(fn);
+}
+
+export function flushLeave() {
+  const list = leaveHooks;
+  leaveHooks = [];
+  for (const fn of list) {
+    try {
+      fn();
+    } catch {}
+  }
+}
+
 let toastTimer = 0;
 const pulseTimers = new WeakMap<HTMLElement, number>();
 
@@ -256,13 +272,21 @@ export function waves() {
     attributeFilter: ["data-theme"],
   });
 
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && !reduced && !raf)
+  const onVis = () => {
+    if (!document.hidden && !reduced && !raf && document.body.contains(c))
       raf = requestAnimationFrame(frame);
     else if (document.hidden && raf) {
       cancelAnimationFrame(raf);
       raf = 0;
     }
+  };
+  document.addEventListener("visibilitychange", onVis);
+  onLeave(() => {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    ro.disconnect();
+    mo.disconnect();
+    document.removeEventListener("visibilitychange", onVis);
   });
 }
 

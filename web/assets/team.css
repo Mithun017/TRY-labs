@@ -1,15 +1,24 @@
 #labdesk {
-  width: min(1640px, 96%);
-  margin: 22px auto 42px;
-  --rail: clamp(320px, 28vw, 424px);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  height: calc(100dvh - 68px);
+  display: flex;
+  flex-direction: column;
+  padding: 12px clamp(14px, 2vw, 24px) 14px;
+  gap: 12px;
+  --rail: clamp(360px, 31vw, 470px);
+}
+#labdesk .td-banner {
+  flex-shrink: 0;
 }
 #labdesk h1 {
-  font-size: clamp(26px, 2.4vw, 38px);
-  letter-spacing: -0.045em;
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: -0.04em;
   margin: 0;
 }
 #labdesk h2 {
-  font-size: 23px;
+  font-size: 20px;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
@@ -26,7 +35,7 @@
 #labdesk .picked {
   color: var(--accent);
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 9%, var(--panel));
+  background: color-mix(in srgb, var(--accent) 11%, var(--panel));
 }
 #labdesk :focus-visible {
   outline: 2px solid var(--accent);
@@ -35,23 +44,28 @@
 #labdesk aside,
 #labdesk .td-left {
   min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   background: var(--glass);
-  box-shadow: var(--glass-rim);
-  border: 1px solid var(--line);
-  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
   overflow: hidden;
 }
 .deskbody {
-  margin-top: 18px;
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px;
-  align-items: start;
+  gap: 14px;
+  align-items: stretch;
 }
 #labdesk aside {
   width: var(--rail);
-  max-width: 48vw;
-  min-width: 320px;
+  max-width: 46vw;
+  min-width: 340px;
   resize: horizontal;
   direction: rtl;
 }
@@ -60,38 +74,45 @@
 }
 .td-tools,
 #td-tabs {
-  padding: 14px;
+  padding: 10px 14px;
   border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
 }
 #labdesk #td-tabs {
   gap: 4px;
   justify-content: space-between;
 }
 #labdesk #td-tabs button {
-  padding: 6px 8px;
-  font-size: 12px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  flex: 1 1 auto;
 }
 #td-views {
-  gap: 5px;
+  gap: 6px;
 }
 #td-find {
-  width: 180px;
-  padding: 8px 12px;
+  width: clamp(180px, 16vw, 240px);
+  padding: 7px 12px;
 }
 #td-stage {
   position: relative;
+  flex: 1;
+  min-height: 0;
   overflow: auto;
-  min-height: 300px;
-  height: clamp(335px, 45vh, 620px);
   background-color: var(--ink);
-  background-image: radial-gradient(var(--line-strong) 0.7px, transparent 1px);
+  background-image: radial-gradient(var(--line-strong) 0.8px, transparent 1px);
   background-size: 19px 19px;
   scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--sub) 28%, transparent) transparent;
   padding: 18px;
+}
+:root[data-theme="light"] #td-stage {
+  background-color: #f4f6fa;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.16) 0.9px, transparent 1px);
 }
 .td-legend {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--sub);
   margin-bottom: 12px;
 }
 #td-map {
@@ -99,7 +120,7 @@
   margin: 0 auto;
 }
 #td-map.work {
-  margin-top: clamp(18px, 6vh, 115px);
+  margin-top: clamp(12px, 3vh, 64px);
 }
 #td-map svg {
   overflow: visible;
@@ -149,11 +170,11 @@
   position: absolute;
   z-index: 2;
   font:
-    11px "IBM Plex Mono",
+    12px "IBM Plex Mono",
     monospace;
-  padding: 3px 4px;
-  width: 32px;
-  min-height: 23px;
+  padding: 3px 5px;
+  width: 36px;
+  min-height: 24px;
   border-color: var(--line-strong);
   background: var(--panel);
   color: var(--accent);
@@ -165,10 +186,13 @@
   overflow-wrap: anywhere;
 }
 #td-info {
-  height: clamp(535px, calc(45vh + 285px), 900px);
-  overflow: auto;
-  padding: 20px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 18px 20px;
   scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--sub) 26%, transparent) transparent;
   overflow-wrap: anywhere;
 }
 #td-info p {
@@ -228,28 +252,47 @@
 }
 #td-input {
   position: relative;
-  padding: 12px 16px;
+  flex-shrink: 0;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--line);
   background: var(--panel-matte);
 }
 #td-input textarea {
   width: 100%;
-  background: none;
-  border: none;
+  background: color-mix(in srgb, var(--soft) 55%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 12px;
   resize: vertical;
-  min-height: 64px;
-  font-size: 16px;
-  padding: 9px;
+  min-height: 60px;
+  max-height: 150px;
+  font-size: 14.5px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+:root[data-theme="light"] #td-input textarea {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.16);
+}
+#td-input .toolbar {
+  gap: 8px;
 }
 #td-input .row {
   gap: 5px;
 }
+#td-input .row button {
+  font-size: 12px;
+  padding: 6px 9px;
+  min-height: 32px;
+}
 #td-input #compile {
-  min-width: 105px;
+  min-width: 96px;
 }
 #td-time:not(:empty) {
-  padding: 10px 18px;
+  flex-shrink: 0;
+  padding: 10px 16px;
   font-size: 12px;
-  border-block: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  background: var(--panel-matte);
 }
 #td-scrub {
   width: 100%;
@@ -263,18 +306,28 @@
 }
 #labdesk .td-steps button {
   flex: 0 0 auto;
-  font-size: 11px;
+  font-size: 11.5px;
   white-space: nowrap;
-  padding: 3px 7px;
-  min-height: 25px;
+  padding: 3px 8px;
+  min-height: 26px;
 }
 .td-empty {
   padding: 40px 10px;
   text-align: center;
 }
 @media (max-width: 1050px) {
+  #labdesk {
+    height: auto;
+    width: 96%;
+    margin: 16px auto 32px;
+    padding: 0;
+  }
   #labdesk .deskbody {
     grid-template-columns: 100%;
+  }
+  #labdesk aside,
+  #labdesk .td-left {
+    height: auto;
   }
   #labdesk aside {
     width: 100%;
@@ -287,7 +340,8 @@
     max-height: 560px;
   }
   #td-stage {
-    height: 335px;
+    height: 360px;
+    min-height: 320px;
   }
 }
 @media (max-width: 650px) {

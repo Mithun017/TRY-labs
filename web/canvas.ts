@@ -8,6 +8,7 @@ import {
   modal,
   on,
   render,
+  navigate,
   download,
   table,
   saveDraft,
@@ -18,7 +19,7 @@ import {
   type Run,
 } from "./main.js";
 import { scene, playback, sweepMap } from "./scenes.js";
-import { glyph, kind, enter, confirmToast } from "./visual.js";
+import { glyph, kind, enter, confirmToast, onLeave } from "./visual.js";
 import type { components } from "./api";
 type Params = Record<string, number | string>;
 type Block = Required<components["schemas"]["Node"]>;
@@ -143,11 +144,14 @@ export async function loadCanvas(models: Model[]) {
     viewport.style.backgroundSize = 22 * scale + "px " + 22 * scale + "px";
   }
   function fit() {
-    const l = Math.min(...graph.nodes.map((n) => n.x)),
-      r = Math.max(...graph.nodes.map((n) => n.x + 244)),
-      t = Math.min(...graph.nodes.map((n) => n.y)),
+    if (!document.body.contains(viewport)) return;
+    const nodes = graph.nodes.filter((n) => $("node-" + n.id));
+    if (!nodes.length) return;
+    const l = Math.min(...nodes.map((n) => n.x)),
+      r = Math.max(...nodes.map((n) => n.x + 244)),
+      t = Math.min(...nodes.map((n) => n.y)),
       b = Math.max(
-        ...graph.nodes.map((n) => n.y + $("node-" + n.id).offsetHeight),
+        ...nodes.map((n) => n.y + $("node-" + n.id).offsetHeight),
       );
     scale = Math.max(
       0.25,
@@ -627,15 +631,19 @@ export async function loadCanvas(models: Model[]) {
       "run",
     );
   });
-  document.addEventListener("keydown", (e) => {
+  const onKey = (e: KeyboardEvent) => {
     if (e.key === "Escape") {
       pending = null;
       rebuild();
     }
-  });
+  };
+  document.addEventListener("keydown", onKey);
+  onLeave(() => document.removeEventListener("keydown", onKey));
   rebuild();
   fit();
-  new ResizeObserver(fit).observe(viewport);
+  const ro = new ResizeObserver(fit);
+  ro.observe(viewport);
+  onLeave(() => ro.disconnect());
   enter(".palette,.inspector");
 }
 
@@ -741,7 +749,7 @@ export function results(
   $("notes").oninput = () => localStorage.setItem(key, value("notes").value);
   on("edit", () => {
     saveDraft(s);
-    location.assign("/canvas?parent=" + r.id);
+    void navigate("/canvas?parent=" + r.id);
   });
   on("again", () =>
     submit("runs", { spec: s, name: r.name, parent: r.id }, "again"),

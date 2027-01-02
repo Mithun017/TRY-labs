@@ -1,5 +1,5 @@
 import { worksheet, frame as videoFrame, validateImage } from "./worksheet.js";
-import { confirmToast, glyph } from "./visual.js";
+import { confirmToast, glyph, onLeave } from "./visual.js";
 import type { components } from "./api";
 type Source = components["schemas"]["Source"];
 type WorkerOCR = {
@@ -290,7 +290,10 @@ export function connect(
     voice.textContent = "Voice";
     meter.hidden = cancel.hidden = true;
   }
-  window.addEventListener("pagehide", () => stop(true));
+  onLeave(() => {
+    document.onpaste = null;
+    stop(true);
+  });
   cancel.onclick = () => stop(true);
   voice.onclick = async () => {
     if (rec) {

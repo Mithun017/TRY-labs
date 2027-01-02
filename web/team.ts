@@ -11,7 +11,7 @@ import {
   modal,
 } from "./main.js";
 import { connect } from "./media.js";
-import { glyph } from "./visual.js";
+import { glyph, enter, confirmToast, onLeave } from "./visual.js";
 import { type Graph, type Model, makeGraph } from "./canvas.js";
 import type { components } from "./api";
 type Member = {
@@ -113,18 +113,21 @@ export async function desk(models: Model[]) {
   const sources: components["schemas"]["Source"][] = [];
   render(
     `<section id="labdesk">
- <div class="toolbar"><div class="row"><h1>Experiment desk</h1><a href="/knowledge" class="textlink">Knowledge graph →</a></div><div class="row" id="live"></div></div>
+ <div class="toolbar td-banner"><div class="row"><h1>Experiment desk</h1><a href="/knowledge" class="textlink">Knowledge graph →</a></div><div class="row" id="live"></div></div>
  <div class="deskbody">
  <div class="td-left">
  <div class="toolbar td-tools"><div class="row" id="td-views"></div><input type="search" id="td-find" placeholder="Find a specialist" aria-label="Find a specialist"></div>
  <div class="td-stage" tabindex="0" aria-label="Team map" id="td-stage"></div>
  <div id="td-time"></div>
+ </div>
+ <aside>
+ <div class="row" id="td-tabs"></div>
+ <div id="td-info"></div>
  <div id="td-input">
  <textarea id="question" maxlength="1800" rows="2" aria-label="Investigation" placeholder="Ask your team a question or type / for commands"></textarea>
  <div id="chips" class="row"></div><div class="toolbar"><div class="row"><button id="attach">${glyph("attach")} Attach</button><button id="voice" title="Dictate">${glyph("voice")} Voice</button><button id="capture" title="Take photo" aria-label="Camera">Camera</button><button id="use-draft">Canvas draft</button></div><button id="compile" class="primary" data-idle="Run team">Run team</button></div>
  <input id="files" type="file" hidden multiple accept=".png,.jpg,.jpeg,.pdf,.json,.txt,.csv,audio/*,video/mp4,video/webm"><input id="photo" type="file" hidden capture="environment" accept="image/*"></div>
- </div>
- <aside><div class="row" id="td-tabs"></div><div id="td-info"></div></aside>
+ </aside>
  </div></section>`,
     "team",
   );
@@ -510,8 +513,16 @@ export async function desk(models: Model[]) {
     }
     if (op === "pause") return send("pause");
     if (op === "clarify") return send("clarify", { body: "confirmed" });
-    if (op === "budget") return send("budget", { index: +val("td-budget") });
-    if (op === "transfer") return send("transfer", { member: focus });
+    if (op === "budget") {
+      await send("budget", { index: +val("td-budget") });
+      confirmToast("Order limit updated");
+      return;
+    }
+    if (op === "transfer") {
+      await send("transfer", { member: focus });
+      confirmToast("Director updated");
+      return;
+    }
     if (op === "member") {
       focus = i;
       side = "details";
@@ -539,20 +550,29 @@ export async function desk(models: Model[]) {
       const old = { member: focus, boss: m.parent };
       await send("reparent", { member: focus, boss: +val("td-parent") });
       undo = old;
+      confirmToast("Reporting updated");
     }
     if (op === "undo" && undo) {
       await send("reparent", undo);
       undo = null;
+      confirmToast("Change undone");
     }
     if (op === "fold" || op === "grant") return send(op, { member: focus });
-    if (op === "propose") return send(op, { body: val("td-note") });
-    if (op === "approve" || op === "reject")
-      return send(op, { digest: s.digest });
+    if (op === "propose") {
+      await send(op, { body: val("td-note") });
+      confirmToast("Observation proposed");
+      return;
+    }
+    if (op === "approve" || op === "reject") {
+      await send(op, { digest: s.digest });
+      confirmToast(op === "approve" ? "Observation approved" : "Proposal rejected");
+      return;
+    }
     if (op === "area" || op === "volume")
       return send(op, { source_revision: s.rev });
     if (["cancel", "retry", "review"].includes(op)) return send(op);
-    if (op === "export")
-      return download(
+    if (op === "export") {
+      download(
         "Trylabs-run-" + s.run + ".json",
         JSON.stringify(
           {
@@ -563,6 +583,9 @@ export async function desk(models: Model[]) {
           2,
         ),
       );
+      confirmToast("Team report exported");
+      return;
+    }
     if (op === "forkArea" || op === "forkVolume") {
       const source_revision = at;
       await load();
@@ -616,6 +639,10 @@ export async function desk(models: Model[]) {
     error,
   );
   if (s.status === "completed") side = "results";
+  onLeave(() => {
+    ticket++;
+  });
   draw();
+  enter("#labdesk .deskbody > *");
   if (s.intent) await load();
 }

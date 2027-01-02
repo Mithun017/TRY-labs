@@ -17,3 +17,4 @@ CHR-025 checks the Team release from a clean archive and records publication and
 CHR-026 adds Home before Workspace per ADR 010. Check one-time question transfer, local compilation, edit and run, direct navigation and reduced motion. No database migration. See evidence-pack/tasks/CHR-026.md.
 CHR-027 implements ADR 011. Exercise fallback, per-owner privacy, usage reporting, graph history and mobile controls before CHR-028.
 CHR-028 verifies the Home, connections and graph release from a clean archive, including persistence, CI and published files.
+CHR-029 reviews owner changes to navigation, typography, layout, graph routing and cleanup. Preserve server documents, title identity and keyboard access.

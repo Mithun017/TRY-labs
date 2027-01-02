@@ -1,7 +1,15 @@
 import { topology } from "./scenes.js";
 import { connect } from "./media.js";
 import { arrow, repeats, icon } from "./art.js";
-import { glyph, kind, enter, waves, specimen, confirmToast } from "./visual.js";
+import {
+  glyph,
+  kind,
+  enter,
+  waves,
+  specimen,
+  confirmToast,
+  flushLeave,
+} from "./visual.js";
 import {
   makeGraph,
   loadCanvas,
@@ -118,13 +126,62 @@ function modal(html: string) {
   article.innerHTML = html;
   dialog.showModal();
 }
+let animateIncoming = false;
+
+function syncNavGlide(active: string, animateFromPrev = false) {
+  const nav = document.querySelector<HTMLElement>("header nav");
+  const glide = document.getElementById("nav-glide");
+  if (!nav || !glide) return;
+  const target = active ? document.getElementById(active) : null;
+  if (!target || !nav.contains(target)) {
+    glide.style.opacity = "0";
+    return;
+  }
+  const navRect = nav.getBoundingClientRect();
+  const rect = target.getBoundingClientRect();
+  if (!rect.width) return;
+  const x = rect.left - navRect.left;
+  const y = rect.top - navRect.top;
+  if (animateFromPrev) {
+    try {
+      const rawPrev = sessionStorage.getItem("trylabs.navPrev");
+      sessionStorage.removeItem("trylabs.navPrev");
+      if (rawPrev) {
+        const p = JSON.parse(rawPrev) as {
+          x: number;
+          y: number;
+          w: number;
+          h: number;
+          ts: number;
+        };
+        if (Date.now() - p.ts < 3000 && p.w > 0) {
+          glide.style.transition = "none";
+          glide.style.opacity = "1";
+          glide.style.width = p.w + "px";
+          glide.style.height = p.h + "px";
+          glide.style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`;
+          void glide.offsetWidth;
+          glide.style.transition = "";
+        }
+      }
+    } catch {}
+  }
+  glide.style.opacity = "1";
+  glide.style.width = rect.width + "px";
+  glide.style.height = rect.height + "px";
+  glide.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+}
+
 function render(html: string, active = "") {
   stop();
   stop = () => {};
+  flushLeave();
   generation++;
   dialog.close();
+  main.getAnimations().forEach((a) => a.cancel());
+  if (active) document.body.dataset.page = active;
   main.innerHTML = html;
-  main.focus();
+  main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
   for (const k of [
     "library",
@@ -136,6 +193,20 @@ function render(html: string, active = "") {
     "team",
   ])
     $(k).classList.toggle("active", k === active);
+  syncNavGlide(active, false);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  main.style.opacity = "";
+  if (animateIncoming && !reduced) {
+    main
+      .animate(
+        [
+          { opacity: 0, transform: "translateY(5px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 240, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+      )
+      .finished.catch(() => {});
+  }
 }
 async function api<T>(
   path: string,
@@ -167,7 +238,20 @@ async function refresh() {
   entries = await api<Entry[]>("runs");
 }
 async function workspace() {
-  await refresh();
+  sources = [];
+  await Promise.all([
+    refresh(),
+    api<{ keys: { state: string }[] }>("connections")
+      .then(({ keys }) => {
+        connectionCount = keys.length;
+        $("provider-count").textContent = keys.length
+          ? "Local + " +
+            keys.filter((k) => k.state === "Available").length +
+            " API keys"
+          : "Local engine";
+      })
+      .catch(() => {}),
+  ]);
   const labCards = [
     ["Mathematics", "math", "Explore functions and roots", "quadratic"],
     ["Chemistry", "chem", "Mix solutions and gases", "dilution"],
@@ -314,7 +398,7 @@ async function workspace() {
   on("request", request);
   on("compile", async () => {
     if (!q.value.trim() && !sources.length) {
-      location.assign("/canvas");
+      await navigate("/canvas");
       return;
     }
     if (
@@ -336,7 +420,7 @@ async function workspace() {
         n.values.volume = 2 * Number(n.values.volume);
         spec.question = q.value;
         saveDraft(await api<Graph>("validate", spec));
-        location.assign("/canvas?parent=" + entry.id);
+        await navigate("/canvas?parent=" + entry.id);
         return;
       }
       throw Error("Run a gas experiment before doubling its volume.");
@@ -386,7 +470,7 @@ async function workspace() {
   );
   if ($("resume"))
     on("resume", () => review(JSON.parse(localStorage.getItem(draft)!)));
-  on("all", () => location.assign("/library"));
+  on("all", () => navigate("/library"));
   list(entries.filter((e) => !e.archived).slice(0, 3), false);
   if (incoming) {
     panel.hidden = false;
@@ -516,6 +600,7 @@ async function library() {
   $("search").oninput = draw;
   $("filter").onchange = draw;
   draw();
+  enter("#list .item");
 }
 const field = (key: string, label: string, value: unknown, type = "number") =>
   "<label>" +
@@ -545,7 +630,7 @@ async function review(s: Spec) {
   if (!engine(s) || s.schema_version !== "1.0") throw Error("Unsupported CES");
   const clean = await api<Spec>("validate", s);
   saveDraft(clean);
-  location.assign(s.domain === "lab.graph" ? "/canvas" : "/review");
+  await navigate(s.domain === "lab.graph" ? "/canvas" : "/review");
 }
 function renderReview(s: Spec) {
   const m = engine(s);
@@ -795,6 +880,7 @@ function renderReview(s: Spec) {
     saveDraft(s);
     await submit("runs", { spec: s, name: value("name").value }, "run");
   });
+  enter(".wrap > .toolbar, .wrap > .grid > *");
 }
 async function submit(path: string, data: object, id: string) {
   const el = $<HTMLButtonElement>(id);
@@ -811,7 +897,7 @@ async function submit(path: string, data: object, id: string) {
   }
 }
 function watch(id: string) {
-  location.assign("/studio/" + encodeURIComponent(id));
+  return navigate("/studio/" + encodeURIComponent(id));
 }
 async function loadStudio(id: string) {
   render(
@@ -1339,8 +1425,9 @@ async function settings() {
     localStorage.removeItem(previousDraft);
     localStorage.removeItem("question");
     sources = [];
-    location.assign("/workspace");
+    void navigate("/workspace");
   });
+  enter("#connections, .wrap > .grid > *");
   on("opaque", () => {
     const solid = document.body.classList.toggle("opaque");
     localStorage.setItem("opaque", String(solid));
@@ -1369,6 +1456,27 @@ for (const k of [
   "settings",
 ])
   $(k).insertAdjacentHTML("afterbegin", glyph(k));
+const navEl = document.querySelector<HTMLElement>("header nav");
+if (navEl) {
+  const initialPage = document.body.dataset.page || "";
+  if (
+    [
+      "home",
+      "workspace",
+      "canvas",
+      "team",
+      "knowledge",
+      "library",
+    ].includes(initialPage)
+  ) {
+    $(initialPage).classList.add("active");
+    syncNavGlide(initialPage, true);
+  }
+  new ResizeObserver(() => {
+    const active = navEl.querySelector<HTMLElement>("a.active");
+    if (active) syncNavGlide(active.id, false);
+  }).observe(navEl);
+}
 themeLabel();
 document.body.classList.toggle(
   "opaque",
@@ -1388,7 +1496,10 @@ function applyTheme() {
 }
 on("theme", () => {
   const doc = document as Document & {
-    startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    startViewTransition?: (cb: () => void) => {
+      ready: Promise<void>;
+      finished: Promise<void>;
+    };
   };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!doc.startViewTransition || reduced) {
@@ -1402,10 +1513,12 @@ on("theme", () => {
     Math.max(x, innerWidth - x),
     Math.max(y, innerHeight - y),
   );
+  const root = document.documentElement;
+  root.classList.add("theme-ripple");
   const transition = doc.startViewTransition(applyTheme);
   transition.ready
     .then(() => {
-      document.documentElement.animate(
+      root.animate(
         {
           clipPath: [
             `circle(0px at ${x}px ${y}px)`,
@@ -1420,57 +1533,150 @@ on("theme", () => {
       );
     })
     .catch(() => {});
-});
-window.addEventListener("pagehide", () => stop());
-let connectionCount = 0;
-async function boot() {
-  const status = api<{ keys: { state: string }[] }>("connections")
-    .then(({ keys }) => {
-      connectionCount = keys.length;
-      if (keys.length)
-        $("provider-count").textContent =
-          "Local + " +
-          keys.filter((k) => k.state === "Available").length +
-          " API keys";
-    })
+  transition.finished
+    .finally(() => root.classList.remove("theme-ripple"))
     .catch(() => {});
+});
+window.addEventListener("pagehide", () => {
+  stop();
+  flushLeave();
+});
+let connectionCount = 0;
+let bootReady: Promise<void> | undefined;
 
-  [engines, catalog] = await Promise.all([
-    api<Manifest[]>("capabilities"),
-    api<Model[]>("labs"),
-  ]);
-  await status;
-  switch (document.body.dataset.page) {
-    case "knowledge":
-      return (await import("./knowledge.js")).knowledge();
-    case "team":
-      return (await import("./team.js")).desk(catalog);
-    case "canvas":
-      return loadCanvas(catalog);
-    case "home":
-      return (await import("./home.js")).home();
-    case "workspace":
-      return workspace();
-    case "library":
-      return library();
-    case "settings":
-      return settings();
-    case "review": {
-      const v = localStorage.getItem(draft);
-      if (!v) {
-        render(
-          '<section class="wrap"><h1>No draft</h1><a href="/workspace">Create an experiment</a></section>',
-        );
-        return;
-      }
-      const current = JSON.parse(v);
-      if (current.domain === "lab.graph") return location.assign("/canvas");
-      return renderReview(current);
-    }
-    case "studio":
-      return loadStudio(location.pathname.split("/").at(-1)!);
-  }
+function routeInfo(pathname: string): [string, string] {
+  if (pathname === "/") return ["home", "Experiment workspace"];
+  if (pathname === "/workspace") return ["workspace", "Experiment workspace"];
+  if (pathname === "/canvas") return ["canvas", "Experiment canvas"];
+  if (pathname === "/team") return ["team", "Experiment desk"];
+  if (pathname === "/knowledge") return ["knowledge", "Knowledge graph"];
+  if (pathname === "/library") return ["library", "Experiment library"];
+  if (pathname === "/settings") return ["settings", "Settings"];
+  if (pathname === "/review") return ["review", "Review experiment"];
+  if (pathname.startsWith("/studio/")) return ["studio", "Simulation studio"];
+  return ["", "Trylabs"];
 }
+
+function initBoot() {
+  if (!bootReady) {
+    bootReady = (async () => {
+      const status = api<{ keys: { state: string }[] }>("connections")
+        .then(({ keys }) => {
+          connectionCount = keys.length;
+          if (keys.length)
+            $("provider-count").textContent =
+              "Local + " +
+              keys.filter((k) => k.state === "Available").length +
+              " API keys";
+        })
+        .catch(() => {});
+      [engines, catalog] = await Promise.all([
+        api<Manifest[]>("capabilities"),
+        api<Model[]>("labs"),
+      ]);
+      await status;
+    })();
+  }
+  return bootReady;
+}
+
+async function navigate(url: string) {
+  const dest=new URL(url,location.origin);
+  if(dest.origin!==location.origin) return;
+  const previous=navEl?.querySelector("a.active");
+  if (previous && navEl) {
+    const a=previous.getBoundingClientRect(), b=navEl.getBoundingClientRect();
+    try{sessionStorage.setItem("trylabs.navPrev",JSON.stringify({x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height,ts:Date.now()}))}catch{}
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    await main.animate([{opacity:1,transform:"none"},{opacity:0.15,transform:"translateY(-4px)"}],
+      {duration:150,easing:"cubic-bezier(0.22, 1, 0.36, 1)",fill:"forwards"}).finished.catch(()=>{});
+  }
+  location.assign(dest.href);
+}
+window.addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+async function boot(){
+  const page=document.body.dataset.page;
+  animateIncoming=performance.getEntriesByType("navigation").length>0 && !!document.referrer;
+  await initBoot();
+    switch (page) {
+      case "knowledge":
+        await (await import("./knowledge.js")).knowledge();
+        break;
+      case "team":
+        await (await import("./team.js")).desk(catalog);
+        break;
+      case "canvas":
+        await loadCanvas(catalog);
+        break;
+      case "home":
+        await (await import("./home.js")).home();
+        break;
+      case "workspace":
+        await workspace();
+        break;
+      case "library":
+        await library();
+        break;
+      case "settings":
+        await settings();
+        break;
+      case "review": {
+        const v = localStorage.getItem(draft);
+        if (!v) {
+          render(
+            '<section class="wrap"><h1>No draft</h1><a href="/workspace">Create an experiment</a></section>',
+            "",
+          );
+          break;
+        }
+        const current = JSON.parse(v);
+        if (current.domain === "lab.graph") {
+          await navigate("/canvas");
+          return;
+        }
+        renderReview(current);
+        break;
+      }
+      case "studio":
+        await loadStudio(location.pathname.split("/").at(-1)!);
+        break;
+    }
+}
+
+document.addEventListener("click", (e) => {
+  if (
+    e.defaultPrevented ||
+    e.button !== 0 ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.shiftKey ||
+    e.altKey
+  )
+    return;
+  const link = (e.target as Element | null)?.closest<HTMLAnchorElement>(
+    "a[href]",
+  );
+  if (
+    !link ||
+    link.target ||
+    link.hasAttribute("download") ||
+    link.origin !== location.origin
+  )
+    return;
+  if (
+    link.pathname.startsWith("/api/") ||
+    link.pathname.startsWith("/build/") ||
+    link.pathname.startsWith("/static/")
+  )
+    return;
+  if (link.hash || !routeInfo(link.pathname)[0]) return;
+  e.preventDefault();
+  if (link.pathname + link.search === location.pathname + location.search)
+    return;
+  void navigate(link.pathname + link.search);
+});
+
 boot().catch(error);
 
 export {
@@ -1484,6 +1690,7 @@ export {
   modal,
   on,
   render,
+  navigate,
   download,
   table,
   saveDraft,

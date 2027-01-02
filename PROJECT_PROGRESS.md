@@ -51,3 +51,4 @@ CHR-025 · Published Trylabs 0.3.0 and verified the public downloads against the
 CHR-026 · Home explains Trylabs above a bottom composer. Enter opens an editable Workspace outline. The local checkout and launcher now use TRYLABS.
 CHR-027 · Added ordered API fallback, metering and a graph for Team assignments, reviews and simulations. Home CI passed.
 CHR-028 · Published Trylabs 0.3.1 and verified all 333 public source files against the tag.
+CHR-029 · Reviewed owner UI changes across 14 files. Kept the new graph layout, zoom, navigation glide, themes and cleanup. Restored per-page Trylabs titles and document navigation.

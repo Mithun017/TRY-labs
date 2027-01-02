@@ -1,5 +1,5 @@
-import { $, on, render, esc } from "./main.js";
-import { glyph, enter, waves } from "./visual.js";
+import { $, on, render, esc, navigate } from "./main.js";
+import { glyph, enter, waves, onLeave } from "./visual.js";
 
 const ideas = [
   [
@@ -105,22 +105,14 @@ export function home() {
       return;
     }
     go.disabled = true;
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const leave = $("main").animate(
-        [
-          { opacity: 1, transform: "none" },
-          { opacity: 0.18, transform: "translateY(-12px) scale(.995)" },
-        ],
-        { duration: 190, easing: "ease-in", fill: "forwards" },
-      );
-      await leave.finished.catch(() => {});
-    }
-    location.assign("/workspace");
+    await navigate("/workspace");
   };
-  window.addEventListener("pageshow", () => {
+  const onShow = () => {
     go.disabled = false;
     $("main")
       .getAnimations()
       .forEach((a) => a.cancel());
-  });
+  };
+  window.addEventListener("pageshow", onShow);
+  onLeave(() => window.removeEventListener("pageshow", onShow));
 }
