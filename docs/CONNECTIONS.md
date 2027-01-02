@@ -1,0 +1,19 @@
+# Connections and knowledge graph
+
+In [Settings](http://127.0.0.1:8719/settings), select a provider, copy an exact chat model ID from your provider account and paste the corresponding key. Choose an optional local request cap. Add up to eight keys, including multiple keys for the same provider. Use **Test key** for a single billable sample question. **Make primary** moves a key to the front. **Pause**, **Resume** and **Remove** affect future requests. Removing a key here does not revoke it with its provider.
+
+In [Workspace](http://127.0.0.1:8719/workspace), choose **Refine with AI** to preview the outgoing text and fallback list. Approving sends the question and fixed rewriting instructions. A failed request can send the same text to multiple companies. Each attempt can incur charges. Files, graph data, history and the other credentials stay out of the request. Check the reply before applying it and select Build canvas to recompile. A normal Enter on Home always uses the local compiler. Simulations and Blood decisions remain local. Operator-supplied NVIDIA settings keep their own confirmation and are separate from this key list.
+
+## Usage and fallback
+
+- Attempts, successes and metered tokens cover the listed connections in this workspace since they were added. Tests and retries count. Removing a connection removes its counters. The cap stops dispatch at that many attempts. It cannot enforce a provider spending limit.
+- The dashboard shows the last reported request and token allowances if supplied. The [rate limit header format](https://developers.openai.com/api/docs/guides/rate-limits) distinguishes reset windows from billing credit. Limits can be shared across keys. Refresh usage reads the local counters without requesting a paid completion. Use the billing links for account balances.
+- The router skips paused, capped and cooling keys. A quota or rate response (402 or 429) starts a cooldown using numeric Retry-After seconds or 60 seconds. A timeout or server failure starts a shorter cooldown. Authentication failures pause the affected key. Invalid model requests stop for correction. A test never switches keys. If nothing works, the original text is unchanged.
+- The single local API process holds keys in memory by workspace cookie. Restarting it clears them. Remove keys before clearing cookies. Never expose this loopback service to the network. Do not place secrets in question text, model IDs, notes or screenshots. Treat a machine or workspace compromise as requiring key rotation.
+- The adapters use fixed chat completion endpoints. Consult the provider for access and model compatibility. [NVIDIA](https://docs.nvidia.com/nemo/evaluator/nightly/tutorials/walkthrough) · [Grok](https://docs.x.ai/docs/guides/chat) · [Gemini](https://ai.google.dev/gemini-api/docs/openai) · [OpenAI](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) · [Groq](https://console.groq.com/docs/openai) · [DeepSeek](https://api-docs.deepseek.com/). Local tests simulate API responses. No paid account was tested.
+
+## Follow a result
+
+Run Gas and locked piston in Team. In [Graph](http://127.0.0.1:8719/knowledge), choose the latest Team work or a previous run. Select Fit, follow a work order and select the final review node to see recorded measurements and references. Use the hierarchy view to find Chemistry. Select a saved simulation to inspect its model inputs, wires, outcome and events. Refresh to load new progress. Team runs and Library simulations have separate histories. Only recorded relationships appear. This view tracks scientific runs. See GitHub Actions for CI jobs.
+
+See [Settings](../evidence-pack/artifacts/links-settings.png), [mobile fallback order](../evidence-pack/artifacts/links-mobile.png) and [graph](../evidence-pack/artifacts/links-graph.png). All shown keys and experiments are synthetic.

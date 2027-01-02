@@ -130,6 +130,7 @@ function render(html: string, active = "") {
     "library",
     "home",
     "workspace",
+    "knowledge",
     "settings",
     "canvas",
     "team",
@@ -352,6 +353,7 @@ async function workspace() {
     }
   });
   on("attach", () => $("files").click());
+  if (connectionCount) (await import("./connections.js")).assistant(q);
   api<{ nim: boolean }>("providers")
     .then((status) => {
       if (status.nim) {
@@ -1316,7 +1318,7 @@ function playback(r: Run, parent: Run | null, s: Physics) {
 async function settings() {
   const status = await api<{ speech: boolean; nim: boolean }>("providers");
   render(
-    '<div class="wrap"><h1>Settings</h1><div class="grid"><section class="box"><h2>Local workspace</h2><p>Loopback only. The database retains your saved runs on this computer. Use Library to delete them. Clearing the draft removes browser inputs.</p>' +
+    '<div class="wrap"><div class="toolbar"><h1>Settings</h1><a href="/knowledge">Knowledge graph →</a></div><section id="connections"></section><div class="grid"><section class="box"><h2>Local workspace</h2><p>Loopback only. The database retains your saved runs on this computer. Use Library to delete them. Clearing the draft removes browser inputs.</p>' +
       button("clear", "Clear draft") +
       '<h2 class="section">Appearance</h2>' +
       button("opaque", "Toggle transparency") +
@@ -1331,6 +1333,7 @@ async function settings() {
       "</div></div></div>",
     "settings",
   );
+  await (await import("./connections.js")).settingsPanel();
   on("clear", () => {
     localStorage.removeItem(draft);
     localStorage.removeItem(previousDraft);
@@ -1356,7 +1359,15 @@ function themeLabel() {
       ? "Dark mode"
       : "Light mode";
 }
-for (const k of ["home", "workspace", "canvas", "team", "library", "settings"])
+for (const k of [
+  "home",
+  "workspace",
+  "canvas",
+  "team",
+  "knowledge",
+  "library",
+  "settings",
+])
   $(k).insertAdjacentHTML("afterbegin", glyph(k));
 themeLabel();
 document.body.classList.toggle(
@@ -1411,12 +1422,27 @@ on("theme", () => {
     .catch(() => {});
 });
 window.addEventListener("pagehide", () => stop());
+let connectionCount = 0;
 async function boot() {
+  const status = api<{ keys: { state: string }[] }>("connections")
+    .then(({ keys }) => {
+      connectionCount = keys.length;
+      if (keys.length)
+        $("provider-count").textContent =
+          "Local + " +
+          keys.filter((k) => k.state === "Available").length +
+          " API keys";
+    })
+    .catch(() => {});
+
   [engines, catalog] = await Promise.all([
     api<Manifest[]>("capabilities"),
     api<Model[]>("labs"),
   ]);
+  await status;
   switch (document.body.dataset.page) {
+    case "knowledge":
+      return (await import("./knowledge.js")).knowledge();
     case "team":
       return (await import("./team.js")).desk(catalog);
     case "canvas":

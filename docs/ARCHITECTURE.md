@@ -34,3 +34,4 @@ A1 serves owner-supplied local WOFF2 fonts. A5 keeps the limits of 16 registered
 [ADR 008](adr/008-trylabs.md) sets the current identity for A1 and A12. A10 storage, the public GitHub URL and all simulation contracts are unchanged. Historical provenance remains available in the source events.
 Revision 7 adds A1 Team, A2 private command transport, A7 native Blood decisions and A10 additive journals. See ADR 009 and [the five team diagrams](architecture/team-review.md).
 Revision 8 separates the Home entry and Workspace builder in A1 and A2 per [ADR 010](adr/010-home.md). No persistence, formulation or worker changes.
+Revision 9 adds optional A11 routing via A2 and a read-only A1 graph of Team and run records per [ADR 011](adr/011-connections.md). Secrets and counters live in one API process.

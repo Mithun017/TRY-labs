@@ -80,7 +80,7 @@ type Entry = {
   question: string;
   reason: string;
 };
-type Data = { health: string; snapshot: Snapshot; events: Entry[] };
+export type Data = { health: string; snapshot: Snapshot; events: Entry[] };
 const unit = ["Pa", "Pa", "K", "N", "N", "%"];
 const measurement = [
   "Initial pressure",
@@ -113,7 +113,7 @@ export async function desk(models: Model[]) {
   const sources: components["schemas"]["Source"][] = [];
   render(
     `<section id="labdesk">
- <div class="toolbar"><h1>Experiment desk</h1><div class="row" id="live"></div></div>
+ <div class="toolbar"><div class="row"><h1>Experiment desk</h1><a href="/knowledge" class="textlink">Knowledge graph →</a></div><div class="row" id="live"></div></div>
  <div class="deskbody">
  <div class="td-left">
  <div class="toolbar td-tools"><div class="row" id="td-views"></div><input type="search" id="td-find" placeholder="Find a specialist" aria-label="Find a specialist"></div>

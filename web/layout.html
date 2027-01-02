@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="/static/labs.css" />
     <link rel="stylesheet" href="/static/team.css" />
     <link rel="stylesheet" href="/static/home.css" />
+    <link rel="stylesheet" href="/static/connections.css" />
     <link rel="icon" href="/static/mark.svg" />
     <script defer src="/build/motion.js"></script>
     <script type="module" src="/build/main.js"></script>
@@ -33,11 +34,12 @@
         ><a id="workspace" href="/workspace">Workspace</a
         ><a id="canvas" href="/canvas">Canvas</a
         ><a id="team" href="/team">Team</a
+        ><a id="knowledge" href="/knowledge" title="Knowledge graph">Graph</a
         ><a id="library" href="/library">Library</a>
       </nav>
       <div class="row header-actions">
-        <small class="local" title="Loopback CPU simulation engine"
-          ><i></i>Local engine</small
+        <a class="local" id="provider-link" href="/settings" title="Manage API connections"
+          ><i></i><span id="provider-count">Local engine</span></a
         ><button id="theme" type="button" title="Switch theme">Theme</button
         ><a
           id="settings"

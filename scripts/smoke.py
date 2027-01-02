@@ -31,6 +31,7 @@ def main():
             "/",
             "/workspace",
             "/team",
+            "/knowledge",
             "/canvas",
             "/build/pdf.min.mjs",
             "/library",

@@ -59,6 +59,7 @@ def test_trylabs_identity(client):
         "/",
         "/workspace",
         "/team",
+        "/knowledge",
         "/canvas",
         "/library",
         "/review",

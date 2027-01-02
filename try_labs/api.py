@@ -13,7 +13,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import Field
 
-from try_labs import providers, store
+from try_labs import connections, providers, store
 from try_labs.agents import desk
 from try_labs.contracts import Strict
 from try_labs.graph import Graph, models
@@ -35,6 +35,7 @@ async def life(app):
 
 app = FastAPI(lifespan=life, version="1.1.0", title="Trylabs", docs_url=None, redoc_url=None)
 app.include_router(desk.router)
+app.include_router(connections.router)
 base = "/api/v1"
 
 
@@ -54,6 +55,8 @@ def problem(status, message, field=None):
 
 @app.exception_handler(RequestValidationError)
 async def invalid(req, exc):
+    if req.url.path.startswith("/api/v1/connections"):
+        return problem(422, "Check connection details and inputs.")
     err = exc.errors()[0]
     return problem(422, err["msg"], ".".join(map(str, err["loc"])))
 
@@ -316,6 +319,11 @@ def review_page():
 @app.get("/library", include_in_schema=False)
 def library_page():
     return document("library", "Experiment library")
+
+
+@app.get("/knowledge", include_in_schema=False)
+def knowledge_page():
+    return document("knowledge", "Knowledge graph")
 
 
 @app.get("/settings", include_in_schema=False)

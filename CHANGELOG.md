@@ -41,3 +41,4 @@
 - CHR-024 · Shipped the local Team interface for review with dependency inspection, replay, comparisons, scoped notebook edits and a measured native workflow.
 - CHR-025 · Published Trylabs 0.3.0 and verified the public downloads against the tested archive. Preserved all six digests and Team revision 22 across restart.
 - CHR-026 · Home explains Trylabs above a bottom composer. Enter opens an editable Workspace outline. The local checkout and launcher now use TRYLABS.
+- CHR-027 · Added ordered API fallback, metering and a graph for Team assignments, reviews and simulations. Home CI passed.

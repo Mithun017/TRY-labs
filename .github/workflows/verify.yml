@@ -50,6 +50,7 @@ jobs:
           uv run python -m scripts.e2e
           uv run python -m scripts.team_browser
           uv run python -m scripts.home_browser
+          uv run python -m scripts.connections_browser
       - name: Verify release archive
         if: github.event_name != 'pull_request'
         run: |

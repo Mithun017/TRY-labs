@@ -5,6 +5,8 @@ declare const Motion: {
 const paths: Record<string, string> = {
   home: "M3 10 12 2l9 8v11h-6v-7H9v7H3z",
   workspace: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  knowledge:
+    "M7 8 11 5M13 5l5 10M6 10l2 8M10 19l8-2M6 6a2 2 0 1 0 .01 0M12 1a2 2 0 1 0 .01 0M19 14a2 2 0 1 0 .01 0M8 17a2 2 0 1 0 .01 0",
   canvas: "M3 3h6v6H3zM15 15h6v6h-6zM9 6h5q4 0 4 4v5M9 6h2M6 9v5q0 4 4 4h5",
   team: "M12 8a3 3 0 1 0 0-6 3 3 0 1 0 0 6M12 8v5M5 17v-4h14v4M2 17h6v5H2zM16 17h6v5h-6z",
   library: "M4 4v16M9 4v16M14 5l5 15",
@@ -255,7 +257,8 @@ export function waves() {
   });
 
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && !reduced && !raf) raf = requestAnimationFrame(frame);
+    if (!document.hidden && !reduced && !raf)
+      raf = requestAnimationFrame(frame);
     else if (document.hidden && raf) {
       cancelAnimationFrame(raf);
       raf = 0;
@@ -276,7 +279,8 @@ export function specimen(type: string) {
         const u = i / 12,
           v = j / 10;
         const px = 98 + 40 * (u - v * 0.72);
-        const py = 68 + 18 * (u + v) - 24 * Math.sin(u * 2.3) * Math.cos(v * 2.1);
+        const py =
+          68 + 18 * (u + v) - 24 * Math.sin(u * 2.3) * Math.cos(v * 2.1);
         path += (i === -12 ? "M" : "L") + px.toFixed(1) + "," + py.toFixed(1);
       }
       const alpha = (0.18 + 0.42 * (1 - Math.abs(j) / 11)).toFixed(2);

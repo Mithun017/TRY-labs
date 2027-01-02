@@ -15,3 +15,5 @@
 - [CHR-024](../events/29e1dfddb9b54bfcaced49ca48740b6f.json) Checkpoint recorded. See associated test events for scope.
 - [CHR-026](../events/2615f53d7d4445378a7b4aab326cd094.json) Home explains Trylabs above a bottom composer. Enter opens an editable Workspace outline. The local checkout and launcher now use TRYLABS.
 - [CHR-026](../events/dde102c61a254655bf0ee4a6fc29cb45.json) Checkpoint recorded. See associated test events for scope.
+- [CHR-027](../events/8c88394f6ba34caea8db969e435386be.json) Added ordered API fallback, metering and a graph for Team assignments, reviews and simulations. Home CI passed.
+- [CHR-027](../events/9ffe0e0e4bb546ea9032894ea3281f93.json) Checkpoint recorded. See associated test events for scope.

@@ -10,6 +10,12 @@ Open [Home](http://127.0.0.1:8719/) and type a question or choose **Heat a gas**
 
 [![Home with a sample question and pressure comparison](evidence-pack/artifacts/entry-home.png)](evidence-pack/artifacts/entry-home.png)
 
+## Connections and knowledge graph
+
+[Settings](http://127.0.0.1:8719/settings) supports optional NVIDIA, Grok, Gemini, OpenAI, Groq and DeepSeek text assistance. Add keys in priority order and use **Refine with AI** in Workspace. Keys and usage counters clear on server restart. See the [fallback and usage guide](docs/CONNECTIONS.md).
+
+Open [Graph](http://127.0.0.1:8719/knowledge) to trace agents, work orders, references and saved simulations. Pick a node to inspect the results.
+
 ## Scientific team
 
 Select **Team** to open the [Experiment desk](http://127.0.0.1:8719/team). Try **Gas and locked piston** to inspect the pressure passed to Physics, fork an input, check references and replay a saved revision. The Blood engine runs locally with Docker. [Three-minute walkthrough and setup](docs/team/README.md) · [Measurements](docs/team/benchmarks.md) · [Protocol](docs/team/protocol.md).
@@ -55,7 +61,7 @@ Open http://127.0.0.1:8719/workspace and choose Inclined plane → Run simulatio
 Run npm run lint, uv run pytest, uv run ruff check try_labs scripts tests and uv run python -m scripts.e2e. Check the entry flow with `uv run python -m scripts.home_browser`. Edge on Windows or Playwright Chromium on Linux (uv run playwright install chromium). Evidence uses python -m scripts.evidence verify.
 [Architecture](docs/ARCHITECTURE.md) · [Build brief](docs/BUILD_BRIEF.txt) · [Evidence](evidence-pack/CODEX_EVIDENCE_PACK.md) · [Model](docs/CONTRACT.md)
 ## Multi-page UI
-Use the theme switch in the header. Home, Workspace, Canvas, Team, Review, Studio, Library and Settings each load a separate document. Bookmark a studio URL in the same workspace.
+Use the theme switch in the header. Home, Workspace, Canvas, Team, Graph, Review, Studio, Library and Settings each load a separate document. Bookmark a studio URL in the same workspace.
 [OCR, speech, optional NVIDIA and memory models](docs/MEDIA.md)
 ## Distribution
 See [release and Compose instructions](docs/RELEASE.md), [walkthrough](docs/DEMO.md), [plugin and API guide](docs/PLUGINS.md), [cloud model](docs/CLOUD.md), [routing](docs/ROUTES.md), [operations](docs/OPERATIONS.md) and [performance](docs/PERFORMANCE.md).

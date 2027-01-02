@@ -1,0 +1,7 @@
+# 011 · Optional text connections and experiment graph
+
+Baseline 01aa249. Keep Home and the compiler local. A1 Settings offers optional text assistance with an ordered list of user keys. A2 checks workspace ownership. A11 uses fixed HTTPS destinations and a password field. Keep credentials only in process memory, scoped to the local workspace. No echo, logging, database, exported secrets, user URLs, redirects or provider error bodies. No secrets in prompts. A restart clears entered keys and counters. The existing operator-configured NVIDIA adapter remains available separately.
+
+The browser confirms the question and destinations before a hosted request. Do not pass files, history or Team data. Try eligible keys in priority order for retryable service, authentication or quota failures. Reserve each attempt under a lock. Skip paused entries and exhausted local caps. Surface actual reported tokens and rate windows separately from local request totals. Never infer billing balance. Changes to the list invalidate pending confirmations. Preserve original questions on failure. Constrain replies to editable suggestions. Solvers and Blood remain local.
+
+Read existing owner-scoped Team snapshots and Library records for a read-only knowledge graph. Show recorded dependencies, agents and verification, keep independent runs distinct. Do not infer unrecorded links. Revert via client and service rollback. No storage or worker changes.
