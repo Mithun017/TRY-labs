@@ -12,3 +12,6 @@
 - [CHR-025](../events/bffd932de3f042bd8f37e9c30d6852d4.json) Opened against the current architecture and task matrix.
 - [CHR-025](../events/f0a8550391db42099d0a27f5bd4ba96b.json) Published Trylabs 0.3.0 and verified the public downloads against the tested archive. Preserved all six digests and Team revision 22 across restart.
 - [CHR-025](../events/ae393b6a7b3a4f778976f0519c245b4d.json) Checkpoint recorded. See associated test events for scope.
+- [CHR-028](../events/9a575a844eb14da1b6bcfc26397a1186.json) Opened against the current architecture and task matrix.
+- [CHR-028](../events/9598ceaf3287408a91c1ec72d95988f4.json) Published Trylabs 0.3.1 and verified all 333 public source files against the tag.
+- [CHR-028](../events/2f9d36b4970f4db09daba1074f96a7ba.json) Checkpoint recorded. See associated test events for scope.

@@ -1,5 +1,10 @@
 # Trylabs verification map
 
+## Home, API connections and knowledge graph · 0.3.1
+Published [v0.3.1](https://github.com/Mithun017/TRY-labs/releases/tag/v0.3.1) from [1dce583](https://github.com/Mithun017/TRY-labs/commit/1dce583cc962d1253c7aefa015e017274212567d). [Main](https://github.com/Mithun017/TRY-labs/actions/runs/53266136480) and [release](https://github.com/Mithun017/TRY-labs/actions/runs/53266235705) passed. Downloaded six assets and verified SHA256SUMS, the inner evidence checksums, revision, version and all 333 Git files. Source ZIP SHA256 is `088bac7ff03a097f26d869f051997e57db8e556029a39f38d4a1cda7602b7423`.
+
+The clean container recovered six digests and Team revision 22 after restart. The existing installation reopened five prior runs. An isolated Edge and FastAPI trial with simulated providers confirmed the 429 cooldown, local cap, rollover to the third provider and counted tokens across two approved rewrites. No paid provider access was exercised. The tag precedes this receipt and subsequent interface work.
+
 ## Team preview 0.3.0
 Published [v0.3.0](https://github.com/Mithun017/TRY-labs/releases/tag/v0.3.0) from [019517d](https://github.com/Mithun017/TRY-labs/commit/019517d7da88f702e4c84adac32e69b017c5cf69). [Main checks](https://github.com/Mithun017/TRY-labs/actions/runs/53228592813) and [tag checks](https://github.com/Mithun017/TRY-labs/actions/runs/53228770514) passed. Verified the public asset checksums and all 301 source files against the Git archive. A clean Docker build on a separate local port exercised six engines and recovered six digests plus the same 22-event Team snapshot after restart. A live export and HTTP races verified ownership, duplicate receipt handling and approval conflicts. The tagged Evidence Pack closes before the post-publication checks. The latest ledger includes the receipt and the new HTTP regression test.
 

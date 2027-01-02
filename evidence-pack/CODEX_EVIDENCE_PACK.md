@@ -1,6 +1,6 @@
 # Trylabs · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/TRY-labs) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2027-01-02T07:26:24.528973Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
+Manual project evidence through 2027-01-02T12:13:48.102416Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
 This reading copy uses Trylabs throughout. Linked source events retain historical names and exact commands.
 Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
@@ -13,20 +13,20 @@ Stage | Recorded actions | Latest summary
 [Test](stages/Test.md) | 15 | Connected Blood roster, work orders, independent checks and notebook consent to the workspace journal and registered solvers.
 [Review](stages/Review.md) | 17 | Added ordered API fallback, metering and a graph for Team assignments, reviews and simulations. Home CI passed.
 [Document](stages/Document.md) | 1 | Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
-[Ship](stages/Ship.md) | 12 | Published Trylabs 0.3.0 and verified the public downloads against the tested archive. Preserved all six digests and Team revision 22 across restart.
+[Ship](stages/Ship.md) | 15 | Published Trylabs 0.3.1 and verified all 333 public source files against the tag.
 [Automate](stages/Automate.md) | 4 | The clean Windows archive passed all 80 tests and all 50 Edge replays. GitHub Linux validation, browser journeys and archive installation also passed for fa4de4e.
 ## Reading the record
 The [scientific team](../docs/team/README.md) adds native Blood orchestration, SI calculations and recorded work orders. See CHR-022 through CHR-025 for scope, tests and limitations. Trylabs supports 50 canvas models across 26 subjects alongside the five original editors. See CHR-013 through CHR-016 and [the registry](../docs/LAB_MATRIX.md). The original and corrected mobile layouts appear in the CHR-003 review. CHR-004 records the OCR correction, CHR-005 reconciles requests and CHR-007 covers recovery. Later branding checks use CHR-011. Historical records retain the original names.
 Stage counts include task openings and checkpoints. The event log is a partial record of visible activity. Exact per-message telemetry was unavailable. The latest tagged archive contains the authoritative revision and checksums in the companion manifest.
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 89 records
-- effort_reported · unknown · 0 keyed values across 89 records
-- input_tokens · unknown · 0 keyed values across 89 records
-- cached_input_tokens · unknown · 0 keyed values across 89 records
-- output_tokens · unknown · 0 keyed values across 89 records
-- reasoning_tokens · unknown · 0 keyed values across 89 records
-- total_tokens_reported · unknown · 0 keyed values across 89 records
+- model_reported · unknown · 0 keyed values across 92 records
+- effort_reported · unknown · 0 keyed values across 92 records
+- input_tokens · unknown · 0 keyed values across 92 records
+- cached_input_tokens · unknown · 0 keyed values across 92 records
+- output_tokens · unknown · 0 keyed values across 92 records
+- reasoning_tokens · unknown · 0 keyed values across 92 records
+- total_tokens_reported · unknown · 0 keyed values across 92 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -615,6 +615,25 @@ Related revision [01aa24972](https://github.com/Mithun017/TRY-labs/commit/01aa24
 
 Checkpoint recorded. See associated test events for scope.
 Checkpoint revision [01aa24972](https://github.com/Mithun017/TRY-labs/commit/01aa24972eb5981af4a00f51f9b83eb72fe18b62)
+
+### [CHR-028](tasks/CHR-028.md) · Ship · [2027-01-02T07:28:10.676036Z](events/9a575a844eb14da1b6bcfc26397a1186.json)
+
+Opened against the current architecture and task matrix.
+Checkpoint revision [1dce583cc](https://github.com/Mithun017/TRY-labs/commit/1dce583cc962d1253c7aefa015e017274212567d)
+
+### [CHR-028](tasks/CHR-028.md) · Ship · [2027-01-02T12:13:47.463138Z](events/9598ceaf3287408a91c1ec72d95988f4.json)
+
+Published Trylabs 0.3.1 and verified all 333 public source files against the tag.
+Main and release checks, six-engine restart, PDF and downloaded checksums.
+All six digests and Team revision 22 recovered. Edge drove two confirmed rewrites through three simulated providers.
+No provider credentials used.
+https://github.com/Mithun017/TRY-labs/actions/runs/53266235705
+Related revision [1dce583cc](https://github.com/Mithun017/TRY-labs/commit/1dce583cc962d1253c7aefa015e017274212567d)
+
+### [CHR-028](tasks/CHR-028.md) · Ship · [2027-01-02T12:13:48.102416Z](events/2f9d36b4970f4db09daba1074f96a7ba.json)
+
+Checkpoint recorded. See associated test events for scope.
+Checkpoint revision [1dce583cc](https://github.com/Mithun017/TRY-labs/commit/1dce583cc962d1253c7aefa015e017274212567d)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.

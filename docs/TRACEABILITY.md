@@ -29,6 +29,8 @@ TEAM-4 | CHR-025 | A12 | 024 | clean archive, public hashes and CI receipts | pr
 REQ-HOME | CHR-026 | A1 A2 | 025 | Home prompt handoff, direct workspace, reduced motion, responsive navigation | 0.3.0
 REQ-CONNECTIONS | CHR-027 | A1 A2 A11 | 026 | key isolation, fallback, remaining usage and agent graph | local only
 REQ-HOME-SHIP | CHR-028 | A12 | 027 | verify clean archive, public hashes and release checks | 0.3.0
+REQ-OWNER-UI | CHR-029 | A1 | 028 | review supplied animation and graph updates, test real routes | 0.3.1
+REQ-TEAM-CANVAS | CHR-030 | A1 A2 A6 A7 A8 A10 | 029 | contextual palettes, hierarchy and reviewed publication | 0.3.1
 
 Evidence for each row lives under evidence-pack/tasks/{Task}.md with event and commit links in the index. See PLAN for sequencing.
 
