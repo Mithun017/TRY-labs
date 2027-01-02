@@ -1580,18 +1580,30 @@ function initBoot() {
   return bootReady;
 }
 
-async function navigate(url: string) {
-  const dest=new URL(url,location.origin);
-  if(dest.origin!==location.origin) return;
-  const previous=navEl?.querySelector("a.active");
+function saveNavPrev() {
+  const previous = navEl?.querySelector("a.active");
   if (previous && navEl) {
-    const a=previous.getBoundingClientRect(), b=navEl.getBoundingClientRect();
-    try{sessionStorage.setItem("trylabs.navPrev",JSON.stringify({x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height,ts:Date.now()}))}catch{}
+    const a = previous.getBoundingClientRect(),
+      b = navEl.getBoundingClientRect();
+    try {
+      sessionStorage.setItem(
+        "trylabs.navPrev",
+        JSON.stringify({
+          x: a.left - b.left,
+          y: a.top - b.top,
+          w: a.width,
+          h: a.height,
+          ts: Date.now(),
+        }),
+      );
+    } catch {}
   }
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    await main.animate([{opacity:1,transform:"none"},{opacity:0.15,transform:"translateY(-4px)"}],
-      {duration:150,easing:"cubic-bezier(0.22, 1, 0.36, 1)",fill:"forwards"}).finished.catch(()=>{});
-  }
+}
+
+async function navigate(url: string) {
+  const dest = new URL(url, location.origin);
+  if (dest.origin !== location.origin) return;
+  saveNavPrev();
   location.assign(dest.href);
 }
 window.addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
@@ -1671,10 +1683,11 @@ document.addEventListener("click", (e) => {
   )
     return;
   if (link.hash || !routeInfo(link.pathname)[0]) return;
-  e.preventDefault();
-  if (link.pathname + link.search === location.pathname + location.search)
+  if (link.pathname + link.search === location.pathname + location.search) {
+    e.preventDefault();
     return;
-  void navigate(link.pathname + link.search);
+  }
+  saveNavPrev();
 });
 
 boot().catch(error);
