@@ -1,6 +1,6 @@
 # Trylabs · Autonomous Multimodal Counterfactual Simulation Engine
 [Mithun017 · public source](https://github.com/Mithun017/TRY-labs) · Workshop 19 December 2026 per owner. Personal target before 10 January 2027. Official cutoff and eligibility unverified.
-Manual project evidence through 2027-01-02T01:19:03.496676Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
+Manual project evidence through 2027-01-02T01:26:29.325024Z. Final reply and later CI may follow this cutoff. See [startup and release status](https://github.com/Mithun017/TRY-labs#readme).
 This reading copy uses Trylabs throughout. Linked source events retain historical names and exact commands.
 Start the packaged source with docker compose up --build and open http://127.0.0.1:8719. See README for a native launch. Evidence times identify the capture checkpoint, which can follow the activity.
 Codex read the brief, designed the boundaries, wrote code and fixtures, ran checks and reviewed changes with the solo participant. Entries summarize visible work. No private reasoning is collected.
@@ -9,24 +9,24 @@ Stage | Recorded actions | Latest summary
 ---|---:|---
 [Understand](stages/Understand.md) | 2 | Opened against the current architecture and task matrix.
 [Plan](stages/Plan.md) | 4 | Audited five working models and adopted Trylabs. The current checkout uses a registry but hardcodes UI ordering and treats all attachments as hardware. Planned a typed canvas in ADR 006.
-[Build](stages/Build.md) | 32 | Traced the ramp and reviewed the pinned reference. Compiled a Blood team process and verified edits over JSON lines.
+[Build](stages/Build.md) | 33 | Traced the ramp and reviewed the pinned reference. Compiled a Blood team process and verified edits over JSON lines.
 [Test](stages/Test.md) | 15 | Connected Blood roster, work orders, independent checks and notebook consent to the workspace journal and registered solvers.
 [Review](stages/Review.md) | 13 | Shipped the local Team interface for review with dependency inspection, replay, comparisons, scoped notebook edits and a measured native workflow.
 [Document](stages/Document.md) | 1 | Added API, plugin, judge demo and release instructions. Native path covers installed recognition and offline fallback. Additional input formats and hosted operation remain limited.
-[Ship](stages/Ship.md) | 9 | Published Trylabs 0.2.1. All 264 downloaded source files match the tag. Verified the five asset hashes and the evidence archive.
+[Ship](stages/Ship.md) | 12 | Published Trylabs 0.3.0 and verified the public downloads against the tested archive. Preserved all six digests and Team revision 22 across restart.
 [Automate](stages/Automate.md) | 4 | The clean Windows archive passed all 80 tests and all 50 Edge replays. GitHub Linux validation, browser journeys and archive installation also passed for fa4de4e.
 ## Reading the record
-Trylabs supports 50 canvas models across 26 subjects alongside the five original editors. See CHR-013 through CHR-016 and [the registry](../docs/LAB_MATRIX.md). The original and corrected mobile layouts appear in the CHR-003 review. CHR-004 records the OCR correction, CHR-005 reconciles requests and CHR-007 covers recovery. Later branding checks use CHR-011. Historical records retain the original names.
+The [scientific team](../docs/team/README.md) adds native Blood orchestration, SI calculations and recorded work orders. See CHR-022 through CHR-025 for scope, tests and limitations. Trylabs supports 50 canvas models across 26 subjects alongside the five original editors. See CHR-013 through CHR-016 and [the registry](../docs/LAB_MATRIX.md). The original and corrected mobile layouts appear in the CHR-003 review. CHR-004 records the OCR correction, CHR-005 reconciles requests and CHR-007 covers recovery. Later branding checks use CHR-011. Historical records retain the original names.
 Stage counts include task openings and checkpoints. The event log is a partial record of visible activity. Exact per-message telemetry was unavailable. The latest tagged archive contains the authoritative revision and checksums in the companion manifest.
 ## Model and usage coverage
 Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.
-- model_reported · unknown · 0 keyed values across 80 records
-- effort_reported · unknown · 0 keyed values across 80 records
-- input_tokens · unknown · 0 keyed values across 80 records
-- cached_input_tokens · unknown · 0 keyed values across 80 records
-- output_tokens · unknown · 0 keyed values across 80 records
-- reasoning_tokens · unknown · 0 keyed values across 80 records
-- total_tokens_reported · unknown · 0 keyed values across 80 records
+- model_reported · unknown · 0 keyed values across 84 records
+- effort_reported · unknown · 0 keyed values across 84 records
+- input_tokens · unknown · 0 keyed values across 84 records
+- cached_input_tokens · unknown · 0 keyed values across 84 records
+- output_tokens · unknown · 0 keyed values across 84 records
+- reasoning_tokens · unknown · 0 keyed values across 84 records
+- total_tokens_reported · unknown · 0 keyed values across 84 records
 ## Chronology, verification and corrections
 
 ### [CHR-001](tasks/CHR-001.md) · Understand · [2026-12-31T09:08:52.940359Z](events/51c7151a5af74736871a97f8d9dbfd93.json)
@@ -547,6 +547,30 @@ Related revision [7bdaff12d](https://github.com/Mithun017/TRY-labs/commit/7bdaff
 
 Checkpoint recorded. See associated test events for scope.
 Checkpoint revision [7bdaff12d](https://github.com/Mithun017/TRY-labs/commit/7bdaff12d7ccb516c0535fec5f3333556ee462fc)
+
+### [CHR-025](tasks/CHR-025.md) · Ship · [2027-01-02T01:19:33.532477Z](events/bffd932de3f042bd8f37e9c30d6852d4.json)
+
+Opened against the current architecture and task matrix.
+Checkpoint revision [019517d7d](https://github.com/Mithun017/TRY-labs/commit/019517d7da88f702e4c84adac32e69b017c5cf69)
+
+### [CHR-026](tasks/CHR-026.md) · Build · [2027-01-02T01:25:57.865437Z](events/804c33c49e814ad49009a2f5972bef0b.json)
+
+Opened against the current architecture and task matrix.
+Checkpoint revision [019517d7d](https://github.com/Mithun017/TRY-labs/commit/019517d7da88f702e4c84adac32e69b017c5cf69)
+
+### [CHR-025](tasks/CHR-025.md) · Ship · [2027-01-02T01:26:28.367284Z](events/f0a8550391db42099d0a27f5bd4ba96b.json)
+
+Published Trylabs 0.3.0 and verified the public downloads against the tested archive. Preserved all six digests and Team revision 22 across restart.
+Reviewed all 301 files and artifact hashes. Verified main and tag checks, clean Docker, HTTP races, duplicate receipts, isolated cookies and Edge export.
+All checks passed, including 105 tests after adding the live race test. Read the 11-page PDF and confirmed all eight evidence stages.
+Local preview. Official competition deadline and eligibility remain unverified.
+https://github.com/Mithun017/TRY-labs/actions/runs/53228770514
+Related revision [019517d7d](https://github.com/Mithun017/TRY-labs/commit/019517d7da88f702e4c84adac32e69b017c5cf69)
+
+### [CHR-025](tasks/CHR-025.md) · Ship · [2027-01-02T01:26:29.325024Z](events/ae393b6a7b3a4f778976f0519c245b4d.json)
+
+Checkpoint recorded. See associated test events for scope.
+Checkpoint revision [019517d7d](https://github.com/Mithun017/TRY-labs/commit/019517d7da88f702e4c84adac32e69b017c5cf69)
 
 ## Reproduce
 Run python -m scripts.evidence verify from the source tree. Use git log --grep=CHR-003 for the incline history. The export adds the final Git map. Reviews here are self-review unless specified. A recorded local pass does not establish remote CI.

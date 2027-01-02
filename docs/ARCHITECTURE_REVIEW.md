@@ -23,3 +23,4 @@ Graph.layers currently performs deterministic dependency planning. Laboratory.ru
 
 ## CHR-020 · Identity review
 At 7eef9d1, the title and navigation already read Trylabs. Older task links use a retired GitHub URL, several summaries show earlier names, and the archive filename differs from the product name. A1 needs browser identity and draft continuity tests. A10 keeps the database and volume. A12 needs canonical task links, versioned archives and consistent reports without editing the event ledger. See ADR 008.
+CHR-026 at 019517d. The root document formerly loaded the complete builder. Home now precedes it. Internal returns and settings resets need /workspace. A failed prompt must remain editable and duplicate navigation must not run or overwrite a draft.

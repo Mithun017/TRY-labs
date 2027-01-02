@@ -5,6 +5,9 @@ Mithun017 is the sole participant. Built with OpenAI Codex for GeeksforGeeks × 
 
 Extract the source ZIP and open the Trylabs-0.3.0 directory, or use a Git checkout. On Windows double-click `run.bat` to open Edge. For a manual launch use `docker compose up --build`. Open http://127.0.0.1:8719 locally. No public server is required. See [native installation](../README.md), [offline recognition](MEDIA.md) and [recovery](OPERATIONS.md). Verify the source ZIP against SHA256SUMS. Git history, inventory and revision are in manifest.json. The standalone PDF is a concise companion. Use evidence.zip for the full linked record.
 
+## Team walkthrough
+[Local setup, three-minute demonstration and limits](team/README.md) · [Benchmarks](team/benchmarks.md) · [Team acceptance](TRACEABILITY.md)
+
 ## Release evidence
 The [0.3.0 release](https://github.com/Mithun017/TRY-labs/releases/tag/v0.3.0) includes the manifest, checksums, Evidence Pack and source archive. See the [verification map](VERIFICATION.md) for publication checks.
 

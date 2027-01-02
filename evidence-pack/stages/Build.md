@@ -32,3 +32,4 @@
 - [CHR-022](../events/b9a9475bf5c64b3889aa03cbef6c3732.json) Checkpoint recorded. See associated test events for scope.
 - [CHR-023](../events/d86598a6b1a64595a7e7835c3777840e.json) Opened against the current architecture and task matrix.
 - [CHR-024](../events/0dab638e2afd4e4aa99ac7e441b80e9f.json) Opened against the current architecture and task matrix.
+- [CHR-026](../events/804c33c49e814ad49009a2f5972bef0b.json) Opened against the current architecture and task matrix.

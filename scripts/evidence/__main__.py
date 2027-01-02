@@ -274,7 +274,7 @@ def generate(events):
         )
     lines += [
         "## Reading the record",
-        "Trylabs supports 50 canvas models across 26 subjects alongside the five original editors. See CHR-013 through CHR-016 and [the registry](../docs/LAB_MATRIX.md). The original and corrected mobile layouts appear in the CHR-003 review. CHR-004 records the OCR correction, CHR-005 reconciles requests and CHR-007 covers recovery. Later branding checks use CHR-011. Historical records retain the original names.",
+        "The [scientific team](../docs/team/README.md) adds native Blood orchestration, SI calculations and recorded work orders. See CHR-022 through CHR-025 for scope, tests and limitations. Trylabs supports 50 canvas models across 26 subjects alongside the five original editors. See CHR-013 through CHR-016 and [the registry](../docs/LAB_MATRIX.md). The original and corrected mobile layouts appear in the CHR-003 review. CHR-004 records the OCR correction, CHR-005 reconciles requests and CHR-007 covers recovery. Later branding checks use CHR-011. Historical records retain the original names.",
         "Stage counts include task openings and checkpoints. The event log is a partial record of visible activity. Exact per-message telemetry was unavailable. The latest tagged archive contains the authoritative revision and checksums in the companion manifest.",
         "## Model and usage coverage",
         "Desktop session, codex-cli 0.146.0 detected separately. Requested model, effort, exact message times and account costs unavailable unless recorded. Only independent per-turn counts enter totals. Cached and reasoning counts stay separate.",

@@ -39,3 +39,4 @@
 - CHR-023 · Connected Blood roster, work orders, independent checks and notebook consent to the workspace journal and registered solvers.
 - CHR-021 · Published Trylabs 0.2.1. All 264 downloaded source files match the tag. Verified the five asset hashes and the evidence archive.
 - CHR-024 · Shipped the local Team interface for review with dependency inspection, replay, comparisons, scoped notebook edits and a measured native workflow.
+- CHR-025 · Published Trylabs 0.3.0 and verified the public downloads against the tested archive. Preserved all six digests and Team revision 22 across restart.

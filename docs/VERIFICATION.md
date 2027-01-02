@@ -1,6 +1,8 @@
 # Trylabs verification map
 
 ## Team preview 0.3.0
+Published [v0.3.0](https://github.com/Mithun017/TRY-labs/releases/tag/v0.3.0) from [019517d](https://github.com/Mithun017/TRY-labs/commit/019517d7da88f702e4c84adac32e69b017c5cf69). [Main checks](https://github.com/Mithun017/TRY-labs/actions/runs/53228592813) and [tag checks](https://github.com/Mithun017/TRY-labs/actions/runs/53228770514) passed. Verified the public asset checksums and all 301 source files against the Git archive. A clean Docker build on a separate local port exercised six engines and recovered six digests plus the same 22-event Team snapshot after restart. A live export and HTTP races verified ownership, duplicate receipt handling and approval conflicts. The tagged Evidence Pack closes before the post-publication checks. The latest ledger includes the receipt and the new HTTP regression test.
+
 The [team runbook](team/README.md) covers installation, verification, recovery and limits. The initial native integration passed [GitHub checks](https://github.com/Mithun017/TRY-labs/actions/runs/53185971953). The release candidate adds a linked mobile and desktop client.
 
 ## 0.2.1 release
