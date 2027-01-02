@@ -1,6 +1,10 @@
 # Trylabs verification map
 
-## 0.2.1 candidate
+## Team preview 0.3.0
+The [team runbook](team/README.md) covers installation, verification, recovery and limits. The initial native integration passed [GitHub checks](https://github.com/Mithun017/TRY-labs/actions/runs/53185971953). The release candidate adds a linked mobile and desktop client.
+
+## 0.2.1 release
+[Main](https://github.com/Mithun017/TRY-labs/actions/runs/53184801558) and [publication](https://github.com/Mithun017/TRY-labs/actions/runs/53185415126) passed for [c7e5b9c](https://github.com/Mithun017/TRY-labs/commit/c7e5b9ceac8d50af8e01b26edc1dfcb15f910fd2). The downloaded archive matched all 264 Git files. Source, manifest, reports and inner evidence checksums passed.
 See the [owner interface](../evidence-pack/tasks/CHR-018.md), [Blood planner](PLANNER.md) and [identity review](adr/008-trylabs.md). The complete GitHub run includes a second test pass from the archived source with the Python fallback.
 
 ## 0.1.0

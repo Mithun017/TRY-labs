@@ -6,3 +6,6 @@
 - [CHR-017](../events/87db51b01efe40e2bdef6f0d3fcf282f.json) Opened against the current architecture and task matrix.
 - [CHR-017](../events/3853df7a3c1f40bf88f9185afe8d85fa.json) Published Trylabs v0.2.0 and verified all six public downloads. All 218 source files matched the rehearsal. The downloaded build retained all six default runs after restart.
 - [CHR-017](../events/ad5050c5204c48a9a1acf8115c7a56dd.json) Checkpoint recorded. See associated test events for scope.
+- [CHR-021](../events/b6d60c8931904aeeb71dcd2fbdc95c9c.json) Opened against the current architecture and task matrix.
+- [CHR-021](../events/5db2eeefc64547d08ca04842f00f4752.json) Published Trylabs 0.2.1. All 264 downloaded source files match the tag. Verified the five asset hashes and the evidence archive.
+- [CHR-021](../events/248d3ae813944a10b8a5b2c9f11b4685.json) Checkpoint recorded. See associated test events for scope.

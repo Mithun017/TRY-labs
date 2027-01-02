@@ -162,3 +162,31 @@ def test_all_models():
         assert read()["artifacts"]["a"]["outputs"]
     send("submit", body="queue and network")
     assert drain()["orders"][1]["deps"] == 1
+
+
+@pytest.mark.parametrize("first", [True, False])
+def test_suspended_order_and_workload(first):
+    if first:
+        send("submit", body="four laptops and AI memory")
+        estimate, devices = "estimate", "devices"
+    else:
+        estimate, devices = "a", "z"
+        send(
+            "submit",
+            spec=Graph(nodes=[Node(id="a", model="weights"), Node(id="z", model="memory")], wires=[]),
+        )
+    desk.tick()
+    s = send("pause")
+    assert s["status"] == "needs_input" and not desk.tick()
+    send("clarify", body="confirmed")
+    result = drain()
+    assert result["orders"][1]["deps"] == 1
+    assert result["orders"][0]["attempt"] == 1
+    a = read()["artifacts"]
+    assert a[devices]["inputs"]["working GiB"] == a[estimate]["outputs"]["working"]
+    assert [x["status"] for x in a[devices]["devices"]] == [
+        "feasible",
+        "rejected",
+        "feasible",
+        "unresolved",
+    ]

@@ -48,6 +48,7 @@ jobs:
         run: |
           uv run playwright install --with-deps chromium
           uv run python -m scripts.e2e
+          uv run python -m scripts.team_browser
       - name: Verify release archive
         if: github.event_name != 'pull_request'
         run: |

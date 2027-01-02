@@ -11,3 +11,5 @@
 - [CHR-018](../events/a281e63ad5c64da1b74b4be2dfadf6b0.json) Checkpoint recorded. See associated test events for scope.
 - [CHR-019](../events/07a2c6e002bd4fb2a23d4d293c4e58c9.json) Verified one Blood dependency planner with Windows and Linux builds, independent graph checks and a Python fallback.
 - [CHR-019](../events/cff25b91f8b34a028534633878014acf.json) Checkpoint recorded. See associated test events for scope.
+- [CHR-024](../events/28c4f23338dc4bc5ab40bea8b97e6458.json) Shipped the local Team interface for review with dependency inspection, replay, comparisons, scoped notebook edits and a measured native workflow.
+- [CHR-024](../events/29e1dfddb9b54bfcaced49ca48740b6f.json) Checkpoint recorded. See associated test events for scope.

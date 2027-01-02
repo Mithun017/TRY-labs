@@ -147,7 +147,7 @@ export function connect(
   const busy = (msg: string) => {
     const b = el("compile") as HTMLButtonElement;
     b.disabled = !!msg;
-    b.textContent = msg || "Build canvas →";
+    b.textContent = msg || b.dataset.idle || "Build canvas →";
     composer.dataset.busy = msg ? "true" : "";
   };
   async function add(list: File[]) {

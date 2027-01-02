@@ -25,6 +25,7 @@ REQ-RECEIPT | CHR-021 | A12 | 020 | public package digest and tag run | previous
 TEAM-1 | CHR-022 | A2 A7 | 020 | native round trip and audit | no schema change
 TEAM-2 | CHR-023 | A1 A7 A10 | 022 | tree cycles, policy, state fencing, leases, precision, replay and approvals | additive journal
 TEAM-3 | CHR-024 | A1 A12 | 023 | browser demo, benchmark, fresh build | earlier image
+TEAM-4 | CHR-025 | A12 | 024 | clean archive, public hashes and CI receipts | previous preview
 
 Evidence for each row lives under evidence-pack/tasks/{Task}.md with event and commit links in the index. See PLAN for sequencing.
 

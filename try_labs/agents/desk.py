@@ -13,7 +13,7 @@ from pydantic import Field
 from try_labs import store
 from try_labs.agents.transport import Offline, core, frame, initial, wire
 from try_labs.contracts import Strict
-from try_labs.graph import Graph, interpret, models
+from try_labs.graph import Graph, Node, interpret, models
 from try_labs.lab.catalog import scale
 from try_labs.registry import Prompt
 
@@ -39,6 +39,8 @@ class Command(Strict):
         "approve",
         "reject",
         "budget",
+        "pause",
+        "clarify",
     ]
     expected_revision: int = Field(ge=0, le=1000000)
     member: int = Field(0, ge=0, le=64)
@@ -80,7 +82,9 @@ def latest(db, owner, seq=0):
 
 def adapter(snapshot, i):
     graph = Graph.model_validate(snapshot["spec"])
-    n = graph.nodes[i]
+    orders = snapshot["state"]["orders"]
+    n = graph.nodes[orders[i]["node"]]
+    first = graph.nodes[orders[0]["node"]]
     model = models[n.model]
     inputs = dict(n.values)
     for w in graph.wires:
@@ -89,14 +93,42 @@ def adapter(snapshot, i):
             inputs[w.port] = source["outputs"][w.output] * scale(
                 source["units"][w.output], model.inputs[w.port]["unit"]
             )
-    out, _, notes = model.calculate(inputs, graph.seed)
+    out, rows, notes = model.calculate(inputs, graph.seed)
+    if (
+        n.model == "memory"
+        and snapshot["state"]["orders"][i]["deps"] == 1
+        and first.model == "weights"
+    ):
+        # Independently evaluate each laptop using exactly the chosen upstream workload.
+        from try_labs.plugins.hardware import Hardware, Memory
+
+        source = snapshot["artifacts"][first.id]
+        w = source["inputs"]
+        hardware = Hardware(
+            target_gb=inputs["target"],
+            parameters_b=w["billions"],
+            bits=w["bits"],
+            context=w["context"],
+            layers=w["layers"],
+            kv_heads=w["heads"],
+            head_dim=w["width"],
+            runtime_gib=w["overhead"],
+        )
+        result = Memory().run(hardware)
+        rows = result.rows
+        inputs["working GiB"] = source["outputs"]["working"]
+        notes = result.notes
+        method = "Workload per laptop with OS reserve. No pooled capacity."
+    else:
+        method = model.formula
     return n.id, {
         "inputs": inputs,
         "outputs": out,
         "units": model.outputs,
         "notes": notes,
         "reference": model.reference,
-        "method": model.formula,
+        "method": method,
+        "devices": rows if n.model == "memory" else [],
     }
 
 
@@ -117,7 +149,14 @@ def inputs(cmd, state):
             mentions.append(ids[0])
     if spec is None:
         text = re.sub(r"@[\w-]+", "", body).strip()
-        spec = interpret(Prompt(question=text))
+        if text.casefold() == "four laptops and ai memory":
+            spec = Graph(
+                question=text,
+                nodes=[Node(id="estimate", model="weights"), Node(id="devices", model="memory")],
+                wires=[],
+            )
+        else:
+            spec = interpret(Prompt(question=text))
     if not spec or spec.axes:
         raise ValueError("Choose a supported model or open a single canvas run without a sweep.")
     # Serialize in stable topological order for the native mask protocol.
@@ -195,6 +234,8 @@ def apply(owner, c):
             kw.update(extra)
             snap.update(spec=spec.model_dump(), question=c.body or spec.question, artifacts={})
         elif c.type in ("area", "volume") and c.source_revision:
+            if state["intent"] or state["status"] == "needs_input":
+                raise ValueError("Finish or cancel the active investigation")
             source = latest(db, owner, c.source_revision)
             # Restore historical science only. Current permissions and workspace revision win.
             for field in (

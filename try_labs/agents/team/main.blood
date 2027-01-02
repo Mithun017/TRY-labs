@@ -7,7 +7,7 @@ pub struct Member {
 
 @derive(std.Json)
 pub struct Order {
-    who: u64, job: str, deps: u64, unit: str, state: str = "queued",
+    node: u64 = 0, who: u64, job: str, deps: u64, unit: str, state: str = "queued",
     attempt: u64 = 1, lease: u64 = 0, started: u64 = 0, ended: u64 = 0,
     calls: u64 = 0, x: u64 = 0, y: u64 = 0, origin: u64 = 0
 }
@@ -126,7 +126,7 @@ priv fn add(mut s: State, who: u64, job: str, deps: u64, unit: str) {
 }
 
 priv fn plan(mut s: State, q: Request) -> str {
-    if s.intent != "" { return "Finish or cancel the current run" }
+    if s.intent != "" || s.status == "needs_input" { return "Finish or cancel the current run" }
     let branch = q.op == "area" || q.op == "volume"
     let reuse = q.op == "area"
     let old = s.run
@@ -169,10 +169,15 @@ priv fn plan(mut s: State, q: Request) -> str {
         }
     } else {
         if q.jobs.len() == 0 || q.jobs.len() > 16 || q.units.len() != q.jobs.len() || q.deps.len() != q.jobs.len() { return "Choose a supported canvas model" }
+        let pair = q.jobs.len() == 2 && q.deps[0] == 0 && q.deps[1] == 0 &&
+            ((q.jobs[0] == "weights" && q.jobs[1] == "memory") || (q.jobs[1] == "weights" && q.jobs[0] == "memory"))
         for i in 0..q.jobs.len() {
-            let who = worker(q.jobs[i])
-            if who == 0 || q.deps[i] >= 1 << i { return "Unknown model or invalid dependency" }
-            add(mut s,who,q.jobs[i],q.deps[i],q.units[i])
+            let j = if pair && q.jobs[0] == "memory" { 1-i } else { i }
+            let who = worker(q.jobs[j])
+            let deps = if pair && i == 1 { 1 } else { q.deps[j] }
+            if who == 0 || deps >= 1 << i { return "Unknown model or invalid dependency" }
+            add(mut s,who,q.jobs[j],deps,if pair && i == 0 { "GiB" } else { q.units[j] })
+            s.orders[i].node = j
         }
     }
     for mention in q.mentions {
@@ -329,6 +334,23 @@ priv fn decide(mut s: State,q: Request) -> str {
     match q.op {
         "discover" | "replay" => "",
         "reparent" | "transfer" | "fold" | "grant" | "archive" => roster(mut s,q),
+        "pause" => {
+            if s.intent != "accept" && s.intent != "progress" && s.intent != "finish" && s.intent != "adapter" { return "No running assignment" }
+            s.orders[s.current].state = "needs_input"
+            s.intent = ""
+            s.status = "needs_input"
+            s.reason = "Confirm the normalized inputs or cancel to revise the question"
+            ""
+        },
+        "clarify" => {
+            if s.status != "needs_input" || q.body != "confirmed" { return "Confirm this assignment first" }
+            s.orders[s.current].state = "queued"
+            s.intent = "dispatch"
+            s.status = "queued"
+            s.deadline = q.now + 120000
+            s.reason = "Inputs confirmed by the workspace owner"
+            ""
+        },
         "budget" => {
             if q.index < 1 || q.index > 16 { return "Use 1 to 16 orders" }
             s.limit = q.index
@@ -339,10 +361,10 @@ priv fn decide(mut s: State,q: Request) -> str {
             plan(mut s,q)
         },
         "cancel" => {
-            if s.intent == "" { return "No active run" }
+            if s.intent == "" && s.status != "needs_input" { return "No active run" }
             s.intent = ""
             for a in mut s.orders {
-                if a.state == "queued" || a.state == "sent" { a.state = "cancelled" }
+                if a.state == "queued" || a.state == "sent" || a.state == "needs_input" { a.state = "cancelled" }
                 else if a.state == "working" || a.state == "accepted" {
                     a.state = "stop_requested"
                     s.intent = "stop"

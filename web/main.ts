@@ -126,7 +126,7 @@ function render(html: string, active = "") {
   main.innerHTML = html;
   main.focus();
   window.scrollTo(0, 0);
-  for (const k of ["library", "home", "settings", "canvas"])
+  for (const k of ["library", "home", "settings", "canvas", "team"])
     $(k).classList.toggle("active", k === active);
 }
 async function api<T>(
@@ -141,7 +141,7 @@ async function api<T>(
   });
   if (!res.ok) {
     const p = await res.json();
-    throw Error([p.field, p.message].filter(Boolean).join(" · "));
+    throw Error([p.field, p.message ?? p.detail].filter(Boolean).join(" · "));
   }
   return res.json();
 }
@@ -1283,7 +1283,7 @@ function themeLabel() {
       ? "Dark mode"
       : "Light mode";
 }
-for (const k of ["home", "canvas", "library", "settings"])
+for (const k of ["home", "canvas", "team", "library", "settings"])
   $(k).insertAdjacentHTML("afterbegin", glyph(k));
 themeLabel();
 document.body.classList.toggle(
@@ -1344,6 +1344,8 @@ async function boot() {
     api<Model[]>("labs"),
   ]);
   switch (document.body.dataset.page) {
+    case "team":
+      return (await import("./team.js")).desk(catalog);
     case "canvas":
       return loadCanvas(catalog);
     case "workspace":

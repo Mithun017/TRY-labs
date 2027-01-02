@@ -1,5 +1,5 @@
-# Trylabs 0.2.1 · local preview
-This version includes the owner’s visual update and the [Blood planner](PLANNER.md). Rebuild the image once when upgrading to refresh the client and worker.
+# Trylabs 0.3.0 · local preview
+This version includes the [scientific team](team/README.md) and [Blood planner](PLANNER.md). Rebuild the image once when upgrading to refresh the client and worker.
 
 Use the source archive with Docker Compose, or install uv, Python 3.12 and Node 24 as in README. CPU only, no mandatory accounts. In PowerShell use npm.cmd when required. On Linux and macOS use npm and uv as written. First installation downloads locked packages and Docker base layers. Optional English dictation is a separate native installation. Local OCR and computation run offline after setup. This release does not enable public hosting.
 From the project directory run `docker compose up --build`, then open http://127.0.0.1:8719 once healthy. Inspect `docker compose ps` or `docker compose logs studio`. Stop with `docker compose down`. The named volume persists. Set TRY_LABS_PORT for a different Compose port or PORT for native execution. Keep the same browser origin to reopen runs. No real experiments are seeded. Use run.bat on Windows to launch Edge. There are 50 canvas blocks, typed wires, saved comparisons, playback, sweeps, local worksheet import and five specialist editors. The v1 storage schema remains compatible. Back up data before upgrading. Earlier builds cannot open graph runs.

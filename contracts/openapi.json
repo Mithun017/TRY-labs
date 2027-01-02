@@ -266,7 +266,9 @@
               "propose",
               "approve",
               "reject",
-              "budget"
+              "budget",
+              "pause",
+              "clarify"
             ],
             "title": "Type",
             "type": "string"

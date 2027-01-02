@@ -13,3 +13,4 @@ CHR-017 records the annotated release tag, public download checks, packaged star
 CHR-018 preserves the owner interface and verifies all local fonts and browser journeys. CHR-019 isolates one native planning agent per ADR 007 and checks scheduling parity, fallback, packaging and local Docker.
 CHR-020 applies ADR 008 across documentation, generated reports, titles and distribution. CHR-021 verifies the published 0.2.1 assets against the tagged tree.
 Team milestones follow ADR 009. CHR-022 reviews provenance and exercises the private protocol. CHR-023 covers roster, atomic decisions, dispatch, native science and notebook tests. CHR-024 verifies UI, browser replay, measurement, deployment and evidence. Acceptance and migration boundaries appear in TRACEABILITY. Proof lives under evidence-pack/tasks/ per ID.
+CHR-025 checks the Team release from a clean archive and records publication and public checksums after the candidate checks pass.

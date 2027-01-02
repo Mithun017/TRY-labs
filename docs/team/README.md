@@ -1,0 +1,29 @@
+# Trylabs scientific team
+
+## Start from a clean checkout
+With Docker Desktop running, use `docker compose up -d --build --wait` from the checkout and open [Team](http://127.0.0.1:8719/team). On Windows, run.bat opens Edge. Rebuild once after a source update. First installation downloads packages and the pinned Blood compiler. The Linux build verifies the compiler archive, checks and tests each package with its own temporary store, runs discovery and copies executables into the unprivileged app image.
+
+For experimental native Windows development follow [the x64 setup](../PLANNER.md). The build command produces both binaries. After the native quickstart, run `python -m pytest tests/test_team.py` and `python -m scripts.team_browser`. Use the same Python environment as Trylabs. The browser pass exercises the offline state when the executable is absent. Native tests explicitly skip in that case. CI builds both before native tests. Windows x64 and Docker Linux x86-64 were exercised. ARM64 and native macOS remain unverified.
+
+## Three-minute demonstration
+1. In the first 30 seconds choose **Team**, open **Hierarchy** and select Scientific. Choose Chemistry. Use **Reports to** to move the specialist to Engineering, then Undo. This changes the reporting tree only.
+2. In **Thread**, select **Gas and locked piston**, then **Run team**. Alternatively attach a legible worksheet and confirm the extracted text. Try “Ideal gas 10 L at 300 K to 450 K”. The example uses one mole, a locked 0.01 m² piston and a 300 kPa target. Use Canvas draft for a saved connected graph. Check the source specification in Notebook. The shared Voice control requires a configured decoder.
+3. By 90 seconds inspect the dashed Pa handoff and the separate Mathematics branch. Chemistry computes pressure and Physics uses it to calculate gas-side force. Check 374.1508 kPa, 3741.5082 N and the 360.8171 K crossing. Open the formula and independent checks panel. Ask another specialist reruns a deterministic independent check.
+4. Choose **Double only area**. Inspect the zero additional calls on the two reused orders. Use **Compare with** to inspect the difference. In the thread open the original completed investigation, switch to Results and choose **Fork volume**. The new crossing falls outside the interval. The scrubber opens stored revisions. Return with **Back to live**. Only an explicit Rerun or fork starts another investigation.
+5. Before three minutes, propose a notebook change. Inspect its text, destination, digest and expiry before approving or rejecting. Export a local JSON report. Try “Queue and network” and “Four laptops and AI memory” to exercise the existing solver adapter. The latter estimates working memory for each synthetic laptop separately. An unknown module limit stays unresolved.
+
+![Team desk and verified inputs](../../evidence-pack/artifacts/desk-results.png)
+
+[Mobile](../../evidence-pack/artifacts/desk-mobile.png) · [Tablet](../../evidence-pack/artifacts/desk-tablet.png)
+
+## Operation and safety
+Team is an experiment in local orchestration. See [protocol](protocol.md), [provenance](../research/demarly-to-trylabs.md), [architecture](../architecture/team-review.md), [measurements](benchmarks.md) and [tests](../../tests/test_team.py). Active sessions are scoped to a single browser workspace. The HTTP boundary requires a loopback host, same-origin writes and the local client header. Command revisions and receipts fence competing tabs. Runtime records stay in the application database. Exported reports can contain private input text. Review them before sharing.
+
+Team uses deterministic local adapters, with no model credentials or paid tools. The engine is not a sandbox for arbitrary code. Do not expose the loopback service publicly. Only enable the supplied executables built from reviewed source. The compiled command processor receives validated state and inputs over private standard streams. The general catalog still uses the existing Python parser and trusted numerical libraries. Reporting does not grant model access. The native review applies to the flagship physics, chemistry and mathematics workflow only.
+
+If the native process fails, refresh to reconnect. Previously committed revisions remain readable. Verify `docker compose ps`, check `docker compose logs studio`, then rebuild if needed. The legacy labs operate independently. A command committed before a disconnect can be recovered from the timeline. Never replay uncertain external actions. For rollback stop the service, back up the volume, and run the previous image against a copy. The Team tables are additive. Keep the original database for a forward recovery. Do not remove the volume.
+
+## Coverage boundaries
+This preview has a local serialized worker, bounded declarative inputs, stable IDs, roster changes, separate access toggles, typed model connections, snapshot replay, handoff inspection, a 2D map and a searchable directory. The graph shows independent work even when the local worker runs it sequentially. The transcript records actual actions. It is not a free-form LLM conversation. The `/agents`, `/ask`, `/status`, `/review`, `/compare` and `/replay` shortcuts select existing operations. Deliberately unsupported requests need a more specific model selection.
+
+Live multi-user collaboration, remote mailbox, external HTTP/MCP and NIM routing, long-running remote lease renewal, distributed cancellation, arbitrary semantic extraction and independent verification of every model remain outside the verified local path. Layout supports collapsed reporting branches and a separate work projection. Free positioning and a 3D camera are not implemented. The current notebook is a searchable owner-reviewed note with source inputs. It is not an external publishing workflow. No hosted production deployment, speedup or challenge eligibility is claimed.

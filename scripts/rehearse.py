@@ -31,6 +31,7 @@ def main():
             ["uv", "run", "--locked", "python", "-m", "scripts.evidence", "verify"],
             ["uv", "run", "--locked", "pytest", "-q"],
             ["uv", "run", "--locked", "python", "-m", "scripts.e2e"],
+            ["uv", "run", "--locked", "python", "-m", "scripts.team_browser"],
         ]:
             subprocess.run(args, cwd=folder, check=True, env=env)
     print("Fresh archive verified")

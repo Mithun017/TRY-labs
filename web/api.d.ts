@@ -422,7 +422,7 @@ export interface components {
              * Type
              * @enum {string}
              */
-            type: "submit" | "area" | "volume" | "review" | "retry" | "cancel" | "grant" | "reparent" | "fold" | "transfer" | "archive" | "propose" | "approve" | "reject" | "budget";
+            type: "submit" | "area" | "volume" | "review" | "retry" | "cancel" | "grant" | "reparent" | "fold" | "transfer" | "archive" | "propose" | "approve" | "reject" | "budget" | "pause" | "clarify";
             /**
              * Version
              * @default 1

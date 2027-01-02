@@ -1,0 +1,337 @@
+#labdesk {
+  width: min(1640px, 96%);
+  margin: 22px auto 42px;
+  --rail: clamp(320px, 28vw, 424px);
+}
+#labdesk h1 {
+  font-size: clamp(26px, 2.4vw, 38px);
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+#labdesk h2 {
+  font-size: 23px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#labdesk .toolbar {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#labdesk button {
+  font-size: 13px;
+  padding: 7px 12px;
+  min-height: 34px;
+}
+#labdesk button.selected,
+#labdesk .picked {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel));
+}
+#labdesk :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+#labdesk aside,
+#labdesk .td-left {
+  min-width: 0;
+  background: var(--glass);
+  box-shadow: var(--glass-rim);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.deskbody {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+}
+#labdesk aside {
+  width: var(--rail);
+  max-width: 48vw;
+  min-width: 320px;
+  resize: horizontal;
+  direction: rtl;
+}
+#labdesk aside > * {
+  direction: ltr;
+}
+.td-tools,
+#td-tabs {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+#labdesk #td-tabs {
+  gap: 4px;
+  justify-content: space-between;
+}
+#labdesk #td-tabs button {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+#td-views {
+  gap: 5px;
+}
+#td-find {
+  width: 180px;
+  padding: 8px 12px;
+}
+#td-stage {
+  position: relative;
+  overflow: auto;
+  min-height: 300px;
+  height: clamp(335px, 45vh, 620px);
+  background-color: var(--ink);
+  background-image: radial-gradient(var(--line-strong) 0.7px, transparent 1px);
+  background-size: 19px 19px;
+  scrollbar-width: thin;
+  padding: 18px;
+}
+.td-legend {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+#td-map {
+  position: relative;
+  margin: 0 auto;
+}
+#td-map.work {
+  margin-top: clamp(18px, 6vh, 115px);
+}
+#td-map svg {
+  overflow: visible;
+  position: absolute;
+  inset: 0;
+}
+#td-map path {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.6;
+}
+#td-map.work path {
+  stroke: var(--accent);
+  stroke-dasharray: 4 3;
+}
+#labdesk button.td-node {
+  position: absolute;
+  width: 188px;
+  height: 58px;
+  display: grid;
+  text-align: left;
+  align-content: center;
+  justify-content: stretch;
+  gap: 3px;
+  background: var(--panel-matte);
+  border: 1px solid var(--line-strong);
+  border-radius: 13px;
+  box-shadow:
+    var(--glass-rim),
+    0 6px 18px #0001;
+}
+#labdesk button.picked {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.td-node b,
+.td-node small {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: block;
+}
+.td-node.dim {
+  opacity: 0.45;
+}
+#labdesk .td-edge {
+  position: absolute;
+  z-index: 2;
+  font:
+    11px "IBM Plex Mono",
+    monospace;
+  padding: 3px 4px;
+  width: 32px;
+  min-height: 23px;
+  border-color: var(--line-strong);
+  background: var(--panel);
+  color: var(--accent);
+  overflow: hidden;
+}
+#labdesk small {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#td-info {
+  height: clamp(535px, calc(45vh + 285px), 900px);
+  overflow: auto;
+  padding: 20px;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+}
+#td-info p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+#td-info button,
+#td-info select {
+  margin: 4px 0;
+}
+#td-info h3 {
+  margin-top: 25px;
+  font-size: 15px;
+}
+#td-info pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+}
+#td-info .td-msg {
+  display: grid;
+  width: 100%;
+  padding: 12px;
+  gap: 4px;
+  text-align: left;
+  justify-items: start;
+  justify-content: stretch;
+  border: 0;
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+#td-info .td-msg:hover {
+  background: var(--line);
+}
+#td-info .td-msg span {
+  font-weight: 400;
+}
+#td-info .td-readings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px 8px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+#td-info strong {
+  display: block;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.td-plot {
+  width: 100%;
+  margin: 6px 0;
+}
+.td-foot {
+  margin-top: 18px;
+}
+#td-input {
+  position: relative;
+  padding: 12px 16px;
+  background: var(--panel-matte);
+}
+#td-input textarea {
+  width: 100%;
+  background: none;
+  border: none;
+  resize: vertical;
+  min-height: 64px;
+  font-size: 16px;
+  padding: 9px;
+}
+#td-input .row {
+  gap: 5px;
+}
+#td-input #compile {
+  min-width: 105px;
+}
+#td-time:not(:empty) {
+  padding: 10px 18px;
+  font-size: 12px;
+  border-block: 1px solid var(--line);
+}
+#td-scrub {
+  width: 100%;
+  height: 17px;
+}
+.td-steps {
+  display: flex;
+  gap: 5px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#labdesk .td-steps button {
+  flex: 0 0 auto;
+  font-size: 11px;
+  white-space: nowrap;
+  padding: 3px 7px;
+  min-height: 25px;
+}
+.td-empty {
+  padding: 40px 10px;
+  text-align: center;
+}
+@media (max-width: 1050px) {
+  #labdesk .deskbody {
+    grid-template-columns: 100%;
+  }
+  #labdesk aside {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    resize: none;
+  }
+  #td-info {
+    height: auto;
+    max-height: 560px;
+  }
+  #td-stage {
+    height: 335px;
+  }
+}
+@media (max-width: 650px) {
+  header nav a {
+    padding: 5px 6px;
+    gap: 3px;
+    font-size: 12px;
+  }
+  header nav a svg {
+    display: none;
+  }
+  #labdesk {
+    width: 94%;
+    margin-top: 14px;
+  }
+  #td-find {
+    width: 100%;
+  }
+  #labdesk .td-tools,
+  #td-input,
+  #td-stage {
+    padding: 10px;
+  }
+  #labdesk button {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  #td-input #compile {
+    width: 100%;
+  }
+  #td-input #capture {
+    display: none;
+  }
+  #td-stage {
+    height: 282px;
+    min-height: 250px;
+  }
+  #td-map.work {
+    margin-top: 28px;
+  }
+  #td-info {
+    padding: 14px;
+  }
+  #labdesk #td-tabs button {
+    padding-inline: 6px;
+  }
+}

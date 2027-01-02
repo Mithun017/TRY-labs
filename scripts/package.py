@@ -72,6 +72,7 @@ def main():
         "version": version,
         "cutoff": events[-1]["timestamp_utc"],
         "dependencies": inventory,
+        "native_team": {"language": "Blood", "version": "0.0.30", "engine": "team-1.0.0"},
         "native_planner": {
             "language": "Blood",
             "version": "0.0.30",

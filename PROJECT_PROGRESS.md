@@ -45,3 +45,5 @@ CHR-019 · Verified one Blood dependency planner with Windows and Linux builds, 
 CHR-020 · Standardized Trylabs in the launcher, metadata, reports, task links and 0.2.1 distribution. Preserved browser draft recovery and raw evidence.
 CHR-022 · Traced the ramp and reviewed the pinned reference. Compiled a Blood team process and verified edits over JSON lines.
 CHR-023 · Connected Blood roster, work orders, independent checks and notebook consent to the workspace journal and registered solvers.
+CHR-021 · Published Trylabs 0.2.1. All 264 downloaded source files match the tag. Verified the five asset hashes and the evidence archive.
+CHR-024 · Shipped the local Team interface for review with dependency inspection, replay, comparisons, scoped notebook edits and a measured native workflow.
